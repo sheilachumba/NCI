@@ -9,7 +9,7 @@ use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 use yii\captcha\Captcha;
 
-$this->title = 'Attain - Recruitment Login';
+$this->title = 'TotalEnergies EP Nigeria CPFA - Recruitment Login';
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 

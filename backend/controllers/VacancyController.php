@@ -75,7 +75,7 @@ class VacancyController extends Controller
         if ($closed == 1)
             $service = Yii::$app->params['ServiceName']['RecruitmentNeedsClosed'];
         else
-            $service = Yii::$app->params['ServiceName']['Recruitment_Needs'];
+            $service = Yii::$app->params['ServiceName']['RecruitmentNeeds'];
 
         
         $result = Yii::$app->navhelper->getData($service);
@@ -150,10 +150,11 @@ class VacancyController extends Controller
         if (Yii::$app->user->isGuest) {
             $this->layout = 'guesttest';
         }
-        $service = Yii::$app->params['ServiceName']['Recruitment_Request'];
+        $service = Yii::$app->params['ServiceName']['RecruitmentRequest'];
         $filter = ['No' => $id];
         $result = Yii::$app->navhelper->getData($service, $filter);
         $categories = json_decode($rescategories, true) ?? [];
+        $missingDocuments = [];
         if (count($categories) > 0) {
             $documents = $result[0]->Mandatory_Documents;
             $required = [];

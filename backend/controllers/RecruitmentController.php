@@ -873,7 +873,7 @@ class RecruitmentController extends Controller
         $filter = ['Applicant_ID' => $applicantid];
         
         $result = Yii::$app->navhelper->getData($service, $filter);
-        // var_dump($result);exit;
+        // var_dump($applicantid);exit; 
         $model = [];
         $count = 0;
         if ($applicantid) {
@@ -894,7 +894,6 @@ class RecruitmentController extends Controller
                         ];
                     }
                 }
-                // var_dump($model);exit;
             }
         }
 

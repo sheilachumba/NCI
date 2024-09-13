@@ -30,13 +30,13 @@ $baseUrl = \Yii::$app->request->baseUrl;
 
                                     <div class="col-lg-4 col-md-4" style="text-align: right;">
                                         <?php
-                                        if (count($missingDocuments) == 0 || !Yii::$app->recruitment->hasprofile()) {
-                                            echo Html::a('<i class="ft-file"></i> Apply', ['profile', 'action' => $_GET['id']],
-                                                ['class' => 'btn btn-primary pull-right']
-                                            );
-                                        } else {
-                                            echo '<button class="btn btn-default pull-right " style="cursor: not-allowed" disabled></i> Apply</button>';
-                                        }
+                                        // if (count($missingDocuments) == 0 || !Yii::$app->recruitment->hasprofile()) {
+                                        //     echo Html::a('<i class="ft-file"></i> Apply', ['profile', 'action' => $_GET['id']],
+                                        //         ['class' => 'btn btn-primary pull-right']
+                                        //     );
+                                        // } else {
+                                        //     echo '<button class="btn btn-default pull-right " style="cursor: not-allowed" disabled></i> Apply</button>';
+                                        // }
 
                                         ?>
                                     </div>
@@ -82,10 +82,12 @@ $baseUrl = \Yii::$app->request->baseUrl;
                                     </thead>
                                     <tbody>
                                     <?php
-                                    if (property_exists($card[0]->Needs_Requirements, 'Needs_Requirements')) {
+                                    print_r('<pre>');
+                                    // var_dump($card);exit;
+                                    if (property_exists($card[0]->Control3, 'Needs_Requirements')) {
 
                                         $i = 0;
-                                        foreach ($card[0]->Needs_Requirements->Needs_Requirements as $q) {
+                                        foreach ($card[0]->Control3->Needs_Requirements as $q) {
                                             $i++;
                                             $desc = property_exists($q, 'Education_Level_Name') ? $q->Education_Level_Name : 'Not Set';
 
