@@ -15,8 +15,6 @@ $this->params['breadcrumbs'][] = $this->title;
 <!-- Form wizard with number tabs section start -->
 <!-- Custom Listgroups start -->
 <section id="custom-listgroup">                    
-    <div class="row match-height justify-content-md-center">
-        <div class="col-lg-8 col-md-8">
             <div class="card">
                 <div class="card-header" style="background: #fff">
                     <DIV class="buttons-group float-right">
@@ -72,7 +70,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                         <tr>
                                             <th>Applied for Registration</th>
                                             <td>
-                                            <?=$model->AppliedForReg ? 'Yes' : 'No <a href="/supplierdata/updateprofile" class="btn btn-danger">Apply Now</a>'?>
+                                            <?=$model->AppliedForReg ? 'Yes' : 'No <a href="/supplierdata/updateprofile" class="btn btn-danger float-right">Apply Now</a>'?>
                                             </td>
                                         </tr>
                                     </table>
@@ -81,8 +79,6 @@ $this->params['breadcrumbs'][] = $this->title;
                     </div>
                 </div>
             </div>
-        </div>                        
-    </div>
 </section>                
 <!-- Form wizard with vertical tabs section end -->
 

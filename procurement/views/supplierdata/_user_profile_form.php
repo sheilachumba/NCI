@@ -19,8 +19,6 @@ $this->params['breadcrumbs'][] = $this->title;
 ?>
 
 <section id="number-tabs">
-    <div class="row justify-content-md-center">
-        <div class="col-md-8">
             <div class="card">
                 <div class="card-header">
                     <h2 class="card-title"><?=$this->title;?></h2>                    
@@ -79,7 +77,5 @@ $this->params['breadcrumbs'][] = $this->title;
                     </div>
                 </div>
             </div>
-        </div>
-    </div>
 </section>
 

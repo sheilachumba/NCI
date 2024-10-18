@@ -50,7 +50,7 @@ $this->title = 'Reset password';
                                   </div> 
                                   <div class="form-group row">
                                     <div class="col-md-12 mx-auto">
-                                      <?= $form->field($model, 'passwordconfirm')->passwordInput() ?>
+                                      <?= $form->field($model, 'passwordconfirm')->passwordInput()->label('Confirm Password') ?>
                                     </div>
                                   </div>                                                
                               </div>

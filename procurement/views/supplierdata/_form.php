@@ -14,9 +14,12 @@ $drCounter = 0;
 $ptnCounter=0;
 $partners=0;
 $newPartner=0;
+
+$this->title = 'Business Profile';
+$this->params['breadcrumbs'][] = $this->title;
 ?>
 
-<div class="container">
+<div class="">
     <br>
     <div class="card">
         <div class="card-header" style="background-color: #fff">
@@ -82,13 +85,13 @@ $newPartner=0;
                         <?= $form->field($model, 'LicenseNo')->textInput(['placeholder' => 'Business/Company Reg. No.']) ?>               
                     </div>
                     <div class="col-md-4 col-lg-4 col-sm-4">
-                        <?= $form->field($model,'KRA_PIN')->textInput(['placeholder' => 'A123456789K', 'readonly' => true]) ?>
+                        <?= $form->field($model,'KRA_PIN')->textInput(['placeholder' => 'A123456789K', 'readonly' => true])->label('Tax Identification Number') ?>
                     </div>
                 </div>
 
                 <div class="row">
                     <div class="col-md-4 col-lg-4 col-sm-4">
-                        <?= $form->field($model, 'Banker')->dropDownList(ArrayHelper::map($banks,'Bank_Code','Bank_Name'),
+                        <?= $form->field($model, 'Banker')->dropDownList(ArrayHelper::map($banks,'Code','Name'),
                             ['prompt'=>'--SELECT--', 'id' => 'bankcodes']);
                         ?>
                     </div>

@@ -25,7 +25,8 @@
         "kartik-v/yii2-widget-depdrop": "dev-master",
         "2amigos/yii2-date-picker-widget": "~1.0",
         "kartik-v/yii2-widget-datepicker": "dev-master",
-        "kartik-v/dependent-dropdown": "dev-master"
+        "kartik-v/dependent-dropdown": "dev-master",
+        "yiisoft/yii2-httpclient": "^2.0"
     },
     "require-dev": {
         "yiisoft/yii2-debug": "~2.1.0",

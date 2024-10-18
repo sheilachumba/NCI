@@ -5,29 +5,32 @@ http://totalenergies:7047/BC220/WS/TOTALEnergiesCPFA/Page/AccountantPortalActivi
 
 return [
     'sessionTimeoutSeconds'=>1800,
-    'adminEmail' => 'keproba@brand.ke',
-    'supportEmail' => 'keproba@brand.ke',
+    'adminEmail' => 'noreply@attain-es.com',
+    'supportEmail' => 'noreply@attain-es.com',
     'AwardsDirectory'=>'C:\\Uploads\\Awards\\',    //Test Creds
     'key'=>'//2sdf}Dp,324s#',
     'server' => 'totalenergies',
     'WebServicePort'=>'7047',
     'ServerInstance'=>'BC220',
     'CompanyName'=>'TOTALEnergiesCPFA',
-    'ldPrefix'=>'ATTAIN-ES',//'rbadev',//'CGIARAD',//Change this while going live    
+    // 'DbName' => 'KEPROBA',
+    'DbName' => 'KEPROBA',
+    'ldPrefix'=>'TOTALEnergiesCPFA',//'rbadev',//'CGIARAD',//Change this while going live    
     'ServiceName'=>[
         'SupplierDataList'=>'SupplierDataList',
         'FinancialPeriod' => 'FinancialPeriod',
         'RequiredSuppliersDocuments' => 'RequiredSuppliersDocuments',
+        'SupplierRequiredDocuments' => 'SupplierRequiredDocuments',
         'SupplierDataCard'=>'SupplierDataCard',
         'SupplierFavorites'=>'SupplierFavorites',
         'SupplierFavouritesCard'=>'SupplierFavouritesCard',
         'SupplierDocuments'=>'SupplierDocuments',
         'LetterOfAcceptance' => 'LetterOfAcceptance',
         'CountryRegions'=>'CountryRegions',
-        'BankNames'=>'BankNames',
+        'SupplierBanks'=>'SupplierBanks',
         'BankBranches'=>'BankBranches',
         'PostCodes'=>'PostCodes',
-        'codeunit'=>'TestCodeUnit',
+        // 'codeunit'=>'TestCodeUnit',
         'AGPOCategories'=>'AGPOCategories',
         'PrequalificationRequestList'=>'PrequalificationRequestList',
         //Business Directors
@@ -72,9 +75,11 @@ return [
 		'Quotation'=>'Quotation',//51511517 Card
         'QuotationsVisibleOnPortal'=>'QuotationsVisibleOnPortal',
 		//Approved Tender
-        'ApprovedTenderList'=>'ApprovedTenderList',//51511529 (Page)
+        'ApprovedTenderList'=>'ApprovedTenderList',//51511607(Page)
 		'ApprovedTenderCard'=>'ApprovedTenderCard',//51511530 Card
 		//Direct Procurement
+        //Open tender        
+        'OpenedTenderList'=>'OpenedTenderList',//51511603(Page)
         'DirectProcurementList'=>'DirectProcurementList',//51511468 (Page)
 		'DirectRFQ'=>'DirectRFQ',//51511473 Card
 		//Tender Evaluation List
@@ -88,7 +93,8 @@ return [
         'PrequalificationApplication' => 'PrequalificationApplication',
         'CategoryDocuments' => 'CategoryDocuments',
         'DocumentTypes' => 'DocumentTypes',
-        'SubmitPreqApplication' => 'SubmitPreqApplication'
+        'SubmitPreqApplication' => 'SubmitPreqApplication',
+        'PortalFunctions' => 'PortalFunctions' //51511511 CodeUnit
 
     ],
     'baseUrl' => 'http://localhost:9000',

@@ -8,7 +8,7 @@ use yii\widgets\DetailView;
 /* @var $this yii\web\View */
 /* @var $model frontend\models\Supplierdata */
 
-$this->title = 'Profile';
+$this->title = 'Company Profile';
 
 $baseUrl = Yii::$app->request->baseUrl;
 
@@ -19,9 +19,7 @@ $this->params['breadcrumbs'][] = $this->title;
 
 <!-- Form wizard with number tabs section start -->
 <!-- Custom Listgroups start -->
-<section id="custom-listgroup">                    
-    <div class="row match-height justify-content-md-center">
-        <div class="col-lg-8 col-md-8">
+<!-- <section id="custom-listgroup">                     -->
             <div class="card">
                 <div class="card-header">
 					<div class="float-right">
@@ -82,10 +80,8 @@ $this->params['breadcrumbs'][] = $this->title;
                                                
                     </div>
                 </div>
-            </div>
-        </div>                        
-    </div>
-</section>                
+            </div>                      
+<!-- </section>                 -->
 <!-- Form wizard with vertical tabs section end -->
 
 <!-- END: Content-->

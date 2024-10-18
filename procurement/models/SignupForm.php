@@ -57,7 +57,7 @@ class SignupForm extends Model
         return 
         [
             'password' => 'Password',
-            'FirstName' => 'Contact First Name',
+            'FirstName' => 'First Name',
             'MiddleName' => 'Other Name(s)',
             'confirmpassword' => 'Confirm Password',   
             'Cell' => 'Telephone No.',     
@@ -102,9 +102,9 @@ class SignupForm extends Model
                 ['html' => 'emailVerify-htm', 'text' => 'emailVerify-text'],
                 ['user' => $user]
 			)
-			->setFrom([Yii::$app->params['supportEmail'] => 'Attain Supplier Portal'])
+			->setFrom([Yii::$app->params['supportEmail'] => 'TOTALEnergiesCPFA Supplier Portal'])
 			->setTo($user->Email)
-			->setSubject('Attain Supplier Portal - Account Verification')
+			->setSubject('TOTALEnergiesCPFA Supplier Portal - Account Verification')
 			->send();
     }
 }

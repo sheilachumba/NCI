@@ -22,9 +22,9 @@ $baseUrl = Yii::$app->request->baseUrl;
     <meta name="description" content="Modern admin is super flexible, powerful, clean &amp; modern responsive bootstrap 4 admin template with unlimited possibilities with bitcoin dashboard.">
     <meta name="keywords" content="admin template, modern admin template, dashboard template, flat admin template, responsive admin template, web app, crypto dashboard, bitcoin dashboard">
     <meta name="author" content="PIXINVENT">
-    <title>Attain SUPPLIER PORTAL</title>
+    <title>TotalEnergies EP Nigeria CPFA SUPPLIER PORTAL</title>
     <link rel="apple-touch-icon" href="<?= $baseUrl; ?>/images/ico/apple-icon-120.png">
-    <link rel="shortcut icon" type="image/x-icon" href="<?= $baseUrl; ?>/favicon.png">
+    <link rel="shortcut icon" type="image/x-icon" href="<?= $baseUrl; ?>/images/icon-1.png">
     <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i%7CQuicksand:300,400,500,700" rel="stylesheet">
     <link href="http://fonts.cdnfonts.com/css/helvetica-neue-9" rel="stylesheet">
 
@@ -116,10 +116,10 @@ $baseUrl = Yii::$app->request->baseUrl;
 					<!-- <img class="brand-logo" alt="modern admin logo" style="height:60px; width:240px; position: relative !important;" src="<?= $baseUrl; ?>/images/logo/portal.png"> -->
 				</li>
                 <li class="nav-item active"><a class="nav-link" href="<?= $baseUrl; ?>/site/index">Home</a></li>
-                <li class="nav-item active"><a class="nav-link" href="<?= $baseUrl; ?>/site/about">About</a></li>
-                <li class="nav-item active"><a class="nav-link" href="<?= $baseUrl; ?>/site/index">Help</a></li>                
+                <!-- <li class="nav-item active"><a class="nav-link" href="<?= $baseUrl; ?>/site/about">About</a></li> -->
+                <!-- <li class="nav-item active"><a class="nav-link" href="<?= $baseUrl; ?>/site/index">Help</a></li>                 -->
             </ul>
-            <img class="brand-logo" alt="modern admin logo" style="height:60px; width:240px; transform: translateX(-50%); left: 50%; position: absolute;" src="<?= $baseUrl; ?>/images/logo/portal.png">
+            <!-- <img class="brand-logo" alt="modern admin logo" style="height:60px; width:240px; transform: translateX(-50%); left: 50%; position: absolute;" src="<?= $baseUrl; ?>/images/logo/portal.png"> -->
             <ul class="nav navbar-nav float-right">
                 <li class="nav-item active"><a class="nav-link" href="<?= $baseUrl; ?>/site/login">Login</a></li>
 				<li class="nav-item active"><a class="nav-link" href="<?= $baseUrl; ?>/site/register">Register</a></li>	
@@ -134,8 +134,8 @@ $baseUrl = Yii::$app->request->baseUrl;
     <div class="drag-target"></div>
 
     <!-- BEGIN: Footer-->
-    <footer class="footer footer-static footer-light navbar-shadow">
-        <p class="clearfix blue-grey lighten-2 text-sm-center mb-0 px-2" style="color:#36454F !important;"><span class="float-md-left d-block d-md-inline-block"><b>Copyright &copy; <?= date('Y') ?> <a class="text-bold-800 grey darken-2" style="color:#36454F !important;" href="http://brand.ke" target="_blank">TotalEnergies EP Nigeria CPFA</a></b></span><span class="float-md-right d-none d-lg-block"><b>Powered By <?= date('Y') ?> <a class="text-bold-800 grey darken-2" style="color:#36454F !important;" href="http://attain-es.com" target="_blank">Attain Enterprise Solutions Limited</a></b><span id="scroll-top"></span></span></p>
+    <footer class="footer footer-static footer-light navbar-shadow p-5">
+        <p class="clearfix blue-grey lighten-2 text-sm-center mb-0 px-2" style="color:#36454F !important;"><span class="float-md-left d-block d-md-inline-block"><b>Copyright &copy; <?= date('Y') ?> <a class="text-bold-800 grey darken-2" style="color:#36454F !important;" href="https://tepngcpfa.com/" target="_blank">TotalEnergies EP Nigeria CPFA</a></b></span><span class="float-md-right d-none d-lg-block"><b>Powered By <?= date('Y') ?> <a class="text-bold-800 grey darken-2" style="color:#36454F !important;" href="http://attain-es.com" target="_blank">Attain Enterprise Solutions Limited</a></b><span id="scroll-top"></span></span></p>
     </footer>
     <!-- END: Footer-->   
     <!-- BEGIN: Vendor JS-->

@@ -21,6 +21,9 @@ use Office365\SharePoint\SPList;
 use Office365\SharePoint\Web;
 use Office365\SharePoint\ListTemplateType;
 
+
+use yii\httpclient\Client;
+
 class UploadFiles extends Model
 {
     /**
@@ -37,7 +40,7 @@ class UploadFiles extends Model
         ];
     }
 
-    public function uploadfile($DocumentMetadata){
+    public function uploadfile1($DocumentMetadata){
         if ($this->validate()) {
             //$this->uploadFile->baseName
             $NewBaseName = Yii::$app->getSecurity()->generateRandomString(13).time();
@@ -57,9 +60,12 @@ class UploadFiles extends Model
    
     protected function Shrpnt_attach($filepath, $metadata)
     {
-        $Url = "https://keproba.sharepoint.com";
+        /* $Url = "https://keproba.sharepoint.com";
         $username = 'keproba@brand.ke';
-        $password = 'Exports23';
+        $password = 'Exports23'; */
+        $Url = "http://rbadev-shrpnt";
+        $username = 'rbadev\administrator';
+        $password = 'rba123!!';
 
         $targetLibraryTitle = 'Documents';
 
@@ -123,4 +129,25 @@ class UploadFiles extends Model
     }
 
 
+    public function uploadfile($DocumentMetadata)
+    {
+        if ($this->validate()) {
+            $fileContent = file_get_contents($this->uploadFile->tempName);
+            $base64File = base64_encode($fileContent);
+            
+            $navData = [
+                'supplier_No' => strtoupper(Yii::$app->user->identity->{'ApplicantId'}),
+                'document_Type' => $DocumentMetadata['DocumentType'],  
+                'base64' => $base64File,
+                'fileName' => $this->uploadFile->name 
+            ];
+    
+            $result = Yii::$app->navhelper->postFile('PortalFunctions', $navData, 'PortalFunctions');
+    
+            return $result;  
+        }
+    
+        return false;
+    }
+    
 }

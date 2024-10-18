@@ -74,7 +74,7 @@ $applicant_no = $session->get('Applicantid');
                                                     <label for="From_Date">Document <span style="color:red">*</span></label>
                                                     <select type="text" name="DocumentNo" class="form-control">
                                                         <option SELECTED DISABLED>--SELECT DOCUMENT--</option>
-                                                        <?php foreach ($documents as $key => $val) { 
+                                                        <?php foreach ($documents->ReadMultiple_Result->HRDocuments as $key => $val) { 
                                                             ?>
 
                                                             <option value="<?=isset($val->Code) ? $val->Code : ''?>"><?=isset($val->Description) ? $val->Description : '' ?></option>
@@ -142,7 +142,7 @@ $applicant_no = $session->get('Applicantid');
                                                 <td>' . $counter . '</td>
                                                 <td>' . $doc . '</td>
                                                 <td>' . $d->Document_Description . '</td>
-                                                <th>' . Html::a('View Document', ['viewdoc', 'path' => $d->Document_Link], ['class' => 'btn btn-info']) . '</th>
+                                                <th>' . Html::a('View Document', ['viewdoc', 'path' => $d->Document_Link], ['class' => 'btn btn-info', 'target' => '_blank']) . '</th>
                                                 <th>' . Html::a('Delete Document', ['purgedoc', 'serial' => $d->Key], [
                                                         'class' => 'btn btn-danger'
                                                     ]) . '</th>

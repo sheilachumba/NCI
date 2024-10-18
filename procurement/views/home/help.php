@@ -1,7 +1,7 @@
 <?php
 use yii\helpers\Html;
 use yii\grid\GridView;
-$this->title = 'Attain Procurement Portal - How To';
+$this->title = 'TotalEnergies Procurement Portal - How To';
 $this->params['breadcrumbs'][] = $this->title;
 $baseUrl = Yii::$app->request->baseUrl;
 ?>

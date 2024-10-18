@@ -1,3 +1,5 @@
+
+
 <?php
 
 /* @var $this yii\web\View */
@@ -5,12 +7,12 @@ use yii\helpers\Html;
 use yii\grid\GridView;
 use yii\widgets\ActiveForm;
 
-$this->title = 'Directors List';
+$this->title = 'Application Documents';
 $baseUrl = Yii::$app->params['baseUrl'];
-
+$count = 0;
 ?>
    
-<section id="basic-form-layouts" class="container ">
+<section id="basic-form-layouts" class="">
     <div class="row match-height">
         <div class="col-md-12">
             <div class="card">
@@ -23,50 +25,33 @@ $baseUrl = Yii::$app->params['baseUrl'];
                         <br><br>
                         <br>
                         <hr/>
-                        <p>You are applying to be registered as a supplier under the following categories:</p>
-                        <ol>
-                            <?php foreach($OpenCategories as $OpenCat){ ?>
-                            <li><?=$OpenCat->Category."&nbsp;&nbsp;&nbsp;".$OpenCat->Category_Name ?></li>
-                            <?php } ?>
-                        </ol>
                         <p>Please attach the following documents to continue:</p>
-                        <?php $form = ActiveForm::begin(['options' => ['enctype' => 'multipart/form-data']]); ?>
+                        <?php $form = ActiveForm::begin(['action' => ['supplierdata/documents'],'options' => ['enctype' => 'multipart/form-data']]); ?>
                         <table class="table table-sm">
                             <tr>
+                                <th width="5%">#</th>
                                 <th width="30%">Document</th>
-                                <th width="20%">Options</th>
                                 <th width="10%">Attachment Area</th>
-                                <th width="20%">Document No.</th>
-                                <th width="20%">Expiry Date</th>
+                                <th width="20%">View Documement</th>
                             </tr>
-                            <?php foreach($DocumentsList as $DocumentID => $Document){ ?>
+                            <?php foreach($DocumentsList as $DocumentID => $Document){
+                                // var_dump($Document);exit;
+                                $count++;
+                                 ?>
                                 <tr>
-                                    <td><?=$Document['name'] ?></td>
+                                    <td><?=$count ?></td>
                                     <td>
-                                        <?php if(array_key_exists($DocumentID, $ExistingDocuments)){ ?>
-                                            <?= Html::checkbox($DocumentID.'[useexisting]', false, ['label' => 'Use existing', 'value' => $ExistingDocuments[$DocumentID]]); ?>
-                                            <br><?= Html::a('[View document]', ['view-document', 'ref' => $ExistingDocuments[$DocumentID]], ['style' => 'font-size: xx-small', 'target' => '_blank']) ?>
-                                        <?php } ?>
+                                        <?=$Document['name'] ?>
                                     </td>
-                                    <td><input clas="btn btn-default" type="file" accept=".pdf" name="<?=$DocumentID?>[file]" <?=array_key_exists($DocumentID, $ExistingDocuments) ? '' : 'required'?> /></td>
+                                    <td><input type="file" accept=".pdf" name="<?=$DocumentID?>[file]" <?=array_key_exists($DocumentID, $SupplierDocuments) ? '' : 'required'?> /></td>
                                     <td>
-                                        <?php if($Document['number']){ ?>
-                                            <div class="form-group">
-                                                <input type="text" name="<?=$DocumentID?>[number]" class = 'form-control' <?=array_key_exists($DocumentID, $ExistingDocuments) ? '' : 'required'?>/>
-                                                <?php //Html::input('text', $DocumentID.'[number]', '', ['class' => 'form-control']) ?>
-                                            </div>                                            
-                                        <?php } ?>
-                                    </td>                                    
-                                    <td>
-                                        <?php if($Document['expires']){ ?>
-                                            <div class="form-group">
-                                                <input type="date" name="<?=$DocumentID?>[expiry]" class = 'form-control' <?=array_key_exists($DocumentID, $ExistingDocuments) ? '' : 'required'?>/>
-                                                <?php //Html::input('date', $DocumentID.'[expiry]', '', ['class' => 'form-control']) ?>
-                                            </div>                                            
-                                        <?php } ?>
-                                        <?= Html::input('hidden', $DocumentID.'[categories]', @implode('###', @$DocumentiCategories[$DocumentID]), ['class' => 'form-control']) ?>
-                                        <?= Html::input('hidden', $DocumentID.'[name]', $Document['name'], ['class' => 'form-control']) ?>
-                                    </td>                                    
+                                        <?php foreach($SupplierDocuments as $Attached => $Doc){
+                                                echo Html::a($Doc->File_Name, ['supplierdata/view-document', 'ref' => $Doc], ['target' => '_blank']);
+                                        } ?>
+                                    </td>
+                                    <?= Html::input('hidden', $DocumentID.'[id]', $Document['id'], ['class' => 'form-control']) ?>       
+                                    <?= Html::input('hidden', $DocumentID.'[name]', $Document['name'], ['class' => 'form-control']) ?>       
+                                                                        
                                 </tr>
                             <?php } ?>
                         </table>

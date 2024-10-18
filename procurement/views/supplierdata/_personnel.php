@@ -14,7 +14,7 @@ $baseUrl = Yii::$app->params['baseUrl'];
 
 ?>
    
-<section id="basic-form-layouts" class="container">
+<section id="basic-form-layouts" class="">
     <div class="row match-height">
         <div class="col-md-12">
             <div class="card">
@@ -58,7 +58,7 @@ $baseUrl = Yii::$app->params['baseUrl'];
                                 <?= $form->field($model, 'ID_Passport')->textInput(['required'=>'required'])->label('ID/Passport'); ?>
                             </div> 
                             <div class="col-md-3">
-                                <?= $form->field($model,'KRA_PIN')->textInput()->label('KRA/PIN'); ?>
+                                <?= $form->field($model,'KRA_PIN')->textInput()->label('Tax Identification Number'); ?>
                             </div>                    
                         </div>
                         <div class="form-actions">
@@ -66,7 +66,7 @@ $baseUrl = Yii::$app->params['baseUrl'];
                             <?= Html::submitButton('Save', ['class' => 'btn btn-primary', 'name' => 'login-button']) ?>
                             <?php  
                                 if($totalShares == 0){
-                                    echo Html::a('Next', 'categories', ['class' => 'btn btn-danger']);
+                                    echo Html::a('Next', 'documents', ['class' => 'btn btn-danger']);
                                 } 
                             ?>
                         </div>
@@ -93,7 +93,7 @@ $baseUrl = Yii::$app->params['baseUrl'];
                                     ],
                                     [
                                         'attribute'=>'KRA_PIN',
-                                        'label'=>'KRA PIN.'
+                                        'label'=>'TIN.'
                                     ],
                                     [
                                         'class' => 'yii\grid\ActionColumn',
@@ -105,14 +105,18 @@ $baseUrl = Yii::$app->params['baseUrl'];
                                                 $baseUrl = Yii::$app->request->baseUrl;
                                                 return Html::a('<span class="btn btn-sm btn-secondary"><i class="ft-danger"></i> Edit</span>', 'personnel?ref='.$model['Line_No'].'', [
                                                     'title' => Yii::t('app', 'View'),
-                                                    'class'=>'gridbtn btn-primary btn-xs',                                  
+                                                    'class'=>'gridbtn btn-primary btn-xs mr-2',                                  
                                                 ]);                                                
                                             },
                                             'delete' => function ($url, $model){
                                                 $baseUrl = Yii::$app->request->baseUrl;
                                                 return Html::a('<span class="btn btn-sm btn-danger"><i class="ft-danger"></i> Delete</span>','delete-personnel?key='.$model['Key'].'', [
                                                     'title' => Yii::t('app', 'View'),
-                                                    'class'=>'gridbtn btn-primary btn-xs',                                  
+                                                    'class'=>'gridbtn btn-primary btn-xs', 
+                                                    'data' => [
+                                                        'confirm' => 'Are you sure you want to delete this item?',
+                                                        'method' => 'post',
+                                                    ],
                                                 ]);                                            
                                             },
                                         ],

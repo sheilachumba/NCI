@@ -91,7 +91,8 @@ class SiteController extends Controller
         $model = new LoginForm();        
         if ($model->load(Yii::$app->request->post())){
             if ($model->login()) {
-                return $this->redirect(['home/index']);
+                // return $this->redirect(['home/index']);
+                return $this->redirect(['supplierdata/profile']);
             } else {
                 Yii::$app->session->setFlash('error', "Incorrect username or password");
             }
@@ -113,27 +114,43 @@ class SiteController extends Controller
     public function actionIndex(){
         if (!Yii::$app->user->isGuest) {
             return $this->redirect(['home/dashboard']);
+        }             
+        $RfxList = $this->GetRfx();
+        var_dump($RfxList).exit();
+        $DataArray=[];
+        $Count = 1;
+        foreach($RfxList as $Rfx){           
+            $DataArray[]= [  
+                $Count++,           
+                $Rfx['No'],
+                $Rfx['Title'],
+                date('d/m/Y h:i a', strtotime($Rfx['StartDate'])),
+                date('d/m/Y h:i a', strtotime($Rfx['EndDate'])),
+                // $Rfx['Status'],
+                '',
+                '<a style="text-transform: none;" href="/home/viewref?ref='.$Rfx['No'].'" class="btn btn-primary btn-sm">View</a>
+                <a style="text-transform: none;" href="/home/favourites?ref='.$Rfx['No'].'" class="btn btn-danger btn-sm">Favorite</a>
+                '                      
+            ];
         }
-        $today = date('Y-m-d');        
-        $service = Yii::$app->params['ServiceName']['ApprovedTenderList'];
+        /* $today = date('Y-m-d');        
+        $service = Yii::$app->params['ServiceName']['ApprovedTenderList']; // ApprovedTenderList
         $tenders = Yii::$app->navhelper->getData($service);
-        $TENDER=[];         
-        //$tempFilter = ['EOI', 'OT', 'RFP'];
-        $tempFilter = [];
+        $tempFilter = ['EOI', 'OT', 'RFP'];
+        // $tempFilter = [];
         
+        $TENDER=[];         
         foreach($tenders as $v){
-            //print_r($v); exit;
-            if(@$v->Closing_Date_Time < $today || @$v->Advert_Start_Date > $today ) continue;
+            if(date('Y-m-d', strtotime(@$v->Closing_Date_Time)) < $today) continue;
             if(in_array(@$v->Procument_Method, $tempFilter)) continue;       
             $TENDER[]= [                    
                 'Key' => $v->Key,
                 'No' => $v->No,
                 'Title' => isset($v->Title)?$v->Title:'',
                 'Procument_Method' => @$v->Procument_Method,                    
-                'StartDate'=>isset($v->Advert_Start_Date)?$v->Advert_Start_Date:'',                
                 'EndDate'=>isset($v->Closing_Date_Time)?$v->Closing_Date_Time:'',
             ];
-        }
+        }             
         
         $tenderProvider = new ArrayDataProvider([
             'allModels' => $TENDER,
@@ -143,16 +160,43 @@ class SiteController extends Controller
             'sort' => [
                 'attributes' => ['No', 'Title'],
             ],
-        ]);            
-        return $this->render('login_info', [
-            'tenderProvider'=>$tenderProvider,
-            'preqProvider'=>'',
+        ]); */            
+        return $this->render('home', [
+            'tenderProvider'=> json_encode($DataArray)
         ]);
+    }
+    
+    public function GetRfx(){             
+        $today = date('Y-m-d');        
+        $service = Yii::$app->params['ServiceName']['ApprovedTenderList'];
+        $filter = [
+            'Closing_Date_Time'  => !date('Y-m-d'),
+        ];
+        $tenders = Yii::$app->navhelper->getData($service, $filter);
+        $TENDER=[];         
+        $tempFilter = [];
+        
+        foreach($tenders as $v){
+            if(@$v->Closing_Date_Time < $today || @$v->Advert_Start_Date > $today ) continue;
+            if(in_array(@$v->Procument_Method, $tempFilter)) continue;
+            $TENDER[]= [                    
+                'Key' => $v->Key,
+                'No' => $v->No,
+                'Title' => isset($v->Title)?$v->Title:'',
+                '',
+                // 'Status' => $v->Status,                    
+                'StartDate'=>isset($v->Advert_Start_Date)?$v->Advert_Start_Date:'',                
+                'EndDate'=>isset($v->Closing_Date_Time)?$v->Closing_Date_Time:'',
+            ];
+        }
+        // var_dump($TENDER).exit();
+        return $TENDER;
+
     }
     
     public function actionView($id,$myService){
         $filter = ['No'=>$id];
-
+        $NavData = null;
         switch ($myService) 
         {
             case 'DP':
@@ -183,7 +227,7 @@ class SiteController extends Controller
             case 'PREQ':
                 $service = Yii::$app->params['ServiceName']['RFPCard'];
                 $NavData = Yii::$app->navhelper->getData($service,$filter);  
-                          
+                           
                 break;
             
             default:
@@ -204,7 +248,6 @@ class SiteController extends Controller
                 'Start_Date' => date('d-m-Y', strtotime(@$v->Advert_Start_Date)),
                 'Closing_Date'=>date('d-m-Y', strtotime(@$v->Closing_Date_Time)),         
             ];
-
             $test = isset($v->TOR_File_Name) ? $v->TOR_File_Name : '';
         }
 
@@ -273,7 +316,7 @@ class SiteController extends Controller
                 return $this->redirect(['/site/login']);
             }
         }
-        return $this->render('_userform', [
+        return $this->render('register', [
             'model' => $model,
         ]);
     }

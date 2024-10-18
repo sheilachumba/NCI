@@ -111,13 +111,13 @@ class HomeController extends Controller
     public function actionFavourites($ref=''){  
         $SupplierID = Yii::$app->user->identity->ApplicantId;
         $Company = $this->companyName();
-        $DBCompany = Yii::$app->params['CompanyName'];
+        $DBCompany = Yii::$app->params['DbName'];
         if($ref){
             //mark as favorite, test if already marked
             $service = Yii::$app->params['ServiceName']['SupplierFavorites'];
             $Filter = ['SupplierNo'=>$SupplierID, 'TenderNo' => $ref];            
             $FavRecord = Yii::$app->navhelper->getData($service,$Filter);
-
+            
             if(!$FavRecord){
                 //mark it as favorite, confirm if is allowed to view                
                 $Sql = "SELECT RQ.*             			
@@ -131,6 +131,7 @@ class HomeController extends Controller
                 if($RfxList){
                     $data = ['SupplierNo' => $SupplierID, 'TenderNo'  => $ref];
                     $result = Yii::$app->navhelper->postData($service ,$data);
+                    // var_dump($result);exit;
                     
                     if($result){
                         Yii::$app->session->setFlash('success', "The record has been added to your favorites!");
@@ -140,7 +141,7 @@ class HomeController extends Controller
                     }                    
                 }
                 else{
-                    Yii::$app->session->setFlash('error', "This record has cannot been added to your favorites!");
+                    Yii::$app->session->setFlash('error', "This record cannot be added to your favorites!");
                 }
             }
             else{
@@ -208,9 +209,9 @@ class HomeController extends Controller
             'RfxList' => json_encode($DataArray)
         ]);
     }
-    private function Success_Entry($Supplier, $Tender){
-        $username = 'KEPROBA\Administrator';
-        $password = 'K3PR0B@ERP';
+    private function Success_Entry($Supplier, $Tender){        
+        $username = 'TOTALENERGIES\Administrator';
+        $password = 'gY3nE$Cp4';
         $creds = (object)[];
         $creds->UserName = $username;
         $creds->PassWord = $password; 
@@ -225,12 +226,13 @@ class HomeController extends Controller
         $Returnvalue->tenderNo = $Tender;
         $entry = $Returnvalue;
         $result = Yii::$app->navision->GetRFXStatus($creds, $soapWsdl, $entry);
-        return $result->return_value;
+        return (is_object($result) && property_exists($result, 'return_value')) ? $result->return_value : '';
 
     }
     public function GetSuccessfulApplications(){
         $Supplier = Yii::$app->user->identity->ApplicantId;        
         $filter = ['Supplier_ID'=>$Supplier, 'Submitted' => 0];
+        // var_dump($filter);exit;
         $service = Yii::$app->params['ServiceName']['LetterOfAcceptance'];
         $applications = Yii::$app->navhelper->getData($service, $filter);
         return $applications;
@@ -763,17 +765,6 @@ class HomeController extends Controller
             'Provider'=> $Provider,'id'=>$id,'Status'=>$Status,'myService'=>$myService,
         ]);
     }
-    
-public function actionFavourite($ref)
-    {   
-
-
-
-    }
-
-
-
-
     public function actionFavourite123($id,$myService)
     {
         $Supplier_ID=Yii::$app->user->identity->ApplicantId;
@@ -840,7 +831,7 @@ public function actionFavourite($ref)
         $filter = array('No' => $ref);
         $navData=Yii::$app->navhelper->getData($service,$filter);
         $service = Yii::$app->params['ServiceName']['TenderEvaluationList'];
-        $RequirementsFilter = array('RFP_No' => $ref);
+        $RequirementsFilter = array('No' => $ref);
 
         $list=Yii::$app->navhelper->getData($service, $RequirementsFilter);
         $service = Yii::$app->params['ServiceName']['FinancialResponseLines'];
@@ -912,10 +903,11 @@ public function actionFavourite($ref)
         $today = date('Y-m-d');        
         $service = Yii::$app->params['ServiceName']['ApprovedTenderList'];
         $filter = [
-            'Closed'  => 0,
+            'Closing_Date_Time'  => !date('Y-m-d'),
+            // 'Closed'  => 0,
         ];
         $tenders = Yii::$app->navhelper->getData($service, $filter);
-        //var_dump($tenders).exit();
+        // var_dump($tenders).exit();
         $TENDER=[];         
         //$tempFilter = ['EOI', 'OT'];
         $tempFilter = [];
@@ -927,7 +919,8 @@ public function actionFavourite($ref)
                 'Key' => $v->Key,
                 'No' => $v->No,
                 'Title' => isset($v->Title)?$v->Title:'',
-                'Status' => $v->Status,                    
+                '',
+                // 'Status' => $v->Status,                    
                 'StartDate'=>isset($v->Advert_Start_Date)?$v->Advert_Start_Date:'',                
                 'EndDate'=>isset($v->Closing_Date_Time)?$v->Closing_Date_Time:'',
             ];
@@ -974,7 +967,8 @@ public function actionFavourite($ref)
                 $Rfx['Title'],
                 date('d/m/Y h:i a', strtotime($Rfx['StartDate'])),
                 date('d/m/Y h:i a', strtotime($Rfx['EndDate'])),
-                $Rfx['Status'],
+                // $Rfx['Status'],
+                '',
                 '<a style="text-transform: none;" href="/home/viewref?ref='.$Rfx['No'].'" class="btn btn-primary btn-sm">View</a>
                 <a style="text-transform: none;" href="/home/favourites?ref='.$Rfx['No'].'" class="btn btn-danger btn-sm">Favorite</a>
                 '                      

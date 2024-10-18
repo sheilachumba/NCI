@@ -71,6 +71,7 @@ class Services
             if(array_key_exists("$this->id",$serviceNames)){//FMN: $this->id is a class argument representing index of the requested service
                 $this->ServiceName= $serviceNames[$this->id];
             }
+            // var_dump($this->ServiceName);exit;
             return  $this->ServiceName;
         }
     }

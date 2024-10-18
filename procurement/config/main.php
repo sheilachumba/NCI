@@ -69,6 +69,13 @@ return [
             'password' => '123456Aa',
             'charset' => 'utf8',
         ],
+        // 'db_auth'=>[//Authenticating external Hr users
+        //     'class' => 'yii\db\Connection',
+        //     'dsn' => 'sqlsrv:Server=TOTALENERGIES;Database=Demo Database BC (22-0)',
+        //     'username' => '',
+        //     'password' => '',
+        //     'charset' => 'utf8',
+        // ],
         
     ],
     'params' => $params,

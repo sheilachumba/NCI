@@ -59,11 +59,11 @@ class SupplierData extends \yii\db\ActiveRecord
     {
         return [
             // username and password are both required
-            [['Name', 'Key', 'No', 'Address','PlotNo','Email','KRA_PIN','NetWorth','SupplierType','NatureOfBusiness','LicenseNo','Banker','Bank_Account'], 'string'],
+            [['Name', 'Key', 'No', 'Address','PlotNo','Email','KRA_PIN','NetWorth','SupplierType','NatureOfBusiness','LicenseNo',/* 'Banker','Bank_Account' */], 'string'],
             ['Email', 'email'],
             [['Name','Form_Of_Business','MaxBusinessValue','PostalAddress','Address','Postal_Code','Telephone',
-            'Email','NatureOfBusiness', 'SupplierType', 'Tender_Type','LicenseNo','KRA_PIN','Banker','Branch' => 'Branch',//no label
-            'Bank_Account'], 'required'],
+            'Email','NatureOfBusiness', 'SupplierType', 'Tender_Type','LicenseNo','KRA_PIN','Banker'/* ,'Branch' => 'Branch',//no label
+            'Bank_Account' */], 'required'],
             
             ['KRA_PIN', 'match', 'pattern' => '/^[A-Z]{1}\d{9}[A-Z]{1}$/'],
             ['Telephone', 'match', 'pattern' => '/^[0]{1}\d{9}$/'],
@@ -72,7 +72,7 @@ class SupplierData extends \yii\db\ActiveRecord
 
     public static function tableName()
     {
-       return Yii::$app->params['CompanyName'].'$Supplier Data';
+       return Yii::$app->params['CompanyName'].'$Supplier Data$c69639b6-f767-4920-8dc1-e7035e26c9e7';
     }
 
     public static function getDb()
@@ -85,7 +85,7 @@ class SupplierData extends \yii\db\ActiveRecord
         return [
             'Name' => 'Business Name',
             'Form_Of_Business' => 'Form of Business Unit',
-            'MaxBusinessValue' => 'Max. Business Value (KSh)',
+            'MaxBusinessValue' => 'Max. Business Value (₦)',
             'PostalAddress' => 'Postal Address',
             'Address' => 'Physical Address',
             'Postal_Code' => 'Postal Code',

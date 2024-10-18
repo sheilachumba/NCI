@@ -97,10 +97,10 @@ $applicant_no = $session->get('Applicantid');
 
                                     <a class="btn  <?= Yii::$app->request->get('closed') != 1 ? "btn-primary" : "btn-default" ?>"
 
-                                       href="<?= $baseUrl; ?>/vacancy/index?closed=0">Open</a>
+                                       href="<?= $baseUrl; ?>/vacancy/index?closed=0">Open Vacancies</a>
 
                                     <a class="btn <?= Yii::$app->request->get('closed') == 1 ? "btn-primary" : "btn-default" ?>"
-                                    href="<?= $baseUrl; ?>/vacancy/index?closed=1">Closed</a>
+                                    href="<?= $baseUrl; ?>/vacancy/index?closed=1">Closed Vacancies</a>
 
                                 </div>
                                 <div class="card-body">
@@ -115,10 +115,10 @@ $applicant_no = $session->get('Applicantid');
                                                 'headerOptions' => ['width' => '5%'],
 
                                             ],
-                                            [
+                                            /* [
                                                 'attribute' => 'No',
                                                 'headerOptions' => ['width' => '5%'],
-                                            ],
+                                            ], */
 
                                             [
                                                 'attribute' => 'Description',
@@ -126,12 +126,12 @@ $applicant_no = $session->get('Applicantid');
                                                 'value' => function ($model) {
                                                     return Html::a($model['Description'], ['recruitment/jobcard', 'id' => $model['No']], ['target' => '_blank']);
                                                 },
-                                                //'contentOptions'=> ['style'=>'width: 10%']
+                                                'contentOptions'=> ['style'=>'width: 10%']
                                             ],
-                                            [
+                                            /* [
                                                 'attribute' => 'Type',
                                                 'headerOptions' => ['width' => '15%'],
-                                            ],
+                                            ], */
                                             [
                                                 'label' => 'Deadline',
                                                 'headerOptions' => ['width' => '10%'],

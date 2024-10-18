@@ -156,7 +156,7 @@ print_r($application); exit;*/
                                                             <td>'.$x->Responsibility.'</td> 
                                                             <td>'.$x->To_Date.'</td>                                                
                                                                   <td>'.$x->From_Date.'</td>                                                          
-                                                            <td>'.$x->Salary.'</td>
+                                                            <td>'.$x->Last_Monthly_Salary_KES.'</td>
                                                       </tr>';
                                      }
                               }else{

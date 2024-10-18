@@ -61,7 +61,7 @@ $baseUrl = Yii::$app->request->baseUrl;
                                     
 
                                     ['class' => 'yii\grid\ActionColumn',
-                                        'template' => '{download} {view} {update} {delete}',
+                                        'template' => '{download} {view}',
                                         'headerOptions' => ['width'=>'5%'],
                                         'buttons' => [
                                             'view' => function ($url,$model) {

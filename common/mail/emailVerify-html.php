@@ -9,12 +9,12 @@ $verifyLink = Yii::$app->urlManager->createAbsoluteUrl(['site/verify-email', 'to
 <div class="verify-email">
     <p>Dear <?= Html::encode($user->FirstName) ?>,</p>
 
-    <p>Thank you for expressing your interest to do work with the Kenya Export Promotion & Branding Agency.<br>Kindly  follow the link below to verify your email address:</p>
+    <p>Thank you for expressing your interest to do work with the TotalEnergies EP CPFA Nigeria.<br>Kindly  follow the link below to verify your email address:</p>
 
     <p><?= Html::a(Html::encode($verifyLink), $verifyLink) ?></p>
     <p>Kind regards
         <br><b>Human Resource Department</b>
-        <br>Attain Enterprise Solutions Limited
+        <br>TotalEnergies EP CPFA Nigeria
         <!-- <br>1st and 16th Floor Anniversary Towers, University Way, -->
         <!-- <br>Upper Hill,Bishop Road, NSSF BULDING. -->
         <!-- <br>P.O. Box 40247 00100 GPO

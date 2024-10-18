@@ -8,7 +8,7 @@ use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 use yii\grid\GridView;
 
-$this->title = 'Login';
+// $this->title = 'Login';
 $baseUrl = Yii::$app->request->baseUrl;
 ?>
 <!-- END: Main Menu-->
@@ -24,10 +24,10 @@ $baseUrl = Yii::$app->request->baseUrl;
                     <div class="card">
                       <div class="card-content collapse show">
                         <div class="card-body">
-                          <?= $this->render('openings', 
+                                                    
+                          <?= $this->render('open-rfx', 
                             [
                               'tenderProvider'=>$tenderProvider,
-                              'preqProvider'=>$preqProvider,
                             ]); 
                           ?>                            
                         </div>

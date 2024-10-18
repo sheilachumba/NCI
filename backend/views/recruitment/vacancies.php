@@ -82,10 +82,10 @@ $applicant_no = $session->get('Applicantid');
 
                                     <a class="btn  <?= Yii::$app->request->get('closed') != 1 ? "btn-success" : "btn-default" ?>"
 
-                                       href="<?= $baseUrl; ?>/recruitment/vacancies?closed=0">Open</a>
+                                       href="<?= $baseUrl; ?>/recruitment/vacancies?closed=0">Open Vacancies</a>
 
                                     <a class="btn <?= Yii::$app->request->get('closed') == 1 ? "btn-primary" : "btn-default" ?>"
-                                    href="<?= $baseUrl; ?>/recruitment/vacancies?closed=1">Closed</a>
+                                    href="<?= $baseUrl; ?>/recruitment/vacancies?closed=1">Closed Vacancies</a>
 
                                 </div>
                                 <div class="card-body">
@@ -100,10 +100,10 @@ $applicant_no = $session->get('Applicantid');
                                                 'headerOptions' => ['width' => '5%'],
 
                                             ],
-                                            [
-                                                'attribute' => 'No',
-                                                'headerOptions' => ['width' => '5%'],
-                                            ],
+                                            // [
+                                            //     'attribute' => 'No',
+                                            //     'headerOptions' => ['width' => '5%'],
+                                            // ],
 
                                             [
                                                 'attribute' => 'Description',
@@ -113,10 +113,10 @@ $applicant_no = $session->get('Applicantid');
                                                 },
                                                 //'contentOptions'=> ['style'=>'width: 10%']
                                             ],
-                                            [
-                                                'attribute' => 'Type',
-                                                'headerOptions' => ['width' => '15%'],
-                                            ],
+                                            // [
+                                            //     'attribute' => 'Type',
+                                            //     'headerOptions' => ['width' => '15%'],
+                                            // ],
                                             [
                                                 'label' => 'Deadline',
                                                 'headerOptions' => ['width' => '10%'],

@@ -23,7 +23,7 @@ $baseUrl = \Yii::$app->request->baseUrl;
                                             <i class="ft-lock"></i> <?= isset($card[0]->Description) ? strtolower($card[0]->Description) : 'Not Set' ?>
                                         </h2>
 
-                                        <p style="margin: 2px 10px 0 23px !important; text-transform: capitalize; !important;"><?= isset($card[0]->Appointment_Type) ? strtolower($card[0]->Appointment_Type) : 'Not Set' ?></p>
+                                        <p style="margin: 2px 10px 0 23px !important; color: SlateBlue; text-transform: capitalize; !important;">Employment Type: <?= isset($card[0]->Appointment_Type) ? strtolower($card[0]->Appointment_Type) : 'Not Set' ?></p>
 
                                     </div>
 
@@ -83,7 +83,7 @@ $baseUrl = \Yii::$app->request->baseUrl;
                                     <?php
                                     print_r('<pre>');
                                     // var_dump($card[0]);exit;
-                                    if (property_exists($card[0]->Reason_for_Recruitment, 'Reason_for_Recruitment')) {
+                                    /*if (property_exists($card[0]->Reason_for_Recruitment, 'Reason_for_Recruitment')) {
 
                                         $i = 0;
                                         foreach ($card[0]->Reason_for_Recruitment->Reason_for_Recruitment as $q) {
@@ -100,7 +100,25 @@ $baseUrl = \Yii::$app->request->baseUrl;
                                                             
                                                       </tr>';
                                         }
-                                    } else {
+                                    }*/
+                                    if (isset($card[0]->Control3->Needs_Requirements)) {
+
+                                        $i = 0;
+                                        foreach ($card[0]->Control3->Needs_Requirements as $q) {
+                                            $i++;
+                                            $desc = property_exists($q, 'Education_Level_Name') ? $q->Education_Level_Name : 'Not Set';
+
+                                            $qtype = property_exists($q, 'Qualification_Type') ? $q->Qualification_Type : 'Not Set';
+
+
+                                            echo '<tr>
+                                                            <td>' . $i . '</td>
+                                                            <td>' . $qtype . '</td>
+                                                            <td>' . $desc . '</td>
+                                                            
+                                                      </tr>';
+                                        }
+                                    }  else {
                                         print '<tr>
                                                                   <td colspan="3">No Qualifications Assigned Yet.</td>
                                                       </tr>';
@@ -124,7 +142,6 @@ $baseUrl = \Yii::$app->request->baseUrl;
                                     <tbody>
 
                                     <?php
-
                                     foreach ($categories as $k => $v) {
                                        print '<tr>
                                           <th><b>' . $v . ' : ' . Yii::$app->recruitment->responsibilitycategory($v) . '</b></th>
@@ -132,10 +149,12 @@ $baseUrl = \Yii::$app->request->baseUrl;
 
                                              '</tr>';
                                     }
+                                    
                                     ?>
-                                    </tbody>
+                                </tbody>
+
                                 </table>
-                                <!-- <table class="table table-striped table-bordered responsive">
+                                 <table class="table table-striped table-bordered responsive">
                         			<thead>
                         				<tr>
                         					<th width="10%">#</th>
@@ -147,42 +166,30 @@ $baseUrl = \Yii::$app->request->baseUrl;
                         			</thead>
                         			<tbody>
                         				<?php
+                                            if (property_exists($card[0]->KPA, 'Job_Responsiblities')) {
+                                                $i = 0;
+                                                foreach ($card[0]->KPA->Job_Responsiblities as $x) {
+                                                    ++$i;
+                                                    $resp = property_exists($x, 'Responsibility') ? $x->Responsibility : 'Not Set';
+                                                    $rem = property_exists($x, 'Remarks') ? $x->Remarks : 'Not Set';
 
-                                        /*print'<pre>';
-                                        print_r($card); exit;*/
+                                                    echo '<tr>
+                                                                        <td>' . $i . '</td>
+                                                                        <td>' . $resp . '</td> 
+                                                                        <td>' . $rem . '</td>                                                 
+                                                                                                                                                    
+                                                                                                
+                                                                        </tr>';
+                                                }
 
-                                if (property_exists($card[0]->KPA, 'Job_Responsiblities')) {
-                                    $i = 0;
-                                    foreach ($card[0]->KPA->Job_Responsiblities as $x) {
-                                        ++$i;
-                                        $resp = property_exists($x, 'Responsibility') ? $x->Responsibility : 'Not Set';
-                                        $rem = property_exists($x, 'Remarks') ? $x->Remarks : 'Not Set';
-
-                                        echo '<tr>
-                                                            <td>' . $i . '</td>
-                                                            <td>' . $resp . '</td> 
-                                                            <td>' . $rem . '</td>                                                 
-                                                                                                                                          
-                                                                                    
-                                                            </tr>';
-                                    }
-
-                                } else {
-                                    print '<tr>
-                                                                  <td colspan="3">No Responsobilities Assigned Yet.</td>
-                                                      </tr>';
-                                }
-                                ?>
-
-
-                        				  
-
-                        		
-                        					
-
-                        				
+                                            } else {
+                                                print '<tr>
+                                                                            <td colspan="3">No Responsobilities Assigned Yet.</td>
+                                                                </tr>';
+                                            }
+                                            ?> 
                         			</tbody>
-                        		</table> -->
+                        		</table> 
                             </div>
                         </div><!--end Experience Card-->
 

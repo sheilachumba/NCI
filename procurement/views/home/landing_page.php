@@ -8,7 +8,7 @@ use yii\widgets\DetailView;
 /* @var $this yii\web\View */
 /* @var $model frontend\models\Supplierdata */
 
-$this->title = "Attain Procurement";
+$this->title = "TotalEnergies Procurement";
 
 $baseUrl = Yii::$app->request->baseUrl;
 
@@ -39,7 +39,7 @@ $baseUrl = Yii::$app->request->baseUrl;
                                     <p><b>Our Tagline</b><br>Inspiring Global Trade</p>
                                 </div>
                                 <div class="col-6">
-                                    <img src="<?=$baseUrl;?>/images/crop-pic.jpg" style="width: 400px; height:266px;">
+                                    <!-- <img src="<?=$baseUrl;?>/images/crop-pic.jpg" style="width: 400px; height:266px;"> -->
                                 </div>
                             </div>
                         </div>

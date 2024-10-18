@@ -68,12 +68,25 @@ class Navision extends Component
 
     }
 
+    public function addFile($credentials, $soapWsdl, $Entry, $EntryID)
+    {
+        $client = $this->createClient($credentials, $soapWsdl);
+        try {
+            $result = $client->UploadSupplierDocument($Entry);
+            return $result;
+        } catch (\SoapFault $e) {
+           return $e->getMessage();
+        }
+
+    }
+
     public function addPrequalifications($credentials, $soapWsdl, $SupplierID){
        /* print '<pre>';
         print_r($Entry); exit;*/
         $client = $this->createClient($credentials, $soapWsdl);
-       try {
+        try {
             $result = $client->CreatePrequalificationRequests(['suppData' => $SupplierID]);
+            var_dump($result); exit;
             return $result;
         } catch (\SoapFault $e) {
             return $e->getMessage();

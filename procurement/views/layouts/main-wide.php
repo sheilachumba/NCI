@@ -24,7 +24,7 @@ $baseUrl = Yii::$app->request->baseUrl;
     <meta name="author" content="PIXINVENT">
     <title>Supplier Portal</title>
     <link rel="apple-touch-icon" href="<?= $baseUrl; ?>/images/ico/apple-icon-120.png">
-    <link rel="shortcut icon" type="image/x-icon" href="<?= $baseUrl; ?>/images/icon.png">
+    <link rel="shortcut icon" type="image/x-icon" href="<?= $baseUrl; ?>/images/icon-1.png">
     <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i%7CQuicksand:300,400,500,700" rel="stylesheet">
     <link href="http://fonts.cdnfonts.com/css/helvetica-neue-9" rel="stylesheet">
 
@@ -89,7 +89,7 @@ $baseUrl = Yii::$app->request->baseUrl;
             
 			<ul class="nav navbar-nav float-left" id="main-menu-navigation" data-menu="menu-navigation">
 				<li>
-                    <img class="brand-logo" alt="modern admin logo" style="height:60px; width:240px;" src="<?= $baseUrl; ?>/images/logo/portal.png">
+                    <img class="brand-logo" alt="modern admin logo" style="height:60px; width:180px; margin-top: 10px" src="<?= $baseUrl; ?>/images/logo/icon-1.png">
 				</li>
                 <li class="nav-item"><a class="nav-link" href="<?= $baseUrl; ?>/home/dashboard">Home</a></li>
                 <li class="nav-item"><a class="nav-link" href="<?= $baseUrl; ?>/home/help">Help</a></li>                
@@ -122,7 +122,7 @@ $baseUrl = Yii::$app->request->baseUrl;
 
     <!-- BEGIN: Footer-->
     <footer class="footer footer-static footer-light navbar-shadow">
-        <p class="clearfix blue-grey lighten-2 text-sm-center mb-0 px-2" style="color:#36454F !important;"><span class="float-md-left d-block d-md-inline-block"><b>Copyright &copy; <?= date('Y') ?> <a class="text-bold-800 grey darken-2" href="http://brand.ke" target="_blank">TotalEnergies EP Nigeria CPFA</a></b></span><span class="float-md-right d-none d-lg-block"><b >Powered By<a class="text-bold-800 grey darken-2" href="http://attain-es.com" target="_blank" >Attain Enterprise Solutions Limited</a></b><span id="scroll-top"></span></span></p>
+        <p class="clearfix blue-grey lighten-2 text-sm-center mb-0 px-2" style="color:#36454F !important;"><span class="float-md-left d-block d-md-inline-block"><b>Copyright &copy; <?= date('Y') ?> <a class="text-bold-800 grey darken-2" href="https://tepngcpfa.com/" target="_blank">TotalEnergies EP Nigeria CPFA</a></b></span><span class="float-md-right d-none d-lg-block"><b >Powered By<a class="text-bold-800 grey darken-2" href="http://attain-es.com" target="_blank" >Attain Enterprise Solutions Limited</a></b><span id="scroll-top"></span></span></p>
     </footer>
     <!-- END: Footer-->   
     <!-- BEGIN: Vendor JS-->

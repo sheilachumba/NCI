@@ -4,7 +4,7 @@
 use yii\helpers\Html;
 use yii\grid\GridView;
 
-$this->title = "Attain Procurement";
+$this->title = "TotalEnergies Procurement";
 $baseUrl = Yii::$app->request->baseUrl;
 
 //print_r($id); exit;

@@ -30,8 +30,8 @@ AppAsset::register($this);
 	<meta name="keywords" content="admin template, modern admin template, dashboard template, flat admin template, responsive admin template, web app, crypto dashboard, bitcoin dashboard">
 	<meta name="author" content="PIXINVENT">
 	
-	<link rel="apple-touch-icon" href="<?= $baseUrl; ?>/images/icon.png">
-    <link rel="shortcut icon" type="image/x-icon" href="<?= $baseUrl; ?>/favicon.png">
+	<link rel="apple-touch-icon" href="<?= $baseUrl; ?>/images/icon-1.png">
+    <link rel="shortcut icon" type="image/x-icon" href="<?= $baseUrl; ?>/images/icon-1.png">
     <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i%7CQuicksand:300,400,500,700" rel="stylesheet">
     <link href="http://fonts.cdnfonts.com/css/helvetica-neue-9" rel="stylesheet">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
@@ -94,9 +94,9 @@ AppAsset::register($this);
 <body class="vertical-layout vertical-menu-modern material-vertical-layout material-layout 2-columns   fixed-navbar" data-open="click" data-menu="vertical-menu-modern" data-col="2-columns">
 <?php $this->beginBody() ?>
 	<!-- BEGIN: Header-->
-	<nav class="header-navbar navbar-expand-lg navbar navbar-with-menu navbar-without-dd-arrow fixed-top navbar-semi-dark navbar-shadow">
+	<nav class="header-navbar navbar-expand-lg navbar navbar-with-menu navbar-without-dd-arrow fixed-top navbar-semi-dark navbar-shadow" style="background-color: #D53131!important;">
 		<div class="navbar-wrapper">
-			<div class="navbar-header" style="background-color: #B92027!important;">
+			<div class="navbar-header" style="background-color: #D53131!important;">
 				<ul class="nav navbar-nav flex-row">
 					<li class="nav-item mobile-menu d-lg-none mr-auto"><a class="nav-link nav-menu-main menu-toggle hidden-xs" href="#"><i class="ft-menu font-large-1"></i></a>
 					</li>
@@ -104,72 +104,93 @@ AppAsset::register($this);
 						<a class="navbar-brand" href="<?= $baseUrl; ?>/home/">
 							<h3 class="brand-text">Supplier Portal</h3>
 						</a>
-
 					</li>
-					<li class="nav-item d-none d-lg-block nav-toggle"><a class="nav-link modern-nav-toggle pr-0" data-toggle="collapse"><i class="toggle-icon ft-toggle-right font-medium-3 white" data-ticon="ft-toggle-right"></i></a></li>
-					<li class="nav-item d-lg-none"><a class="nav-link open-navbar-container" data-toggle="collapse" data-target="#navbar-mobile"><i class="material-icons mt-1">more_vert</i></a></li>
+					<!-- <li class="nav-item d-none d-lg-block nav-toggle"><a class="nav-link modern-nav-toggle pr-0" data-toggle="collapse"><i class="toggle-icon ft-toggle-right font-medium-3 white" data-ticon="ft-toggle-right"></i></a></li> -->
+					<li class="nav-item d-lg-none" style="text-color: !important;"><a class="nav-link open-navbar-container" data-toggle="collapse" data-target="#navbar-mobile"><i class="material-icons mt-1">more_vert</i></a></li>
 				</ul>
 			</div>
 			<div class="navbar-container content">
 				<div class="collapse navbar-collapse" id="navbar-mobile">
 					<ul class="nav navbar-nav mr-auto float-left">							
-						<li class="nav-item d-lg-block d-none"><a class="nav-link nav-link-expand" href="#"><i class="ficon ft-maximize"></i></a></li>
-						<li class="nav-item d-lg-block d-none"><a class="dropdown-toggle nav-link" href="#" data-toggle="dropdown"><?= $CompanyName; ?></a></li>
+						<li class="nav-item d-lg-block d-none"><a class="nav-link nav-link-expand" style="color: white!important;" href="#"><i class="ficon ft-maximize"></i></a></li>
 					</ul>
-					<ul class="nav navbar-nav float-right">
-						<li class="nav-item d-lg-block d-none">
-							<a href="<?= $baseUrl; ?>/site/logout" class="dropdown-item" href="login-with-bg-image.html">
-								<i class="material-icons">power_settings_new</i> 
-								Logout
-							</a>
-						</li>
-						<li class="nav-item d-lg-block d-none">
-							<a class="dropdown-item" href="<?= $baseUrl; ?>/supplierdata/user-profile"><i class="material-icons">person_outline</i> Edit Profile</a>
-						</li>
-					</ul>
+						<?php
+							$identity = Yii::$app->user->identity;
+						?>
+					<li class="dropdown dropdown-user">
+						<a class="nav-link dropdown-toggle link" data-toggle="dropdown" aria-expanded="false">
+						
+						<span class="mr-1 user-name text-bold-700" style="color: white"><?= is_object($identity)?$identity->FirstName.' '.$identity->MiddleName:'John Doe' ?></span>
+							<i class="material-icons" style="font-size: 48px; color: white;">account_circle</i>
+						</a>
+						<style>
+							.admin-dropdown-menu{
+								width: 200px;
+								background-color: #B92027!important;
+							}
+						</style>
+						<div class="dropdown-menu dropdown-arrow dropdown-menu-right admin-dropdown-menu" style="position: absolute;">
+							<div class="dropdown-arrow"></div>
+							<div class="dropdown-header">
+								<div style="text-align: center;">
+									User Profile
+								</div>
+							</div>
+							<div class="admin-menu-features" style="display: grid; grid-template-columns: repeat(2, 1fr); text-align: center;">
+								<a class="admin-features-item" href="<?= $baseUrl; ?>/supplierdata/user-profile" style="display: flex; flex-direction: column; align-items: center;">
+									<i class="material-icons">person</i>
+									<span>Profile</span>
+								</a>
+								<a class="admin-features-item" href="<?= $baseUrl; ?>/site/logout" style="display: flex; flex-direction: column; align-items: center;">
+									<i class="material-icons">logout</i>
+									<span>Logout</span>
+								</a>
+							</div>
+						</div>
+					</li>
 				</div>
 			</div>
 		</div>
 	</nav>
 	<!-- END: Header-->
 	<!-- BEGIN: Main Menu-->
-	<div class="main-menu material-menu menu-fixed menu-light menu-accordion menu-shadow" data-scroll-to-active="true">
-		<div style="background-color: #B92027!important" class="">
-			<div class="user-info text-center pb-2"><img class="user-img img-fluid rounded-circle w-0 mt-2" src="<?= $baseUrl; ?>/images/logo/portal.png" alt="" width="240" height="60" />
+	<div class="main-menu material-menu menu-fixed menu-light menu-accordion menu-shadow" data-scroll-to-active="true" style="background-color: #009EE5!important">
+		<div style="background-color: #009EE5!important" class="">
+			<div class="user-info text-center pb-2"><img class="user-img img-fluid rounded-circle w-0 mt-2"  />
 				<div class="name-wrapper d-block dropdown mt-1"><a class="" id="user-account" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="user-name">
 					<a class="white" href="<?= $baseUrl; ?>/supplierdata/profile"><?= $CompanyName; ?></a></span></a>	
 				</div>
 			</div>
 		</div>
-		<div class="main-menu-content" style="background-color: #B92027!important">
-			<ul style="background-color: #B92027!important" class="navigation navigation-main" id="main-menu-navigation" data-menu="menu-navigation">					
-				<li class=" navigation-header"><span data-i18n="nav.category.ecommerce">
-					<a style="background-color: #B92027!important" class="white" href="<?= $baseUrl; ?>/home/dashboard"><i class="material-icons">add_shopping_cart</i><span class="menu-title" data-i18n=""> DASHBOARD</span></a>
+		<div class="main-menu-content" style="background-color: #009EE5!important">
+			<ul  class="navigation navigation-main" id="main-menu-navigation" data-menu="menu-navigation">					
+				<li class="nav-item">
+					<a style="background-color: #009EE5!important" class="white" href="<?= $baseUrl; ?>/home/dashboard"><i class="material-icons">home</i><span class="menu-title" data-i18n=""> Dashboard</span></a>
 				</li>
 				<li class="nav-item">
-					<a style="background-color: #B92027!important" class="white" href="<?= $baseUrl; ?>/supplierdata/profile"><i class="material-icons">add_shopping_cart</i><span class="menu-title" data-i18n="">Business Particulars</span></a>
+					<a style="background-color: #009EE5!important" class="white" href="<?= $baseUrl; ?>/supplierdata/profile"><i class="material-icons">person</i><span class="menu-title" data-i18n="">Business Particulars</span></a>
 				</li>			
 				<li class=" nav-item">
-					<a style="background-color: #B92027!important" class="white" href="<?= $baseUrl; ?>/home/favourites"><i class="material-icons">add_shopping_cart</i><span class="menu-title" data-i18n="">My Favourites</span></a>
+					<a style="background-color: #009EE5!important" class="white" href="<?= $baseUrl; ?>/home/favourites"><i class="material-icons">star</i><span class="menu-title" data-i18n="">My Favourites</span></a>
 				</li>			
 				<li class=" nav-item">
-					<a style="background-color: #B92027!important" class="white" href="<?= $baseUrl; ?>/home/successful-applications"><i class="material-icons">add_shopping_cart</i><span class="menu-title" data-i18n="">Award pending Acceptance</span></a>
+					<a style="background-color: #009EE5!important" class="white" href="<?= $baseUrl; ?>/home/successful-applications"><i class="material-icons">pending</i><span class="menu-title" data-i18n="">Award Pending Acceptance</span></a>
 				</li>
 				<li class=" nav-item">
-					<a style="background-color: #B92027!important" class="white" href="<?= $baseUrl; ?>/home/applications"><i class="material-icons">add_shopping_cart</i><span class="menu-title" data-i18n="">My Applications</span></a>
+					<a style="background-color: #009EE5!important" class="white" href="<?= $baseUrl; ?>/home/applications"><i class="material-icons">approval</i><span class="menu-title" data-i18n="">My Applications</span></a>
 				</li>				
-				<li class=" nav-item"><a style="background-color: #B92027!important" class="white" href="#"><i class="material-icons">add_shopping_cart</i><span class="menu-title" data-i18n="nav.menu_levels.main">Tenders</span></a>
-					<ul class="menu-content" style="background-color: black">
+				<li class=" nav-item"><a style="background-color: #009EE5!important" class="white" href="#"><i class="material-icons">touch_app</i><span class="menu-title" data-i18n="nav.menu_levels.main">Tenders</span></a>
+					<ul class="menu-content" style="background-color: #912ECB">
 						<li class="menu-item">
-							<a class="white" href="/home/list?active=1"><i class="material-icons">add_shopping_cart</i><span class="menu-title" data-i18n="">Open RFX</span></a>
+							<a class="white" href="/home/list?active=1"><i class="material-icons">lock_open</i><span class="menu-title" data-i18n="">Open RFX</span></a>
 						</li>						
 						<li class="menu-item">
-							<a class="white" href="/home/list?active=0"><i class="material-icons">add_shopping_cart</i><span class="menu-title" data-i18n="">Expired RFX</span></a>
+							<a class="white" href="/home/list?active=0"><i class="material-icons">lock</i><span class="menu-title" data-i18n="">Expired RFX</span></a>
 						</li>
 					</ul>
 				</li>
 				<li class=" nav-item">
-					<a style="background-color: #B92027!important" class="white" href="/home/help"><i class="material-icons">help</i><span class="menu-title" data-i18n="">Help</span></a>
+					<a style="background-color: #009EE5!important" class="white" href="/home/help"><i class="material-icons">help</i><span class="menu-title" data-i18n="">Help</span></a>
 				</li>	
 			</ul>
 		</div>
@@ -180,30 +201,17 @@ AppAsset::register($this);
 
 	 <!-- BEGIN: Content-->
 	<div class="app-content content">
-        <div class="content-header row">
-            <div class="content-header-dark bg-img col-12">
-                <div class="row">
-                    <div class="content-header-left col-md-12 col-12 mb-2">
-                        <h3 class="content-header-title white">Procurement</h3>
-                        <div class="row breadcrumbs-top">
-                            <div class="breadcrumb-wrapper col-12">
-                                <ol class="breadcrumb">
-                                    <li class="breadcrumb-item active">
-                                        <a href="<?= $baseUrl; ?>/home/index" class="content-header-title white">Home</a></span></a>
-                                    </li>                                    
-                                </ol>
-                                
-                            </div>
-                        </div>
-                    </div>                    
-                </div>
-            </div>
-        </div>
         <div class="content-wrapper">
             <div class="content-body">
 
             <!----Body   -->
-            		<?= $content ?>
+			<?= Breadcrumbs::widget([
+				'itemTemplate' => "<div style='color: #19AAD8;'>{link}</div> / ",
+				'activeItemTemplate' => "<div style='color: #19AAD8;'>{link}</div>",
+				'links' => isset($this->params['breadcrumbs']) ? $this->params['breadcrumbs'] : [],
+			]) ?>
+			<?= $content ?>
+
             <!-- end Body -->
 
             </div>
@@ -215,9 +223,9 @@ AppAsset::register($this);
 
 	<!-- BEGIN: Footer-->
 	<footer class="footer footer-static footer-light navbar-shadow">
-        <p class="clearfix blue-grey lighten-2 text-sm-center mb-0 px-2" style="color:#36454F !important;"><span class="float-md-left d-block d-md-inline-block"><b>Copyright &copy; <?= date('Y') ?> <a class="text-bold-800 grey darken-2" href="http://attain-es.com"style="color:#36454F !important;" target="_blank">Attain Enterprise Solutions Limited</a></b></span><span class="float-md-right d-none d-lg-block"><b>Powered By <a class="text-bold-800 grey darken-2" href="http://attain-es.com" style="color:#36454F !important;" target="_blank">Attain Enterprise Solutions Limited</a></b><span id="scroll-top"></span></span></p>
+        <p class="clearfix blue-grey lighten-2 text-sm-center mb-0 px-2" style="color:#36454F !important;"><span class="float-md-left d-block d-md-inline-block"><b>Copyright &copy; <?= date('Y') ?> <a class="text-bold-800 grey darken-2" href="https://tepngcpfa.com/"style="color:#36454F !important;" target="_blank">TotalEnergies EP Nigeria CPFA</a></b></span><span class="float-md-right d-none d-lg-block"><b>Powered By <a class="text-bold-800 grey darken-2" href="http://attain-es.com" style="color:#36454F !important;" target="_blank">Attain Enterprise Solutions Limited</a></b><span id="scroll-top"></span></span></p>
     </footer>
-	<!-- END: Footer-->
+	<!-- END: Footer--> 
 	
 	<!-- BEGIN: Vendor JS-->
 	<script src="<?= $baseUrl; ?>/vendors/js/material-vendors.min.js"></script>

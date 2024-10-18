@@ -686,7 +686,6 @@ public function hasprofile(){
          $filter['No']= $jobid;
 
          $result = Yii::$app->navhelper->getData($service,$filter);
-        //  var_dump($result).exit();
          $cats = [];
          if(is_array($result)){
             foreach($result as $res){

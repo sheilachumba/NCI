@@ -169,7 +169,7 @@ class RecruitmentController extends Controller
         ]);
     }
 
-    public function actionVacancies($closed = 0)
+    /*public function actionVacancies($closed = 0)
     {
         if (Yii::$app->user->isGuest) {
             $this->layout = 'guesttest';
@@ -216,7 +216,61 @@ class RecruitmentController extends Controller
             'jobs' => $jobs,
             'provider' => $vacanciesProvider,
         ]);
+    }*/
+    public function actionVacancies($closed = 0)
+{
+    if (Yii::$app->user->isGuest) {
+        $this->layout = 'guesttest';
     }
+
+    $jobs = json_decode($this->actionRneeds($closed));
+    $model = [];
+    $id = 0;
+
+    $currentDate = date('Y-m-d'); 
+
+    if (is_array($jobs)) {
+        foreach ($jobs as $job) {
+            $jobEndDate = isset($job->End_Date) ? date('Y-m-d', strtotime($job->End_Date)) : null;
+            
+            if (($closed == 0 && $jobEndDate >= $currentDate) || ($closed == 1 && $jobEndDate < $currentDate)) {
+                ++$id;
+                $model[] = [
+                    'Key' => $job->Key,
+                    'id' => $id,
+                    'No' => $job->No,
+                    'Job_ID' => isset($job->Job_ID) ? $job->Job_ID : 'Not Set',
+                    'Date' => isset($job->Date) ? $job->Date : 'Not Set',
+                    'Description' => isset($job->Description) ? $job->Description : 'Not Set',
+                    'Global_Dimension_1_Code' => isset($job->Global_Dimension_1_Code) ? $job->Global_Dimension_1_Code : 'Not Set',
+                    'Reason_for_Recruitment' => isset($job->Reason_for_Recruitment) ? $job->Reason_for_Recruitment : 'Not Set',
+                    'Requested_By' => isset($job->Requested_By) ? $job->Requested_By : 'Not Set',
+                    'Type' => isset($job->Job_ID) ? $job->Job_ID : 'Not Set',
+                    'Expected_Reporting_Date' => isset($job->Expected_Reporting_Date) ? $job->Expected_Reporting_Date : 'Not Set',
+                    'Status' => isset($job->Status) ? $job->Status : 'Not Set',
+                    'Start Date' => isset($job->Start_Date) ? $job->Start_Date : 'Not Set',
+                    'Application Deadline' => isset($job->End_Date) ? date('d/m/Y', strtotime($job->End_Date)) : 'Not Set',
+                ];
+            }
+        }
+    }
+
+    $vacanciesProvider = new ArrayDataProvider([
+        'allModels' => $model,
+        'pagination' => [
+            'pageSize' => 10,
+        ],
+        'sort' => [
+            'attributes' => ['No', 'Description', 'Type', 'Application Deadline'],
+        ],
+    ]);
+
+    return $this->render('vacancies', [
+        'jobs' => $jobs,
+        'provider' => $vacanciesProvider,
+    ]);
+}
+
 
 
     public function actionVacancytest()
@@ -480,6 +534,7 @@ class RecruitmentController extends Controller
     public function actionAttachments($closed = 0)
     {
         $service = Yii::$app->params['ServiceName']['Attachments'];
+        // var_dump($service).exit;
         if (Yii::$app->request->post()) {
             //var_dump(Yii::$app->request->post()['DocumentNo']).exit();
             if (sizeof($_FILES)) {
@@ -595,7 +650,7 @@ class RecruitmentController extends Controller
     public function actionGetdocname($doc_no){
         $filter = ['Code' => $doc_no];
         $result = Yii::$app->navhelper->getData('HrDocuments', $filter);
-        return $result[0]->Description;
+        return $result->ReadMultiple_Result->HRDocuments[0]->Description;
     }
 
     public function actionDocuments()
@@ -733,18 +788,15 @@ class RecruitmentController extends Controller
     {
 
         if ($closed == 1){
-            $service = Yii::$app->params['ServiceName']['RecruitmentNeedsClosed'];
-        // var_dump($service);exit;
+            // $service = Yii::$app->params['ServiceName']['RecruitmentNeedsClosed'];
+            $service = Yii::$app->params['ServiceName']['RecruitmentNeeds'];
         }
         else
-            $service = Yii::$app->params['ServiceName']['RecruitmentNeeds'];
-
-
+        $service = Yii::$app->params['ServiceName']['RecruitmentNeeds'];
+    
         $result = Yii::$app->navhelper->getData($service);
 
         return json_encode($result); 
-
-
     }
 
     //get intership positions
@@ -783,7 +835,6 @@ class RecruitmentController extends Controller
     {
         $jobid = Yii::$app->recruitment->jobid($id);
         $rescategories = Yii::$app->recruitment->jobresponsibilitiescategories($jobid);
-        // var_dump($rescategories).exit();
         if (Yii::$app->user->isGuest) {
             $this->layout = 'guesttest';
         }
@@ -858,6 +909,7 @@ class RecruitmentController extends Controller
         $service = Yii::$app->params['ServiceName']['Job_Application_Card'];
         $filter = ['ApplicationNo' => $jobapplicantid];
 
+        // var_dump($filter);exit; 
         $result = Yii::$app->navhelper->getData($service, $filter);
         return $this->render('application', ['application' => $result]);
 
@@ -873,7 +925,7 @@ class RecruitmentController extends Controller
         $filter = ['Applicant_ID' => $applicantid];
         
         $result = Yii::$app->navhelper->getData($service, $filter);
-        // var_dump($applicantid);exit; 
+        // var_dump($result);exit; 
         $model = [];
         $count = 0;
         if ($applicantid) {

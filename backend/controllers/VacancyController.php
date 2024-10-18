@@ -73,11 +73,11 @@ class VacancyController extends Controller
     {
 
         if ($closed == 1)
-            $service = Yii::$app->params['ServiceName']['RecruitmentNeedsClosed'];
+        $service = Yii::$app->params['ServiceName']['RecruitmentNeeds'];
         else
-            $service = Yii::$app->params['ServiceName']['RecruitmentNeeds'];
+        $service = Yii::$app->params['ServiceName']['RecruitmentNeedsClosed'];
 
-        
+            
         $result = Yii::$app->navhelper->getData($service);
 
         return json_encode($result); //Array of objects
