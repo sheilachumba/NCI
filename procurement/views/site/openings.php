@@ -1,7 +1,6 @@
 <?php
 use yii\helpers\Html;
 use yii\grid\GridView;
-//var_dump( $tenderProvider->allModels[0]['Procument_Method']).exit();
 ?>
 
 

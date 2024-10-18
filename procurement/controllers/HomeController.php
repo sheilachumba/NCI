@@ -53,7 +53,7 @@ class HomeController extends Controller
                         'roles' => ['@'],
                     ],
                     [
-                        'actions' => ['index'],
+                        'actions' => ['index', 'viewref'],
                         'allow' => true,
                         'roles' => ['?'],
                     ],
@@ -108,7 +108,7 @@ class HomeController extends Controller
 		];        
         return $Statistics;        
     }
-    public function actionFavourites($ref=''){  
+    public function actionFavourites($ref=''){ 
         $SupplierID = Yii::$app->user->identity->ApplicantId;
         $Company = $this->companyName();
         $DBCompany = Yii::$app->params['DbName'];

@@ -23,7 +23,7 @@ $baseUrl = Yii::$app->request->baseUrl;
                         <p><strong>My Applications</strong></p>
                         <p>A list of tenders that the organization has participated in via the portal</p>
                         <p><strong>RFX</strong></p>
-                        <p>Menu containing available Attain tender opportunities that a supplier can participate in. It contains two menus ie</p>
+                        <p>Menu containing available TotalEnergies tender opportunities that a supplier can participate in. It contains two menus ie</p>
                         <ul>
                             <li>Open RFX - List of tenders that are still available for participation</li>
                             <li>Expired RFX - List of tenders that were available but have since closed</li>
@@ -43,7 +43,7 @@ $baseUrl = Yii::$app->request->baseUrl;
                         </ul>
                         <p>You will receive an email acknowledgement</p>
                         <p>*If you choose to respond with a no quote, on step 8: click <strong>SUBMIT A NO QUOTE RESPONSE&nbsp;</strong></p>
-                        <p>Incase of any challenge get in touch with us on <a href="mailto:procurement@attain-es.com"><strong>procurement@attain-es.com</strong></a></p>
+                        <p>Incase of any challenge get in touch with us on <a href="mailto:pensioncare@tepngcpfa.com"><strong>pensioncare@tepngcpfa.com</strong></a></p>
                     </div>
                 </div>
             </div>

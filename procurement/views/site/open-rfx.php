@@ -1,62 +1,62 @@
-
 <?php
-
-/* @var $this yii\web\View */
 use yii\helpers\Html;
 use yii\grid\GridView;
-
+// var_dump($tenderProvider);exit;
 ?>
-<!-- Form wizard with number tabs section start -->
-<!-- Custom Listgroups start -->
-<section id="custom-listgroup">                    
-    <div class="row match-height">
-        <div class="col-lg-12 col-md-12">
-            <div class="card">
-                <div class="card-header">                   
-                    <h4 class="card-title text-uppercase"><?=$this->title;?></h4>
-                </div>
-                <div class="card-content collapse show">
-                    <div class="card-body">
-                        <?php if (Yii::$app->session->hasFlash('success')){ ?>
-                            <div class="alert alert-success alert-dismissable">
-                            <button aria-hidden="true" data-dismiss="alert" class="close" type="button">×</button>
-                            <h4><i class="icon fa fa-check"></i>Success</h4>
-                            <?= Yii::$app->session->getFlash('success') ?>
-                            </div>
-                        <?php } ?>
-                        <?php if (Yii::$app->session->hasFlash('error')){  // display error message ?>
-                            <div class="alert alert-danger alert-dismissable">
-                            <button aria-hidden="true" data-dismiss="alert" class="close" type="button">×</button>
-                            <h4><i class="icon fa fa-check"></i>Error! </h4>
-                            <?= Yii::$app->session->getFlash('error') ?>
-                            </div>
-                        <?php } ?>
-                        <table class="table table-striped table-condensed table-bordered" id="takataka"></table>
-                        
-                        <?=$this->registerJs(
-                            "$(function(){
-                                $('#takataka').DataTable({                                    
-                                    data: $tenderProvider,
-                                    columns: [
-                                        { title: '#' },
-                                        { title: 'Reference No.' },
-                                        { title: 'Title' },
-                                        { title: 'Starting Date' },
-                                        { title: 'Closing Date' },
-                                        { title: 'Response Status' },
-                                        { title: 'Action' }
-                                    ],
-                                    columnDefs: [
-                                        { type: 'date-euro', targets: 3 }
-                                    ]
-                                });
-                            });"); ?>
-                    </div>
-                </div>
-            </div>
-        </div>                        
-    </div>
-</section>                
-                <!-- Form wizard with vertical tabs section end -->
 
-    <!-- END: Content-->
+
+<section id="card-bordered-options">
+    
+    <div class="row">
+        <div class="col-12 mt-0">
+            <h1 class="text-center"><b>TotalEnergies EP Nigeria CPFA Suppliers Portal</b></h1>
+			<hr>
+            <p>Below is a listing of the available openings that you may be interested in. You will need to create an acount in order to apply or download documents.</p>
+        </div>
+    </div>
+    <div class="card border-danger">
+        <div class="card-header">
+            <h4 class="card-title">Open Tenders</h4>
+        </div>
+        <div class="card-content collapse show">
+                
+        <div class="card-body">
+    <?= GridView::widget([
+        'dataProvider' => $tenderProvider,
+        'columns' => [
+            ['class' => 'yii\grid\SerialColumn'], // Auto-incrementing index
+
+            [
+                'attribute' => 'No',
+                'label' => 'Reference No.',
+            ],
+            [
+                'attribute' => 'Title',
+                'label' => 'Title',
+            ],
+            [
+                'attribute' => 'StartDate',
+                'label' => 'Starting Date',
+                'format' => 'raw', // Optional: display in raw format
+            ],
+            [
+                'attribute' => 'EndDate',
+                'label' => 'Closing Date',
+                'format' => 'raw', // Optional: display in raw format
+            ],
+            [
+                'attribute' => 'Action',
+                'label' => 'Action',
+                'format' => 'raw', // Display as raw HTML for buttons
+            ],
+        ],
+    ]); ?>
+</div>
+        </div>
+    </div>
+</section>
+
+
+
+                                                            
+                                                       

@@ -173,9 +173,9 @@ AppAsset::register($this);
 				<li class=" nav-item">
 					<a style="background-color: #009EE5!important" class="white" href="<?= $baseUrl; ?>/home/favourites"><i class="material-icons">star</i><span class="menu-title" data-i18n="">My Favourites</span></a>
 				</li>			
-				<li class=" nav-item">
+				<!-- <li class=" nav-item">
 					<a style="background-color: #009EE5!important" class="white" href="<?= $baseUrl; ?>/home/successful-applications"><i class="material-icons">pending</i><span class="menu-title" data-i18n="">Award Pending Acceptance</span></a>
-				</li>
+				</li> -->
 				<li class=" nav-item">
 					<a style="background-color: #009EE5!important" class="white" href="<?= $baseUrl; ?>/home/applications"><i class="material-icons">approval</i><span class="menu-title" data-i18n="">My Applications</span></a>
 				</li>				

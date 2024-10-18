@@ -32,7 +32,7 @@ class SiteController extends Controller
                 'class' => AccessControl::className(),
                 'rules' => [
                     [
-                        'actions' => ['verify-email', 'login', 'error', 'index','captcha','login','register','view','apply','about','reset-password', 'requestpasswordreset','validatetoken','tor'],
+                        'actions' => ['verify-email', 'login', 'error', 'index','captcha','login','register','view','apply','about','reset-password', 'requestpasswordreset','validatetoken','tor','viewref'],
                         'allow' => true,
                     ],                    
                     [
@@ -111,62 +111,39 @@ class SiteController extends Controller
      *
      * @return string
      */
-    public function actionIndex(){
+    public function actionIndex() {
         if (!Yii::$app->user->isGuest) {
             return $this->redirect(['home/dashboard']);
         }             
-        $RfxList = $this->GetRfx();
-        var_dump($RfxList).exit();
-        $DataArray=[];
+    
+        $RfxList = $this->GetRfx(1);
+        $DataArray = [];
         $Count = 1;
+    
         foreach($RfxList as $Rfx){           
-            $DataArray[]= [  
-                $Count++,           
-                $Rfx['No'],
-                $Rfx['Title'],
-                date('d/m/Y h:i a', strtotime($Rfx['StartDate'])),
-                date('d/m/Y h:i a', strtotime($Rfx['EndDate'])),
-                // $Rfx['Status'],
-                '',
-                '<a style="text-transform: none;" href="/home/viewref?ref='.$Rfx['No'].'" class="btn btn-primary btn-sm">View</a>
-                <a style="text-transform: none;" href="/home/favourites?ref='.$Rfx['No'].'" class="btn btn-danger btn-sm">Favorite</a>
-                '                      
+            $DataArray[] = [
+                'id' => $Count++,           
+                'No' => $Rfx['No'],
+                'Title' => $Rfx['Title'],
+                'StartDate' => date('d/m/Y h:i a', strtotime($Rfx['StartDate'])),
+                'EndDate' => date('d/m/Y h:i a', strtotime($Rfx['EndDate'])),
+                'Action' => '<a style="text-transform: none;" href="viewref?ref=' . $Rfx['No'] . '" class="btn btn-primary btn-sm">View</a>'
             ];
         }
-        /* $today = date('Y-m-d');        
-        $service = Yii::$app->params['ServiceName']['ApprovedTenderList']; // ApprovedTenderList
-        $tenders = Yii::$app->navhelper->getData($service);
-        $tempFilter = ['EOI', 'OT', 'RFP'];
-        // $tempFilter = [];
-        
-        $TENDER=[];         
-        foreach($tenders as $v){
-            if(date('Y-m-d', strtotime(@$v->Closing_Date_Time)) < $today) continue;
-            if(in_array(@$v->Procument_Method, $tempFilter)) continue;       
-            $TENDER[]= [                    
-                'Key' => $v->Key,
-                'No' => $v->No,
-                'Title' => isset($v->Title)?$v->Title:'',
-                'Procument_Method' => @$v->Procument_Method,                    
-                'EndDate'=>isset($v->Closing_Date_Time)?$v->Closing_Date_Time:'',
-            ];
-        }             
-        
+    
         $tenderProvider = new ArrayDataProvider([
-            'allModels' => $TENDER,
+            'allModels' => $DataArray,
             'pagination' => [
-                'pageSize' => 5,
+                'pageSize' => 10, 
             ],
-            'sort' => [
-                'attributes' => ['No', 'Title'],
-            ],
-        ]); */            
+        ]);
+    
         return $this->render('home', [
-            'tenderProvider'=> json_encode($DataArray)
+            'tenderProvider' => $tenderProvider,
         ]);
     }
     
-    public function GetRfx(){             
+    public function GetRfx($active){             
         $today = date('Y-m-d');        
         $service = Yii::$app->params['ServiceName']['ApprovedTenderList'];
         $filter = [
@@ -189,11 +166,86 @@ class SiteController extends Controller
                 'EndDate'=>isset($v->Closing_Date_Time)?$v->Closing_Date_Time:'',
             ];
         }
-        // var_dump($TENDER).exit();
         return $TENDER;
-
     }
     
+    public function actionViewref($ref)
+    {
+        if (!Yii::$app->user->isGuest) {
+            return $this->redirect(['home/dashboard']);
+        } 
+        $service = Yii::$app->params['ServiceName']['QuotationsOnPortalCard'];
+        $filter = array('No' => $ref);
+        $navData=Yii::$app->navhelper->getData($service,$filter);
+        $service = Yii::$app->params['ServiceName']['TenderEvaluationList'];
+        $RequirementsFilter = array('No' => $ref);
+
+        $list=Yii::$app->navhelper->getData($service, $RequirementsFilter);
+        $service = Yii::$app->params['ServiceName']['FinancialResponseLines'];
+       
+        $DataArray=[];
+        $Requirements=[];
+        $financedata=[];
+        $ClosingDate = '';
+        //print_r($navData); exit;
+        foreach($navData as $v) {
+            //print_r($v); exit;    
+            $ClosingDate = @$v->Closing_Date_Time;
+            $DataArray[]= [                
+                'Key' => $v->Key, 
+                'No'=> @$v->No, 
+                'Doc'=> @$v->Document_No,
+                'Procurement_Method' => @$v->Procument_Method,
+                'Title'=>isset($v->Title)?$v->Title:'',
+                'Requisition_No'=>isset($v->Requisition_No)?$v->Requisition_No:0,
+                'Procurement_Plan_No'=>isset($v->Procurement_Plan_No)?$v->Procurement_Plan_No:0,
+                'Advert_Start_Date'=>isset($v->Advert_Start_Date)?$v->Advert_Start_Date:0,
+                'Closing_Date'=>isset($v->Closing_Date_Time)?$v->Closing_Date_Time:'',
+                'Creation_Date'=>isset($v->Creation_Date)?$v->Creation_Date:'',
+                'TOR_File_Name'=>@$v->TOR_File_Name, 
+            ];
+        }    
+        $Technical = array();
+        $Mandatory = array();        
+        foreach($list as $v){            
+            if(@$v->Evaluation_Stage == 'MANDATORY'){
+                $Mandatory[] = [                    
+                    'Key' => $v->Key, 
+                    'Document_Type' => @$v->Document_Type,
+                    'Response_Answer_Type'=>isset($v->Response_Answer_Type)?$v->Response_Answer_Type:'',
+                    'RFP_No'=>isset($v->RFP_No)?$v->RFP_No:'',
+                    'Question'=>isset($v->Question)?$v->Question:'',
+                    'Document_Type_Description'=>isset($v->Document_Type_Description)?$v->Document_Type_Description:'',
+                    'Mandatory' => @$v->Evaluation_Stage,
+                ];
+            }  
+            if(@$v->Evaluation_Stage == 'TECHNICAL'){
+                $Technical[] = [                    
+                    'Key' => $v->Key,
+                    'Document_Type' => @$v->Document_Type,
+                    'Response_Answer_Type'=>isset($v->Response_Answer_Type)?$v->Response_Answer_Type:'',
+                    'RFP_No'=>isset($v->RFP_No)?$v->RFP_No:'',
+                    'Question'=>isset($v->Question)?$v->Question:'',
+                    'Document_Type_Description'=>isset($v->Document_Type_Description)?$v->Document_Type_Description:'',
+                    'Mandatory' => @$v->Evaluation_Stage,
+                ];
+            }            
+        }
+        $financedata = @$navData[0]->Procurement_Request_Lines->Procurement_Request_Lines;        
+        $headerProvider = new ArrayDataProvider([
+            'allModels' => $DataArray,
+            'pagination' => ['pageSize' => 10],
+            'sort' => [
+                'attributes' => ['No', 'Title'],
+            ],
+        ]);
+              
+        return $this->render('view_rfx',[
+            'DataArray'=>$DataArray[0], 'headerProvider'=> $headerProvider, 'Technical'=> $Technical,
+            'financedata'=>$financedata, 'Mandatory' => $Mandatory, 'ClosingDate' => $ClosingDate,
+        ]);
+    }
+	
     public function actionView($id,$myService){
         $filter = ['No'=>$id];
         $NavData = null;
