@@ -36,7 +36,7 @@ use yii\captcha\Captcha;
             <?php $form = ActiveForm::begin(['id' => 'login-form']); ?>
             <h4 style="padding: 5px; background-color: #0cad59;" class="">Business Details</h4>
             <?= $form->field($model, 'CompanyName')->textInput() ?>
-            <?= $form->field($model, 'KRA_PIN')->textInput(['placeholder' => 'A123456789B']) ?>
+            <?= $form->field($model, 'KRA_PIN')->textInput(['placeholder' => 'xxxxxxxxxxx'])->label('Tax Identification Number') ?>
             <div class="row">
               <div class="col-md-6">
                 <?= $form->field($model, 'Cell')->textInput() ?>

@@ -6,7 +6,7 @@ use yii\grid\GridView;
 
 $this->title = $DataArray['Title'];
 $baseUrl = Yii::$app->request->baseUrl;
-$this->params['breadcrumbs'][] = ['label'=>'Open RFX','url'=>['/home/list']];
+$this->params['breadcrumbs'][] = ['label'=>'Open RFX','url'=>['/home/applications']];
 $this->params['breadcrumbs'][] = $this->title;
 
 ?>

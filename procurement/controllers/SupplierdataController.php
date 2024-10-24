@@ -121,9 +121,9 @@ class SupplierdataController extends Controller
         $Profile = Yii::$app->user->identity;
         $this->layout = 'main';   
         if($Profile->load(Yii::$app->request->post())){
-            //ensure no changes in company name and KRA PIN
+            //ensure no changes in company name and Tax_Registration_No
             $Profile->CompanyName = Yii::$app->user->identity->CompanyName;
-            $Profile->KRA_PIN = Yii::$app->user->identity->KRA_PIN;
+            $Profile->Tax_Registration_No = Yii::$app->user->identity->Tax_Registration_No;
             $Profile->Cell = Yii::$app->request->post("User")['Cell'];
             $Profile->Email = Yii::$app->request->post("User")['Email'];
             $Profile->FirstName = Yii::$app->request->post("User")['FirstName'];
@@ -203,7 +203,6 @@ class SupplierdataController extends Controller
         
         if($model->load(Yii::$app->request->post()) && $model->validate()){
             $Params = Yii::$app->request->post('BusinessDirectors');
-            // print_r( $model); exit;
             $Key = $Params['Key'];
             $Service = Yii::$app->params['ServiceName']['BusinessDirectorsCard'];
             $Params['No'] = $SupplierID;            
@@ -221,6 +220,7 @@ class SupplierdataController extends Controller
             else{
                 if($Key){
                     $Result = Yii::$app->navhelper->updateData($Service,$Params);
+                    // print_r( $Result); exit;
                 }
                 else{                 
                     $Result = Yii::$app->navhelper->postData($Service,$Params);
@@ -269,7 +269,7 @@ class SupplierdataController extends Controller
                 'Citizenship' => @$v->Citizenship, 
                 'Relationship' => @$relArray[@$v->Relationship],
                 'Shares' => @$v->Shares,
-                'KRA_PIN' => @$v->KRA_PIN,
+                'Tax_Registration_No' => @$v->Tax_Registration_No,
                 'Line_No' => @$v->Line_No,
                 'TotalShares'=> $totalShares,      
             ];
@@ -524,35 +524,30 @@ class SupplierdataController extends Controller
         if(Yii::$app->request->post()){
             $Params = Yii::$app->request->post();
             foreach($Params as $DocumentTypeID => $DocumentParams){
-                if(@$DocumentParams['useexisting']){
-                    // No uploading, use existing
-                    $DocumentID = $DocumentParams['useexisting'];
-                }
-                else{
-                    // Upload the file
-                    $FilesModel = new UploadFiles();
-                    $FilesModel->uploadFile = UploadedFile::getInstanceByName($DocumentTypeID.'[file]'); 
+                
+                // Upload the file
+                $FilesModel = new UploadFiles();
+                $FilesModel->uploadFile = UploadedFile::getInstanceByName($DocumentTypeID.'[file]'); 
+                
+                if ($FilesModel->uploadFile) {
+                    $DocumentMetadata = [
+                        'RFX' => 'APPLICATION',
+                        'TenderNumber' => 'Applying for Prequalification',
+                        'SupplierNumber' => strtoupper(Yii::$app->user->identity->{'ApplicantId'}),
+                        'DocumentType' => $DocumentParams['id'],
+                    ];
+                    $UploadedFileName = $FilesModel->uploadfile($DocumentMetadata);
                     
-                    if ($FilesModel->uploadFile) {
-                        $DocumentMetadata = [
-                            'RFX' => 'APPLICATION',
-                            'TenderNumber' => 'Applying for Prequalification',
-                            'SupplierNumber' => strtoupper(Yii::$app->user->identity->{'ApplicantId'}),
-                            'DocumentType' => $DocumentParams['id'],
-                        ];
-                        $UploadedFileName = $FilesModel->uploadfile($DocumentMetadata);
-                        
-                        // Delete all existing files of this type
-                        $ExistingFilter = [
-                            'Supplier' => Yii::$app->user->identity->ApplicantId,
-                            'Document_Type' => $DocumentTypeID,
-                            'Deleted' => 0               
-                        ];
-                        $ExistingDocuments = Yii::$app->navhelper->getData($SupDocsService, $ExistingFilter);
-                        
-                        foreach($ExistingDocuments as $ExistingDocument){
-                            Yii::$app->navhelper->updateData($SupDocsService, ['Key' => $ExistingDocument->Key, 'Deleted' => 1]);
-                        }
+                    // Delete all existing files of this type
+                    $ExistingFilter = [
+                        'Supplier' => Yii::$app->user->identity->ApplicantId,
+                        'Document_Type' => $DocumentTypeID,
+                        'Deleted' => 0               
+                    ];
+                    $ExistingDocuments = Yii::$app->navhelper->getData($SupDocsService, $ExistingFilter);
+                    
+                    foreach($ExistingDocuments as $ExistingDocument){
+                        Yii::$app->navhelper->updateData($SupDocsService, ['Key' => $ExistingDocument->Key, 'Deleted' => 1]);
                     }
                 }
             }
@@ -572,6 +567,7 @@ class SupplierdataController extends Controller
                 'expires' => @$DocumentType->Document_Expires,
             );  
         }
+        // var_dump($DocumentsList);exit;
         $ExistingFilter = array(
             'Supplier' => Yii::$app->user->identity->ApplicantId,
             'Deleted' => 0               
@@ -589,8 +585,9 @@ class SupplierdataController extends Controller
     public function actionSubmit(){
         $this->layout = 'main';
         $SupplierID = Yii::$app->user->identity->ApplicantId;              
-        $SupplierSVC = Yii::$app->params['ServiceName']['SupplierDataList'];
+        $SupplierSVC = Yii::$app->params['ServiceName']['SupplierDataCard'];
         $Supplier = Yii::$app->navhelper->getData($SupplierSVC,['No'=>$SupplierID]);
+        // var_dump($Supplier);exit;
         //applied categories
         $Service = Yii::$app->params['ServiceName']['PrequalificationApplication'];
         $OpenCategories = Yii::$app->navhelper->getData($Service, ['Supplier_ID' => $SupplierID, 'Status' => 'Open', 'Prequalification_Period' => $this->Getperiod()]);
@@ -639,9 +636,11 @@ class SupplierdataController extends Controller
     }
 
     public function actionViewDocument($ref){
+        return Yii::$app->session->setFlash('error', "Document download is coming soon?");
         $SupplierID = Yii::$app->user->identity->ApplicantId;
         $DocsService = Yii::$app->params['ServiceName']['SupplierDocuments'];
-        $SupplierDoc = Yii::$app->navhelper->getData($DocsService,['No' => $ref, 'Supplier' => $SupplierID]);
+        $SupplierDoc = Yii::$app->navhelper->getData($DocsService,['Document_Type' => $ref, 'Supplier' => $SupplierID]);
+        var_dump($SupplierDoc);exit;
         $SupplierDoc = $SupplierDoc[0];
         
         $FileURL = @$SupplierDoc->DucumentURL;
@@ -743,12 +742,12 @@ class SupplierdataController extends Controller
             else{
                 $profile->$name = $value;
             }
-            $profile->KRA_PIN = $identity->KRA_PIN;
+            $profile->Tax_Registration_No = $identity->KRA_PIN;
         }
         if(!$identity->ApplicantId){
             $profile->Email = $identity->Email;
             $profile->Telephone = $identity->Cell;
-            $profile->KRA_PIN = $identity->KRA_PIN;
+            $profile->Tax_Registration_No = $identity->KRA_PIN;
             $profile->Name = $identity->CompanyName;
         }
         return $profile;
@@ -798,10 +797,10 @@ class SupplierdataController extends Controller
     }
 
     private function getBank($id){
-        $service = Yii::$app->params['ServiceName']['BankNames']; 
-        $ls = Yii::$app->navhelper->getData($service,['Bank_Code'=>$id]);
+        $service = Yii::$app->params['ServiceName']['SupplierBanks']; 
+        $ls = Yii::$app->navhelper->getData($service,['Code'=>$id]);
         if(is_array($ls)){
-            return @$ls[0]->Bank_Name;
+            return @$ls[0]->Name;
         }
         else{
             return '';

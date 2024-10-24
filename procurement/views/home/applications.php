@@ -28,17 +28,17 @@ $this->params['breadcrumbs'][] = $this->title;
                                     $('#applist').DataTable({                                    
                                         data: $RfxList,
                                         columns: [
-                                            { title: '#' },
-                                            { title: 'Reference No.' },
-                                            { title: 'Title' },
-                                            { title: 'Date Submitted' },
-                                            { title: 'Closing Date' },
-                                            { title: 'Opening Date' },
-                                            { title: 'Successful' },
-                                            { title: 'Action', width: '30%'}
-                                        ]
+                                                { title: '#' },
+                                                { title: 'Reference No.' },
+                                                { title: 'Title' },
+                                                { title: 'Date Submitted' },
+                                                { title: 'Closing Date' },
+                                                { title: 'Opening Date' },
+                                                { title: 'Action', width: '30%'}
+                                            ]
+                                        });
                                     });
-                                });"); 
+                                "); 
                             ?>
                         </div>
                         

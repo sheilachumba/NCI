@@ -180,7 +180,7 @@ class HomeController extends Controller
     }
 	
 	public function GetSupplierApplications(){
-        $Supplier = Yii::$app->user->identity->ApplicantId;        
+        $Supplier = Yii::$app->user->identity->ApplicantId;   
         $filter = ['Supplier_ID'=>$Supplier];
         $service = Yii::$app->params['ServiceName']['ResponseList'];
         $applications = Yii::$app->navhelper->getData($service, $filter);
@@ -189,6 +189,7 @@ class HomeController extends Controller
 
     public function actionApplications(){
         $RfxList = $this->GetSupplierApplications();
+        // var_dump($RfxList);exit;
         $DataArray = array();
         $Count = 1;
         foreach($RfxList as $Rfx){           
@@ -199,11 +200,14 @@ class HomeController extends Controller
                 date('d/m/Y', strtotime(@$Rfx->Date_Submitted)),
                 date('d/m/Y h:i a', strtotime(@$Rfx->Closing_Date_Time)),
                 date('d/m/Y', strtotime(@$Rfx->Date_Openned)),
-                $this->Success_Entry(Yii::$app->user->identity->ApplicantId, $Rfx->Tender_No),
                 '<a href="/home/viewref?ref='.$Rfx->Tender_No.'" class="">View RFX</a> | 
                 <a href="/responses/view-response?ref='.$Rfx->Tender_No.'" class="">View Response</a>'                
             );
+            
+                // $this->Success_Entry(Yii::$app->user->identity->ApplicantId, $Rfx->Tender_No),
+                                            // { title: 'Successful' },
         }
+        // var_dump($DataArray);exit;     
 
         return $this->render('applications',[
             'RfxList' => json_encode($DataArray)

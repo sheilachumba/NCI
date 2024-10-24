@@ -58,7 +58,7 @@ $baseUrl = Yii::$app->params['baseUrl'];
                                 <?= $form->field($model, 'ID_Passport')->textInput(['required'=>'required'])->label('ID/Passport'); ?>
                             </div> 
                             <div class="col-md-3">
-                                <?= $form->field($model,'KRA_PIN')->textInput()->label('Tax Identification Number'); ?>
+                                <?= $form->field($model,'Tax_Registration_No')->textInput()->label('Tax Registration Number'); ?>
                             </div>                    
                         </div>
                         <div class="form-actions">
@@ -92,7 +92,7 @@ $baseUrl = Yii::$app->params['baseUrl'];
                                         'label'=>'ID/Passport No.'
                                     ],
                                     [
-                                        'attribute'=>'KRA_PIN',
+                                        'attribute'=>'Tax_Registration_No',
                                         'label'=>'TIN.'
                                     ],
                                     [
@@ -103,7 +103,7 @@ $baseUrl = Yii::$app->params['baseUrl'];
                                         'buttons' => [
                                             'edit' => function ($url, $model){
                                                 $baseUrl = Yii::$app->request->baseUrl;
-                                                return Html::a('<span class="btn btn-sm btn-secondary"><i class="ft-danger"></i> Edit</span>', 'personnel?ref='.$model['Line_No'].'', [
+                                                return Html::a('<span class="btn btn-sm btn-success"><i class="ft-danger"></i> Edit</span>', 'personnel?ref='.$model['Line_No'].'', [
                                                     'title' => Yii::t('app', 'View'),
                                                     'class'=>'gridbtn btn-primary btn-xs mr-2',                                  
                                                 ]);                                                

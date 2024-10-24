@@ -9,7 +9,7 @@ $this->title = 'Submit Application';
 $baseUrl = Yii::$app->params['baseUrl'];
 $count = 1;
 // print '<pre>';
-// print_r($businesstype); exit;
+// print_r($Supplier); exit;
 
 ?>
    
@@ -40,7 +40,7 @@ $count = 1;
                                         </tr>
                                         <tr>
                                             <th style="text-align: left;">Address</th>
-                                            <td><?=@$Supplier->Address ?><br><?=@$Supplier->PostalAddress?></td>
+                                            <td><?=@$Supplier->Physical_Address ?><br><?=@$Supplier->PostalAddress?></td>
                                         </tr>
                                         <tr>
                                             <th style="text-align: left;">Contacts</th>
@@ -49,11 +49,7 @@ $count = 1;
                                         <tr>
                                             <th style="text-align: left;">Registration No.</th>
                                             <td><?=@$Supplier->LicenseNo ?></td>
-                                        </tr>  
-                                        <tr>
-                                            <th style="text-align: left;">PIN No.</th>
-                                            <td><?=@$Supplier->KRA_PIN ?></td>
-                                        </tr>  
+                                        </tr> 
                                         <tr>
                                             <th style="text-align: left;">Supplier Type</th>
                                             <td><?=@$Supplier->SupplierType ?></td>
@@ -66,12 +62,24 @@ $count = 1;
                                             <th style="text-align: left;">Form of Business Unit</th>
                                             <td><?=str_replace('_', ' ', @$Supplier->Form_Of_Business) ?></td>
                                         </tr>
+                                        <tr>
+                                            <th style="text-align: left;">Maximum Business Value</th>
+                                            <td><?= @$Supplier->MaxBusinessValue ?></td>
+                                        </tr>
+                                        <tr>
+                                            <th style="text-align: left;">Bank</th>
+                                            <td><?= @$Supplier->Banker ?></td>
+                                        </tr>
+                                        <tr>
+                                            <th style="text-align: left;">Bank Account</th>
+                                            <td><?= @$Supplier->Bank_Account ?></td>
+                                        </tr>
                                     </table>
                                 </div>
                             </div>
                         </div>
                         <div id="heading22" class="card-header">
-                            <a style="text-transform: none;" data-toggle="collapse" href="#accordion22" aria-expanded="false" aria-controls="accordion22" class="card-title lead collapsed">Business Management Information</a>
+                            <a style="text-transform: none;" data-toggle="collapse" href="#accordion22" aria-expanded="false" aria-controls="accordion22" class="card-title lead collapsed">Directors/Partners Information</a>
                         </div>
                         <div id="accordion22" role="tabpanel" data-parent="#accordionWrap2" aria-labelledby="heading22" class="collapse" aria-expanded="false">
                             <div class="card-content">
@@ -81,7 +89,7 @@ $count = 1;
                                             <th>Name</th>
                                             <th>Nationality</th>
                                             <th>ID/Passport Number</th>
-                                            <th>KRA PIN</th>
+                                            <th>TIN</th>
                                             <th>Role</th>
                                             <th>No. of Shares</th>
                                         </tr>
@@ -90,7 +98,7 @@ $count = 1;
                                                 <td><?=@$Person->DirectorName?></td>
                                                 <td><?=@$Person->Nationality?></td>
                                                 <td><?=@$Person->ID_Passport?></td>
-                                                <td><?=@$Person->KRA_PIN?></td>
+                                                <td><?=@$Person->Tax_Registration_No?></td>
                                                 <td><?=@$relArray[@$Person->Relationship]?></td>
                                                 <td><?=@$Person->Shares?>%</td>
                                             </tr>
@@ -110,6 +118,7 @@ $count = 1;
                                     <tr>
                                         <th width="5%">#</th>
                                         <th width="30%">Document Type</th>
+                                        <th width="10%">Required</th>
                                         <th width="10%">Document</th>
                                     </tr>
                                         <?php foreach($DocumentsList as $Attached => $DocumentID){ 
@@ -118,9 +127,12 @@ $count = 1;
                                                     <td><?= $count++ ?></td>
                                                     <td>
                                                         <?=$DocumentID->Description ?>
-                                                    </td>                                                            
+                                                    </td>  
+                                                    <td style="color: <?= $DocumentID->Mandatory ? 'red' : 'inherit' ?>;">
+                                                        <?= $DocumentID->Mandatory ? 'Mandatory' : 'Optional' ?>
+                                                    </td>                                                          
                                                     <td>
-                                                        <?= Html::a($DocumentID->File_Name , ['supplierdata/view-document', 'ref' => $DocumentID], ['target' => '_blank']) ?>
+                                                        <?= Html::a(@$DocumentID->File_Name , ['supplierdata/view-document', 'ref' => $DocumentID], ['target' => '_blank']) ?>
                                                     </td>
                                                 </tr>
                                         <?php } ?>

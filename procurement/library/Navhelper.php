@@ -147,19 +147,20 @@ class Navhelper extends Component{
         $soapWsdl=$url->getUrl();
         $entry = (object)[];        
         $entryID = $service;
-
+        
         foreach($data as $key => $value){
             if($key !=='_csrf-backend'){
                 $entry->$key = $value;
             }
         }      
-
+        
         if(!Yii::$app->navision->isUp($soapWsdl,$creds)) {
             throw new \yii\web\HttpException(503, 'Service unavailable');
 
         }
         
         $results = Yii::$app->navision->updateEntry($creds, $soapWsdl,$entry, $entryID);
+        // var_dump($entry);exit;
        
          if(is_object($results))
          {

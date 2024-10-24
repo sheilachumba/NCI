@@ -4,6 +4,9 @@ use yii\helpers\Html;
 use yii\grid\GridView;
 
 $this->title = 'Tender Response';
+$baseUrl = Yii::$app->request->baseUrl;
+$this->params['breadcrumbs'][] = ['label'=>'My Applications','url'=>['/home/applications']];
+$this->params['breadcrumbs'][] = $this->title;
 ?>
 <section id="custom-listgroup">                    
     <div class="row match-height">
@@ -12,7 +15,7 @@ $this->title = 'Tender Response';
                 <div class="card-header">
                     <h4 class="card-title text-uppercase">
                         Tender Response - #<?=$Response->Response_Id ?>
-                        <a href="/home/dashboard" class="btn btn-danger pull-right">Exit</a>
+                        <a href="/supplierdata/profile" class="btn btn-danger pull-right">Exit</a>
                     </h4>
                 </div>
                 <div class="card-content collapse show">

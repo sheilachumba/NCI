@@ -44,7 +44,7 @@ class SupplierData extends \yii\db\ActiveRecord
     public $SupplierType;
     public $Telephone;
     public $Email;
-    public $KRA_PIN;
+    public $Tax_Registration_No;
     public $NetWorth;
     public $UnderCurrentManagementSince;
     public $Founded_Incorporated;
@@ -59,13 +59,13 @@ class SupplierData extends \yii\db\ActiveRecord
     {
         return [
             // username and password are both required
-            [['Name', 'Key', 'No', 'Address','PlotNo','Email','KRA_PIN','NetWorth','SupplierType','NatureOfBusiness','LicenseNo',/* 'Banker','Bank_Account' */], 'string'],
+            [['Name', 'Key', 'No', 'Address','PlotNo','Email','Tax_Registration_No','NetWorth','SupplierType','NatureOfBusiness','LicenseNo',/* 'Banker','Bank_Account' */], 'string'],
             ['Email', 'email'],
             [['Name','Form_Of_Business','MaxBusinessValue','PostalAddress','Address','Postal_Code','Telephone',
-            'Email','NatureOfBusiness', 'SupplierType', 'Tender_Type','LicenseNo','KRA_PIN','Banker'/* ,'Branch' => 'Branch',//no label
-            'Bank_Account' */], 'required'],
+            'Email','NatureOfBusiness', 'SupplierType', 'Tender_Type','LicenseNo','Tax_Registration_No','Banker'/* ,'Branch' => 'Branch',//no label*/,
+            'Bank_Account'], 'required'],
             
-            ['KRA_PIN', 'match', 'pattern' => '/^[A-Z]{1}\d{9}[A-Z]{1}$/'],
+            // ['Tax_Registration_No', 'match', 'pattern' => '/^[A-Z]{1}\d{9}[A-Z]{1}$/'],
             ['Telephone', 'match', 'pattern' => '/^[0]{1}\d{9}$/'],
         ];
     }
@@ -94,7 +94,7 @@ class SupplierData extends \yii\db\ActiveRecord
             'NatureOfBusiness' => 'Nature of Business',
             'SupplierType' => 'Supplier Type',
             'LicenseNo' => 'Business Registration No.',
-            'KRA_PIN' => 'KRA PIN',
+            'Tax_Registration_No' => 'Tax Registration Number',
             'Banker' => 'Bank',
             'Branch' => 'Branch',//no label
             'Bank_Account'=>'Account No.',

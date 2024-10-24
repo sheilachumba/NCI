@@ -157,19 +157,21 @@ AppAsset::register($this);
 	<div class="main-menu material-menu menu-fixed menu-light menu-accordion menu-shadow" data-scroll-to-active="true" style="background-color: #009EE5!important">
 		<div style="background-color: #009EE5!important" class="">
 			<div class="user-info text-center pb-2"><img class="user-img img-fluid rounded-circle w-0 mt-2"  />
-				<div class="name-wrapper d-block dropdown mt-1"><a class="" id="user-account" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="user-name">
-					<a class="white" href="<?= $baseUrl; ?>/supplierdata/profile"><?= $CompanyName; ?></a></span></a>	
+				<div class="name-wrapper d-block dropdown mt-1">
+					<a class="" id="user-account" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="user-name">
+						<strong><a class="white" href="<?= $baseUrl; ?>/supplierdata/profile"><?= $CompanyName; ?></a></strong></span>
+					</a>	
 				</div>
 			</div>
 		</div>
 		<div class="main-menu-content" style="background-color: #009EE5!important">
 			<ul  class="navigation navigation-main" id="main-menu-navigation" data-menu="menu-navigation">					
 				<li class="nav-item">
-					<a style="background-color: #009EE5!important" class="white" href="<?= $baseUrl; ?>/home/dashboard"><i class="material-icons">home</i><span class="menu-title" data-i18n=""> Dashboard</span></a>
-				</li>
-				<li class="nav-item">
-					<a style="background-color: #009EE5!important" class="white" href="<?= $baseUrl; ?>/supplierdata/profile"><i class="material-icons">person</i><span class="menu-title" data-i18n="">Business Particulars</span></a>
+					<a style="background-color: #009EE5!important" class="white" href="<?= $baseUrl; ?>/supplierdata/profile"><i class="material-icons">home</i><span class="menu-title" data-i18n="">Business Particulars</span></a>
 				</li>			
+				<li class="nav-item">
+					<a style="background-color: #009EE5!important" class="white" href="<?= $baseUrl; ?>/home/dashboard"><i class="material-icons">person</i><span class="menu-title" data-i18n="">Registration Dashboard</span></a>
+				</li>
 				<li class=" nav-item">
 					<a style="background-color: #009EE5!important" class="white" href="<?= $baseUrl; ?>/home/favourites"><i class="material-icons">star</i><span class="menu-title" data-i18n="">My Favourites</span></a>
 				</li>			

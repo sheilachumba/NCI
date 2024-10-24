@@ -215,7 +215,7 @@ class ResponsesController extends Controller
             $DocumentProperties[$DocumentType->ID] = array(
                 'expires' => @$DocumentType->Document_Expires,
                 'number' => @$DocumentType->Requires_Document_Number,
-                'name' => @$DocumentType->Document_Type
+                'name' => @$DocumentType->Document_No
             );  
         }
 
@@ -225,11 +225,12 @@ class ResponsesController extends Controller
             'DocumentType' => $DocumentTypesFilter,
             'Deleted' => 0               
         );
-        $ExistingDocuments =  Yii::$app->navhelper->getData($SupDocsService, $ExistingFilter);
+        /* $ExistingDocuments =  Yii::$app->navhelper->getData($SupDocsService, $ExistingFilter);
+        var_dump($ExistingDocuments);exit;
         $ExistingArray = array();
         foreach($ExistingDocuments as $ExistingDocument){
             $DocumentProperties[$ExistingDocument->DocumentType]['exists'] = $ExistingDocument->No;               
-        }
+        } */
         
         return $this->render('tender_reqs',[
             'DataArray' => $DataArray,
@@ -363,6 +364,7 @@ class ResponsesController extends Controller
         if(!$Response) throw new \yii\web\HttpException(404, 'A page with this reference number could not be found');
         $ErrorMessage='';
         $service = Yii::$app->params['ServiceName']['ResponseLines'];
+        // var_dump($Response);exit;
         foreach ($params['Responses'] as $count => $value) {
             //var_dump($value["DocumentDescription"]).exit();
             $doc = $this->getFileUrl(@$value['DocumentDescription']);

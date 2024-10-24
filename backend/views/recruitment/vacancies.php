@@ -84,8 +84,8 @@ $applicant_no = $session->get('Applicantid');
 
                                        href="<?= $baseUrl; ?>/recruitment/vacancies?closed=0">Open Vacancies</a>
 
-                                    <a class="btn <?= Yii::$app->request->get('closed') == 1 ? "btn-primary" : "btn-default" ?>"
-                                    href="<?= $baseUrl; ?>/recruitment/vacancies?closed=1">Closed Vacancies</a>
+                                    <!-- <a class="btn <?= Yii::$app->request->get('closed') == 1 ? "btn-primary" : "btn-default" ?>"
+                                    href="<?= $baseUrl; ?>/recruitment/vacancies?closed=1">Closed Vacancies</a> -->
 
                                 </div>
                                 <div class="card-body">

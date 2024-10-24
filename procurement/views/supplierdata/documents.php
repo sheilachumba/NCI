@@ -20,45 +20,64 @@ $count = 0;
                     <h1 class="card-title">Business Profile</h1>
                 </div>
                 <div class="card-content collapse show">
-                    <div class="card-body">
-                        <?=$this->render('steps', ['active' => 'docs']) ?>
-                        <br><br>
-                        <br>
-                        <hr/>
-                        <p>Please attach the following documents to continue:</p>
-                        <?php $form = ActiveForm::begin(['action' => ['supplierdata/documents'],'options' => ['enctype' => 'multipart/form-data']]); ?>
-                        <table class="table table-sm">
-                            <tr>
-                                <th width="5%">#</th>
-                                <th width="30%">Document</th>
-                                <th width="10%">Attachment Area</th>
-                                <th width="20%">View Documement</th>
-                            </tr>
-                            <?php foreach($DocumentsList as $DocumentID => $Document){
-                                // var_dump($Document);exit;
-                                $count++;
-                                 ?>
-                                <tr>
-                                    <td><?=$count ?></td>
-                                    <td>
-                                        <?=$Document['name'] ?>
-                                    </td>
-                                    <td><input type="file" accept=".pdf" name="<?=$DocumentID?>[file]" <?=array_key_exists($DocumentID, $SupplierDocuments) ? '' : 'required'?> /></td>
-                                    <td>
-                                        <?php foreach($SupplierDocuments as $Attached => $Doc){
-                                                echo Html::a($Doc->File_Name, ['supplierdata/view-document', 'ref' => $Doc], ['target' => '_blank']);
-                                        } ?>
-                                    </td>
-                                    <?= Html::input('hidden', $DocumentID.'[id]', $Document['id'], ['class' => 'form-control']) ?>       
-                                    <?= Html::input('hidden', $DocumentID.'[name]', $Document['name'], ['class' => 'form-control']) ?>       
-                                                                        
-                                </tr>
-                            <?php } ?>
-                        </table>
-                        <?=Html::a('Previous', 'personnel', ['class' => 'btn btn-danger']) ?>
-                        <?= Html::submitButton('Next', ['class' => 'btn btn-primary']) ?>
-                        <?php ActiveForm::end(); ?>
-                    </div>
+                <div class="card-body">
+    <?=$this->render('steps', ['active' => 'docs']) ?>
+    <br><br>
+    <br>
+    <hr/>    
+    <p>Please attach the following documents to continue:</p>
+    <?php $form = ActiveForm::begin(['action' => ['supplierdata/documents'], 'options' => ['enctype' => 'multipart/form-data']]); ?>
+    <table class="table table-sm">
+        <tr>
+            <th width="5%">#</th>
+            <th width="30%">Document Type</th>
+            <th width="10%">Required</th>
+            <th width="10%">Attachment Area</th>
+            <th width="20%">View Document</th>
+        </tr>
+        <?php 
+        $count = 0; // Initialize count
+        foreach ($DocumentsList as $DocumentID => $Document) {
+            $count++; 
+            $hasExistingDocument = false;
+
+            // Check for existing documents in SupplierDocuments
+            foreach ($SupplierDocuments as $Doc) {
+                if ($Doc->Document_Type === $DocumentID && !empty($Doc->File_Name)) {
+                    $hasExistingDocument = true;
+                    break;
+                }
+            }
+            ?>
+            <tr>
+                <td><?= $count ?></td>
+                <td><?= $Document['name'] ?></td>
+                <td style="color: <?= $Document['mandatory'] ? 'red' : 'inherit' ?>;">
+                    <?= $Document['mandatory'] ? 'Mandatory' : 'Optional' ?>
+                </td>
+                <td>
+                    <input type="file" accept=".pdf" name="<?= $DocumentID ?>[file]" 
+                        <?= ($hasExistingDocument || !$Document['mandatory']) ? '' : 'required' ?> />
+                </td>
+                <td>
+                    <?php 
+                    foreach ($SupplierDocuments as $Doc) {
+                        if ($Doc->Document_Type === $DocumentID) { 
+                            echo Html::a(@$Doc->File_Name, ['supplierdata/view-document', 'ref' => $Doc->Document_Type]) . '<br>';
+                        }
+                    }
+                    ?>
+                </td>
+                <?= Html::input('hidden', $DocumentID . '[id]', $Document['id'], ['class' => 'form-control']) ?>       
+                <?= Html::input('hidden', $DocumentID . '[name]', $Document['name'], ['class' => 'form-control']) ?>       
+            </tr>
+        <?php } ?>
+    </table>
+    <?= Html::a('Previous', 'personnel', ['class' => 'btn btn-danger']) ?>
+    <?= Html::submitButton('Next', ['class' => 'btn btn-primary']) ?>
+    <?php ActiveForm::end(); ?>
+</div>
+
                 </div>
             </div>
         </div>

@@ -85,7 +85,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         <?= $form->field($model, 'LicenseNo')->textInput(['placeholder' => 'Business/Company Reg. No.']) ?>               
                     </div>
                     <div class="col-md-4 col-lg-4 col-sm-4">
-                        <?= $form->field($model,'KRA_PIN')->textInput(['placeholder' => 'A123456789K', 'readonly' => true])->label('Tax Identification Number') ?>
+                        <?= $form->field($model,'Tax_Registration_No')->textInput(['placeholder' => 'xxxxxxxxxxxx', 'readonly' => true])->label('Tax Identification Number') ?>
                     </div>
                 </div>
 
@@ -96,7 +96,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         ?>
                     </div>
                     <div class="col-md-4 col-lg-4 col-sm-4">
-                        <?= $form->field($model, 'Branch')->widget(DepDrop::classname(), 
+                        <!-- <?= $form->field($model, 'Branch')->widget(DepDrop::classname(), 
                             [   
                                 'data' => $branch,
                                 'options'=>['id'=>'Branch'],
@@ -106,7 +106,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                     'url'=>Url::to(['branches'])
                                 ]
                             ]);
-                        ?>
+                        ?> -->
                     </div>
                     <div class="col-md-4 col-lg-4 col-sm-4">
                         <?= $form->field($model, 'Bank_Account')->textInput(['type' => 'number', 'placeholder' => 'Bank Account No.']) ?>
