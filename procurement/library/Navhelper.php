@@ -108,6 +108,31 @@ class Navhelper extends Component{
         
     }
 
+    public function getFile($service, $data , $Codeunit = '')   
+    {
+        $username = 'TOTALENERGIES\Administrator';
+        $password = 'gY3nE$Cp4';
+
+        $creds = (object)[];
+        $creds->UserName = $username;
+        $creds->PassWord = $password;
+
+        $url = new Services($service);
+        $soapWsdl = $url->getUrl();
+
+        if (!Yii::$app->navision->isUp($soapWsdl, $creds)) {
+            throw new \yii\web\HttpException(503, 'Service unavailable');
+        }
+
+        $results = Yii::$app->navision->readFile($creds, $soapWsdl, $data, $service);
+
+        if (is_object($results)) {
+            $lv = (array)$results;
+            return isset($lv[$service]) ? $lv[$service] : null;
+        } else {
+            return $results;
+        }
+    }
     
     //create prequalification entries
     public function prequalification($service,$SupplierID, $Codeunit = ''){

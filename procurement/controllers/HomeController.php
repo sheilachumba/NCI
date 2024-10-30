@@ -115,7 +115,7 @@ class HomeController extends Controller
         if($ref){
             //mark as favorite, test if already marked
             $service = Yii::$app->params['ServiceName']['SupplierFavorites'];
-            $Filter = ['SupplierNo'=>$SupplierID, 'TenderNo' => $ref];            
+            $Filter = ['SupplierNo'=>$SupplierID, 'TenderNo' => $ref];     
             $FavRecord = Yii::$app->navhelper->getData($service,$Filter);
             
             if(!$FavRecord){
@@ -128,6 +128,7 @@ class HomeController extends Controller
                     and RQ.No in (SELECT [Reference No_] from [$DBCompany\$Supplier Selection] where [Supplier Name] = '".strtoupper($Company)."' and Invited = 1)
                 ))AND RQ.No = '$ref'";
                 $RfxList = ProcurementRequest::findBySql($Sql)->asArray()->all();
+                // var_dump($RfxList);exit;       
                 if($RfxList){
                     $data = ['SupplierNo' => $SupplierID, 'TenderNo'  => $ref];
                     $result = Yii::$app->navhelper->postData($service ,$data);
@@ -834,10 +835,12 @@ class HomeController extends Controller
         $service = Yii::$app->params['ServiceName']['QuotationsOnPortalCard'];
         $filter = array('No' => $ref);
         $navData=Yii::$app->navhelper->getData($service,$filter);
-        $service = Yii::$app->params['ServiceName']['TenderEvaluationList'];
-        $RequirementsFilter = array('No' => $ref);
-
+        // $service = Yii::$app->params['ServiceName']['TenderEvaluationList'];
+        $service = Yii::$app->params['ServiceName']['RequirementsEvaluationList'];
+        $RequirementsFilter = array('RFP_No' => $ref);
+        
         $list=Yii::$app->navhelper->getData($service, $RequirementsFilter);
+        // var_dump($list); exit;
         $service = Yii::$app->params['ServiceName']['FinancialResponseLines'];
        
         $DataArray=[];
@@ -911,7 +914,6 @@ class HomeController extends Controller
             // 'Closed'  => 0,
         ];
         $tenders = Yii::$app->navhelper->getData($service, $filter);
-        // var_dump($tenders).exit();
         $TENDER=[];         
         //$tempFilter = ['EOI', 'OT'];
         $tempFilter = [];
@@ -929,6 +931,7 @@ class HomeController extends Controller
                 'EndDate'=>isset($v->Closing_Date_Time)?$v->Closing_Date_Time:'',
             ];
         }
+        // var_dump($TENDER).exit();
         return $TENDER;
 
     }
@@ -964,7 +967,7 @@ class HomeController extends Controller
         }             
         $DataArray=[];
         $Count = 1;
-        foreach($RfxList as $Rfx){           
+        foreach($RfxList as $Rfx){   
             $DataArray[]= [  
                 $Count++,           
                 $Rfx['No'],
@@ -972,13 +975,11 @@ class HomeController extends Controller
                 date('d/m/Y h:i a', strtotime($Rfx['StartDate'])),
                 date('d/m/Y h:i a', strtotime($Rfx['EndDate'])),
                 // $Rfx['Status'],
-                '',
                 '<a style="text-transform: none;" href="/home/viewref?ref='.$Rfx['No'].'" class="btn btn-primary btn-sm">View</a>
                 <a style="text-transform: none;" href="/home/favourites?ref='.$Rfx['No'].'" class="btn btn-danger btn-sm">Favorite</a>
                 '                      
             ];
-        }                                    
-        return $this->render('list', ['Provider'=> json_encode($DataArray), 'active' => $active]);
+        }            return $this->render('list', ['Provider'=> json_encode($DataArray), 'active' => $active]);
     }   
     
     private static function myRfqs()

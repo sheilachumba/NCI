@@ -42,7 +42,7 @@ class User extends \yii\db\ActiveRecord implements IdentityInterface
      */
     public static function tableName()
     {
-        return 'SupplyUser';
+        return 'SupplierUser';
     }
 
     public static function findByUsername($username,$password="")

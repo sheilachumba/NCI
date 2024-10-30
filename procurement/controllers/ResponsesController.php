@@ -158,8 +158,10 @@ class ResponsesController extends Controller
             ];
             $ResponseEntry = Yii::$app->navhelper->updateData($responseService ,$filter );
         }
-        $FinancialResponse = @$ResponseEntry->Financial_Response_Lines->Financial_Response_Lines;
-        $ResponseLines = @$ResponseEntry->Response_Lines->Response_Lines;
+        $FinancialResponse = @$ResponseEntry->Control14->Financial_Response_Lines;
+        $ResponseLines = @$ResponseEntry->Control10->Response_Lines;
+
+        // var_dump($ResponseLines);exit;
         if(!$ResponseLines) $ResponseLines = array();
         $DataArray=[];
         $DocumentTypesFilter = '';    
@@ -331,6 +333,7 @@ class ResponsesController extends Controller
             'Status' => 'Submitted',
             'No_Quote' => 1
         ];
+        // var_dump($Response);exit;
         Yii::$app->navhelper->updateData($responseService, $UpdateCard);
         return $this->redirect(['/home/list']);
     }
@@ -364,12 +367,12 @@ class ResponsesController extends Controller
         if(!$Response) throw new \yii\web\HttpException(404, 'A page with this reference number could not be found');
         $ErrorMessage='';
         $service = Yii::$app->params['ServiceName']['ResponseLines'];
-        // var_dump($Response);exit;
+        // var_dump($RespondedFilter);exit;
         foreach ($params['Responses'] as $count => $value) {
-            //var_dump($value["DocumentDescription"]).exit();
             $doc = $this->getFileUrl(@$value['DocumentDescription']);
             $FilesModel = new UploadFiles();
             $FilesModel->uploadFile = UploadedFile::getInstanceByName('files['.$count.'][files]');
+            // var_dump($FilesModel->uploadFile).exit();
             $DocumentMetadata = array(
                 'RFX' => $params['Tender_No'],
                 'TenderNumber' => $params['Tender_No'],

@@ -51,7 +51,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                         { title: 'Title' },
                                         { title: 'Starting Date' },
                                         { title: 'Closing Date' },
-                                        { title: 'Response Status' },
+                                        // { title: 'Response Status' },
                                         { title: 'Action' }
                                     ],
                                     columnDefs: [

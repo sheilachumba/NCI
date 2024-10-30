@@ -636,11 +636,11 @@ class SupplierdataController extends Controller
     }
 
     public function actionViewDocument($ref){
-        return Yii::$app->session->setFlash('error', "Document download is coming soon?");
+        // return Yii::$app->session->setFlash('error', "Document download is coming soon?");
         $SupplierID = Yii::$app->user->identity->ApplicantId;
         $DocsService = Yii::$app->params['ServiceName']['SupplierDocuments'];
-        $SupplierDoc = Yii::$app->navhelper->getData($DocsService,['Document_Type' => $ref, 'Supplier' => $SupplierID]);
-        var_dump($SupplierDoc);exit;
+        $SupplierDoc = Yii::$app->navhelper->getFile($DocsService,['Document_Type' => $ref, 'Supplier' => $SupplierID]);
+        // var_dump($SupplierDoc);exit;
         $SupplierDoc = $SupplierDoc[0];
         
         $FileURL = @$SupplierDoc->DucumentURL;

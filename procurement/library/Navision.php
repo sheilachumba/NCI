@@ -80,6 +80,17 @@ class Navision extends Component
 
     }
 
+    public function readFile($credentials, $soapWsdl, $Entry, $EntryID)
+    {
+        $client = $this->createClient($credentials, $soapWsdl);
+        try {
+            $result = $client->RetrieveDocument([$EntryID => $Entry]);
+            return $result;
+        } catch (\SoapFault $e) {
+            return $e->getMessage();
+        }
+    }
+
     public function addPrequalifications($credentials, $soapWsdl, $SupplierID){
        /* print '<pre>';
         print_r($Entry); exit;*/

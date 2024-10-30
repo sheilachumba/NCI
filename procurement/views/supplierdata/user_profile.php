@@ -52,7 +52,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                             <td><?=$model->CompanyName?></td>
                                         </tr>
                                         <tr>
-                                            <th>KRA PIN</th>
+                                            <th>Tax Identification Number</th>
                                             <td><?=$model->KRA_PIN?></td>
                                         </tr>
                                         <tr>

@@ -29,6 +29,8 @@ AppAsset::register($this);
 	<meta name="description" content="Modern admin is super flexible, powerful, clean &amp; modern responsive bootstrap 4 admin template with unlimited possibilities with bitcoin dashboard.">
 	<meta name="keywords" content="admin template, modern admin template, dashboard template, flat admin template, responsive admin template, web app, crypto dashboard, bitcoin dashboard">
 	<meta name="author" content="PIXINVENT">
+	<!-- <meta name="viewport" content="width=device-width, initial-scale=1"> -->
+
 	
 	<link rel="apple-touch-icon" href="<?= $baseUrl; ?>/images/icon-1.png">
     <link rel="shortcut icon" type="image/x-icon" href="<?= $baseUrl; ?>/images/icon-1.png">
@@ -95,63 +97,64 @@ AppAsset::register($this);
 <?php $this->beginBody() ?>
 	<!-- BEGIN: Header-->
 	<nav class="header-navbar navbar-expand-lg navbar navbar-with-menu navbar-without-dd-arrow fixed-top navbar-semi-dark navbar-shadow" style="background-color: #D53131!important;">
-		<div class="navbar-wrapper">
-			<div class="navbar-header" style="background-color: #D53131!important;">
-				<ul class="nav navbar-nav flex-row">
-					<li class="nav-item mobile-menu d-lg-none mr-auto"><a class="nav-link nav-menu-main menu-toggle hidden-xs" href="#"><i class="ft-menu font-large-1"></i></a>
-					</li>
-					<li class="nav-item mr-auto">							
-						<a class="navbar-brand" href="<?= $baseUrl; ?>/home/">
-							<h3 class="brand-text">Supplier Portal</h3>
-						</a>
-					</li>
-					<!-- <li class="nav-item d-none d-lg-block nav-toggle"><a class="nav-link modern-nav-toggle pr-0" data-toggle="collapse"><i class="toggle-icon ft-toggle-right font-medium-3 white" data-ticon="ft-toggle-right"></i></a></li> -->
-					<li class="nav-item d-lg-none" style="text-color: !important;"><a class="nav-link open-navbar-container" data-toggle="collapse" data-target="#navbar-mobile"><i class="material-icons mt-1">more_vert</i></a></li>
-				</ul>
-			</div>
-			<div class="navbar-container content">
-				<div class="collapse navbar-collapse" id="navbar-mobile">
-					<ul class="nav navbar-nav mr-auto float-left">							
-						<li class="nav-item d-lg-block d-none"><a class="nav-link nav-link-expand" style="color: white!important;" href="#"><i class="ficon ft-maximize"></i></a></li>
-					</ul>
-						<?php
-							$identity = Yii::$app->user->identity;
-						?>
-					<li class="dropdown dropdown-user">
-						<a class="nav-link dropdown-toggle link" data-toggle="dropdown" aria-expanded="false">
-						
-						<span class="mr-1 user-name text-bold-700" style="color: white"><?= is_object($identity)?$identity->FirstName.' '.$identity->MiddleName:'John Doe' ?></span>
-							<i class="material-icons" style="font-size: 48px; color: white;">account_circle</i>
-						</a>
-						<style>
-							.admin-dropdown-menu{
-								width: 200px;
-								background-color: #B92027!important;
-							}
-						</style>
-						<div class="dropdown-menu dropdown-arrow dropdown-menu-right admin-dropdown-menu" style="position: absolute;">
-							<div class="dropdown-arrow"></div>
-							<div class="dropdown-header">
-								<div style="text-align: center;">
-									User Profile
-								</div>
-							</div>
-							<div class="admin-menu-features" style="display: grid; grid-template-columns: repeat(2, 1fr); text-align: center;">
-								<a class="admin-features-item" href="<?= $baseUrl; ?>/supplierdata/user-profile" style="display: flex; flex-direction: column; align-items: center;">
-									<i class="material-icons">person</i>
-									<span>Profile</span>
-								</a>
-								<a class="admin-features-item" href="<?= $baseUrl; ?>/site/logout" style="display: flex; flex-direction: column; align-items: center;">
-									<i class="material-icons">logout</i>
-									<span>Logout</span>
-								</a>
-							</div>
-						</div>
-					</li>
-				</div>
-			</div>
-		</div>
-	</nav>
+    <div class="navbar-wrapper">
+        <div class="navbar-header" style="background-color: #D53131!important;">
+            <ul class="nav navbar-nav flex-row">
+                <li class="nav-item mobile-menu d-lg-none mr-auto">
+                    <a class="nav-link nav-menu-main menu-toggle" href="#" data-toggle="collapse" data-target="#navbar-mobile">
+                        <i class="ft-menu font-large-1"></i>
+                    </a>
+                </li>
+                <li class="nav-item mr-auto">
+                    <a class="navbar-brand" href="<?= $baseUrl; ?>/home/">
+                        <h3 class="brand-text">Supplier Portal</h3>
+                    </a>
+                </li>
+                <li class="nav-item d-lg-none">
+                    <a class="nav-link open-navbar-container" data-toggle="collapse" data-target="#navbar-mobile">
+                        <i class="material-icons mt-1">more_vert</i>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div class="navbar-container content">
+            <div class="collapse navbar-collapse" id="navbar-mobile">
+                <ul class="nav navbar-nav mr-auto float-left">
+                    <li class="nav-item d-lg-block d-none">
+                        <a class="nav-link nav-link-expand" style="color: white!important;" href="#">
+                            <i class="ficon ft-maximize"></i>
+                        </a>
+                    </li>
+                </ul>
+                <?php
+                $identity = Yii::$app->user->identity;
+                ?>
+                <li class="dropdown dropdown-user">
+                    <a class="nav-link dropdown-toggle link" data-toggle="dropdown" aria-expanded="false">
+                        <span class="mr-1 user-name text-bold-700" style="color: white"><?= is_object($identity) ? $identity->FirstName . ' ' . $identity->MiddleName : 'John Doe' ?></span>
+                        <i class="material-icons" style="font-size: 48px; color: white;">account_circle</i>
+                    </a>
+                    <div class="dropdown-menu dropdown-arrow dropdown-menu-right admin-dropdown-menu" style="background-color: #B92027!important;">
+                        <div class="dropdown-header text-center">
+                            User Profile
+                        </div>
+                        <div class="admin-menu-features" style="display: grid; grid-template-columns: repeat(2, 1fr); text-align: center;">
+                            <a class="admin-features-item" href="<?= $baseUrl; ?>/supplierdata/user-profile" style="display: flex; flex-direction: column; align-items: center;">
+                                <i class="material-icons">person</i>
+                                <span>Profile</span>
+                            </a>
+                            <a class="admin-features-item" href="<?= $baseUrl; ?>/site/logout" style="display: flex; flex-direction: column; align-items: center;">
+                                <i class="material-icons">logout</i>
+                                <span>Logout</span>
+                            </a>
+                        </div>
+                    </div>
+                </li>
+            </div>
+        </div>
+    </div>
+</nav>
+
 	<!-- END: Header-->
 	<!-- BEGIN: Main Menu-->
 	<div class="main-menu material-menu menu-fixed menu-light menu-accordion menu-shadow" data-scroll-to-active="true" style="background-color: #009EE5!important">

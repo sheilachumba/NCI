@@ -14,7 +14,7 @@ return [
     'ServerInstance'=>'BC220',
     'CompanyName'=>'TOTALEnergiesCPFA',
     // 'DbName' => 'KEPROBA',
-    'DbName' => 'KEPROBA',
+    'DbName' => 'Demo Database BC (22-0)',
     'ldPrefix'=>'TOTALEnergiesCPFA',//'rbadev',//'CGIARAD',//Change this while going live    
     'ServiceName'=>[
         'SupplierDataList'=>'SupplierDataList',
@@ -30,6 +30,8 @@ return [
         'SupplierBanks'=>'SupplierBanks',
         'BankBranches'=>'BankBranches',
         'PostCodes'=>'PostCodes',
+        'RequirementsEvaluationList'=>'RequirementsEvaluationList', //List 51511568
+        'ResponsesList'=>'ResponsesList', //List 5155151159511567
         // 'codeunit'=>'TestCodeUnit',
         'AGPOCategories'=>'AGPOCategories',
         'PrequalificationRequestList'=>'PrequalificationRequestList',
@@ -46,7 +48,7 @@ return [
         
         'RequiredAttachments'=>'RequiredAttachments',
         'ResponseLines'=>'ResponseLines',
-        'ResponseAnswers'=>'ResponseAnswers',
+        'ResponseAnswers'=>'ResponseAnswers', //51513768
         'ResponseTypes'=>'ResponseTypes',
 
         'ApprovedPrequalificationCategories'=>'ApprovedPrequalificationCategories',
@@ -75,8 +77,8 @@ return [
 		'Quotation'=>'Quotation',//51511517 Card
         'QuotationsVisibleOnPortal'=>'QuotationsVisibleOnPortal',
 		//Approved Tender
-        'ApprovedTenderList'=>'ApprovedTenderList',//51511607(Page)
-		'ApprovedTenderCard'=>'ApprovedTenderCard',//51511530 Card
+        'ApprovedTenderList'=>'ApprovedTenderList',//51513753(Page)
+		'ApprovedTenderCard'=>'ApprovedTenderCard',// Card
 		//Direct Procurement
         //Open tender        
         'OpenedTenderList'=>'OpenedTenderList',//51511603(Page)
