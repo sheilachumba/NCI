@@ -249,12 +249,13 @@ class ResponsesController extends Controller
             'Tender_No'  => $ref,
             'Supplier_ID' => Yii::$app->user->identity->ApplicantId
         ];
-        $Response = Yii::$app->navhelper->getdata($responseService ,$RespondedFilter);        
+        $Response = Yii::$app->navhelper->getdata($responseService ,$RespondedFilter);    
         if(!$Response) throw new \yii\web\HttpException(404, 'A page with this reference number could not be found');
         //confiirm if supplier can still edit_r()
         $TenderService = Yii::$app->params['ServiceName']['QuotationsOnPortalCard'];
         $filter = array('No' => $ref);
         $TenderDetails = Yii::$app->navhelper->getData($TenderService, $filter);
+        // var_dump($Response);exit;    
         if(!$TenderDetails) throw new \yii\web\HttpException(412, 'Invalid reference number');
         return $this->render('_application', ['Tender' => $TenderDetails[0], 'Response' => $Response[0]]);     
     }
@@ -371,8 +372,9 @@ class ResponsesController extends Controller
         foreach ($params['Responses'] as $count => $value) {
             $doc = $this->getFileUrl(@$value['DocumentDescription']);
             $FilesModel = new UploadFiles();
+            // $count = $count + 2;
+            // var_dump($count);
             $FilesModel->uploadFile = UploadedFile::getInstanceByName('files['.$count.'][files]');
-            // var_dump($FilesModel->uploadFile).exit();
             $DocumentMetadata = array(
                 'RFX' => $params['Tender_No'],
                 'TenderNumber' => $params['Tender_No'],
@@ -381,7 +383,8 @@ class ResponsesController extends Controller
                 'DocumentNumber' => @$value['DocumentNo'],
                 'ExpiryDate' => date('Y-m-d')
             );
-            $UploadedFileName = $FilesModel->uploadfile($DocumentMetadata);
+            $UploadedFileName = $FilesModel->uploadTenderFile($DocumentMetadata);
+            // var_dump($UploadedFileName).exit();
             $Updatedata = [
                 'Key'=>@$value['Key'],
                 'Tender_No' => $params['Tender_No'],

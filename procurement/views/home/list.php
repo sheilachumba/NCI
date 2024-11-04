@@ -47,7 +47,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                     data: $Provider,
                                     columns: [
                                         { title: '#' },
-                                        { title: 'Reference No.' },
+                                        // { title: 'Reference No.' },
                                         { title: 'Title' },
                                         { title: 'Starting Date' },
                                         { title: 'Closing Date' },

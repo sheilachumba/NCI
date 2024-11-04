@@ -567,7 +567,6 @@ class SupplierdataController extends Controller
                 'expires' => @$DocumentType->Document_Expires,
             );  
         }
-        // var_dump($DocumentsList);exit;
         $ExistingFilter = array(
             'Supplier' => Yii::$app->user->identity->ApplicantId,
             'Deleted' => 0               
@@ -577,7 +576,9 @@ class SupplierdataController extends Controller
         $ExistingDocuments =  Yii::$app->navhelper->getData($SupDocsService, $ExistingFilter);
         $ExistingArray = array();
         foreach($ExistingDocuments as $ExistingDocument){
-            $ExistingArray[$ExistingDocument->Document_Type] = $ExistingDocument->Key;               
+            if (isset($ExistingDocument->Document_Type)) {
+                $ExistingArray[$ExistingDocument->Document_Type] = $ExistingDocument->Key;               
+            }              
         }               
         return $this->render('documents', ['ExistingDocuments' => $ExistingArray, 'DocumentsList' => $DocumentsList, 'SupplierDocuments' => $SupplierDocuments]);
     }
@@ -638,9 +639,12 @@ class SupplierdataController extends Controller
     public function actionViewDocument($ref){
         // return Yii::$app->session->setFlash('error', "Document download is coming soon?");
         $SupplierID = Yii::$app->user->identity->ApplicantId;
-        $DocsService = Yii::$app->params['ServiceName']['SupplierDocuments'];
-        $SupplierDoc = Yii::$app->navhelper->getFile($DocsService,['Document_Type' => $ref, 'Supplier' => $SupplierID]);
-        // var_dump($SupplierDoc);exit;
+        $DataService = Yii::$app->params['ServiceName']['SupplierDocuments'];
+        $data = Yii::$app->navhelper->getData($DataService,['Document_Type' => $ref, 'Supplier' => $SupplierID]);
+        $DocsService = Yii::$app->params['ServiceName']['PortalFunctions'];
+        // var_dump($DocsService);exit;
+        $SupplierDoc = Yii::$app->navhelper->getFile($DocsService, $data, $DocsService);
+        var_dump($SupplierDoc);exit;
         $SupplierDoc = $SupplierDoc[0];
         
         $FileURL = @$SupplierDoc->DucumentURL;

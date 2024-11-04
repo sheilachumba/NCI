@@ -77,12 +77,14 @@ class Services
     }
     public function getUrl($Codeunit='')
     {
+        // $Codeunit = 'PortalFunctions';
         if($this->getServer() && $this->getPort() && $this->getServiceName() && $this->getCompanyName() && $this->getServiceName() && $this->getServerInstance())
         {
-             $this->url='http://'.$this->Server.':'.$this->Port.'/'.$this->ServerInstance.'/WS/'.$this->CompanyName.'/Page/'.$this->ServiceName; 
-              if($Codeunit || $this->id=='codeunit' || $this->id =='codeunit_factory'){
-                  $this->url='http://'.$this->Server.':'.$this->Port.'/'.$this->ServerInstance.'/WS/'.$this->CompanyName.'/Codeunit/'.$this->ServiceName;
-              }
+            $this->url='http://'.$this->Server.':'.$this->Port.'/'.$this->ServerInstance.'/WS/'.$this->CompanyName.'/Page/'.$this->ServiceName; 
+            if($Codeunit || $this->id=='codeunit' || $this->id =='codeunit_factory'){
+                $this->url='http://'.$this->Server.':'.$this->Port.'/'.$this->ServerInstance.'/WS/'.$this->CompanyName.'/Codeunit/'.$this->ServiceName;
+            }
+            // var_dump($this->getServiceName());exit;
             return $this->url;
         }
         else

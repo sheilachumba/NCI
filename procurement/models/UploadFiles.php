@@ -132,7 +132,7 @@ class UploadFiles extends Model
     public function uploadfile($DocumentMetadata)
     {
         if ($this->validate()) {
-            $fileContent = file_get_contents($this->uploadFile->tempName);
+            $fileContent = file_get_contents(@$this->uploadFile->tempName);
             $base64File = base64_encode($fileContent);
             
             $navData = [
@@ -141,7 +141,6 @@ class UploadFiles extends Model
                 'base64' => $base64File,
                 'fileName' => $this->uploadFile->name 
             ];
-    
             $result = Yii::$app->navhelper->postFile('PortalFunctions', $navData, 'PortalFunctions');
     
             return $result;  
@@ -150,4 +149,38 @@ class UploadFiles extends Model
         return false;
     }
     
+    public function uploadTenderFile($DocumentMetadata)
+{
+    if ($this->validate()) {
+        // Check if the uploaded file and its tempName are valid
+        if (isset($this->uploadFile) && !empty($this->uploadFile->tempName)) {
+            $fileContent = file_get_contents($this->uploadFile->tempName);
+            
+            // Check if file content was read successfully
+            if ($fileContent === false) {
+                // Handle error reading the file
+                Yii::error('Error reading the file: ' . $this->uploadFile->tempName);
+                return false; // or handle as needed
+            }
+            
+            $base64File = base64_encode($fileContent);
+            
+            $navData = [
+                'supplier_No' => strtoupper(Yii::$app->user->identity->{'ApplicantId'}),
+                'document_Type' => $DocumentMetadata['DocumentType'],  
+                'base64' => $base64File,
+                'fileName' => $this->uploadFile->name 
+            ];
+            $result = Yii::$app->navhelper->postFile('PortalFunctions', $navData, 'PortalFunctions');
+    
+            return $result;  
+        } else {
+            Yii::error('No file uploaded or tempName is empty.');
+            return false; // or handle as needed
+        }
+    }
+    
+    return false; // Validation failed
+}
+
 }

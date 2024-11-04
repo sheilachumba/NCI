@@ -1,5 +1,5 @@
 <p>Dear <?=$User->{'CompanyName'}?>,</p>
-<p>The Kenya Export Promotion and Branding Agency would like to acknowledge receipt of your response to RFX No. <?=$Tender->Document_No?> below:</p>
+<p>The TotalEnergies EP Nigeria CPFA would like to acknowledge receipt of your response to RFX No. <?=$Tender->Document_No?> below:</p>
 <table border="1" cellpadding="5" style="border-collapse: collapse; width: 700px; border: 1px solid #E3EBF3;">
     <tr>
         <th  style="background-color: #F5F5F5;" width="20%">Reference No.</th>
@@ -29,7 +29,7 @@
     </tr>
     <?php 
         $count = 1;
-        foreach($Response->Response_Lines->Response_Lines as $Line){ 
+        foreach ($Response->Control10->Response_Lines as $Line){ 
             if($Line->Evaluation_Guide) continue;
     ?>                                
         <tr>
@@ -72,13 +72,13 @@
 </table>
 <?php } ?>
 <p>We wish you all the best in the next steps.</p>
-<p>This is a system generated notification, direct all procurement correspondences to the email: prc@brand.ke</p>
+<p>This is a system generated notification, direct all procurement correspondences to the email: pensioncare@tepngcpfa.com</p>
 <p>Kind Regards</p>
-<p><strong>Procurement Department<br>Kenya Export Promotion & Branding Agency</strong><br />
-    <br>1st and 16th Floor Anniversary Towers, University Way,
-    <br>P.O. Box 40247 00100 GPO
-    <br>Nairobi, Kenya <br>
-    <br>Tel. +254 20 222 8534-8
-    <br>Cellphone: +254 722 205 875 or 734 228 534
-    <br>Fax: +254 20 222 8539 or 221 8013
+<p><strong>Procurement Department<br>TotalEnergies EP Nigeria CPFA</strong><br />
+    <br>35 Kofo Abayomi Str, Victoria Island,
+    <br>P.O. Box 106104,
+    <br>Lagos, Nigeria <br>
+    <br>Tel. +234 201 2776238
+    <!-- <br>Cellphone: +254 722 205 875 or 734 228 534
+    <br>Fax: +254 20 222 8539 or 221 8013 -->
 </p>

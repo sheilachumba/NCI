@@ -57,8 +57,8 @@ $this->params['breadcrumbs'][] = $this->title;
                                     </tr>
                                 </table>
                                 <br>
-                                <h4>Responses <a href="/responses/no-quote?ref=<?=$Tender_No?>" class="btn btn-danger pull-right">Submit a No Quote Response</a></h4>
-                                <hr>
+                                <h4>Submit Responses <!-- <a href="/responses/no-quote?ref=<?=$Tender_No?>" class="btn btn-danger pull-right">Submit a No Quote Response</a> --></h4>
+                                <!-- <hr> -->
                                 <input type="hidden" name="Document_No" value=<?= sizeof($DataArray)>0?$DataArray[0]['Document_No']:'' ?>>
                                 <table class="table table-sm table-striped">
                                     <tr>

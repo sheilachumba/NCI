@@ -190,7 +190,7 @@ AppAsset::register($this);
 							<a class="white" href="/home/list?active=1"><i class="material-icons">lock_open</i><span class="menu-title" data-i18n="">Open RFX</span></a>
 						</li>						
 						<li class="menu-item">
-							<a class="white" href="/home/list?active=0"><i class="material-icons">lock</i><span class="menu-title" data-i18n="">Expired RFX</span></a>
+							<!-- <a class="white" href="/home/list?active=0"><i class="material-icons">lock</i><span class="menu-title" data-i18n="">Expired RFX</span></a> -->
 						</li>
 					</ul>
 				</li>

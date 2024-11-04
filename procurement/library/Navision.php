@@ -83,8 +83,9 @@ class Navision extends Component
     public function readFile($credentials, $soapWsdl, $Entry, $EntryID)
     {
         $client = $this->createClient($credentials, $soapWsdl);
+        // var_dump($EntryID); exit;
         try {
-            $result = $client->RetrieveDocument([$EntryID => $Entry]);
+            $result = $client->RetrieveDocument([$Entry]);
             return $result;
         } catch (\SoapFault $e) {
             return $e->getMessage();
@@ -97,7 +98,7 @@ class Navision extends Component
         $client = $this->createClient($credentials, $soapWsdl);
         try {
             $result = $client->CreatePrequalificationRequests(['suppData' => $SupplierID]);
-            var_dump($result); exit;
+            // var_dump($result); exit;
             return $result;
         } catch (\SoapFault $e) {
             return $e->getMessage();

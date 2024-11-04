@@ -45,6 +45,7 @@ return [
         'PrequalificationVendorLines'=>'PrequalificationVendorLines',
         'ResponseCard'=>'ResponseCard',  ///51511596
         'ResponseList'=>'ResponseList', //Applied Tenders
+        'ApprovedRfxList'=>'ApprovedRfxList', //Applied Tenders
         
         'RequiredAttachments'=>'RequiredAttachments',
         'ResponseLines'=>'ResponseLines',

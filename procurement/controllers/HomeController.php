@@ -853,8 +853,8 @@ class HomeController extends Controller
             $ClosingDate = @$v->Closing_Date_Time;
             $DataArray[]= [                
                 'Key' => $v->Key, 
-                'No'=> @$v->No, 
-                'Doc'=> @$v->Document_No,
+                // 'No'=> @$v->No, 
+                // 'Doc'=> @$v->Document_No,
                 'Procurement_Method' => @$v->Procument_Method,
                 'Title'=>isset($v->Title)?$v->Title:'',
                 'Requisition_No'=>isset($v->Requisition_No)?$v->Requisition_No:0,
@@ -937,8 +937,9 @@ class HomeController extends Controller
     }
     public function GetexpiredRfx($active){             
         $today = date('Y-m-d');        
-        $service = Yii::$app->params['ServiceName']['ApprovedTenderList'];
+        $service = Yii::$app->params['ServiceName']['ApprovedRfxList'];
         $tenders = Yii::$app->navhelper->getData($service);
+        // var_dump($tenders);exit();
         $TENDER=[];         
         //$tempFilter = ['EOI', 'OT'];
         $tempFilter = [];
@@ -950,7 +951,7 @@ class HomeController extends Controller
                 'Key' => $v->Key,
                 'No' => $v->No,
                 'Title' => isset($v->Title)?$v->Title:'',
-                'Status' => $v->Status,                    
+                // 'Status' => $v->Status,                    
                 'StartDate'=>isset($v->Advert_Start_Date)?$v->Advert_Start_Date:'',                
                 'EndDate'=>isset($v->Closing_Date_Time)?$v->Closing_Date_Time:'',
             ];
@@ -970,7 +971,7 @@ class HomeController extends Controller
         foreach($RfxList as $Rfx){   
             $DataArray[]= [  
                 $Count++,           
-                $Rfx['No'],
+                // $Rfx['No'],
                 $Rfx['Title'],
                 date('d/m/Y h:i a', strtotime($Rfx['StartDate'])),
                 date('d/m/Y h:i a', strtotime($Rfx['EndDate'])),
@@ -1602,20 +1603,27 @@ class HomeController extends Controller
         return " ";
     }
 
-    public function actionTorDownload($ref){        
+    public function actionTorDownload($ref){   
+        $this->layout = 'main';
         $filter=['No' => $ref];
         $service = Yii::$app->params['ServiceName']['QuotationsOnPortalCard'];
         $RFX = Yii::$app->navhelper->getData($service, $filter);
         if($RFX){
             $RFX = $RFX[0];
             $Path = @$RFX->TOR_File_Name;
-           //echo $Path; exit;
-           $Path = str_replace("\\\\APP-SVR-TRN\\", "C:\\", $Path);
+            $Path = str_replace("\\\\APP-SVR-TRN\\", "C:\\", $Path);
+            // var_dump($RFX); exit;     
             if($Path){
+                if (file_exists($Path)) {
+                    return \Yii::$app->response->sendFile($Path, 'Terms of Reference.pdf', ['inline' => false]);
+                } else {
+                    $this->layout = 'main';
+                    throw new \yii\web\HttpException(404, 'File not found.');
+                }
                 //update to dowload file from SharePoint, once nav is fully integrated
-                return \Yii::$app->response->sendFile($Path,'Terms of Reference.pdf',['inline' => false]);
+                // return \Yii::$app->response->sendFile($Path,'Terms of Reference.pdf',['inline' => false]);
             }
-            throw new \yii\web\HttpException(404, 'File not found.');
+            // throw new \yii\web\HttpException(404, 'File not found.');
         }
         throw new \yii\web\HttpException(417, 'Invalid reference number.');        
     }

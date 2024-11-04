@@ -23,7 +23,7 @@ $this->params['breadcrumbs'][] = $this->title;
                             echo Html::a('Apply', ['responses/response', 'id' => $_GET['ref']], ['class'=>'btn btn-primary pull-right']);
                         } 
                     ?>
-                    <?= Html::a('Download Tender Document', ['/home/tor-download', 'ref' => $_GET['ref']], ['class'=>'btn btn-danger pull-right', 'style' => 'margin-right: 10px;']) ?>
+                    <?= Html::a('Download Tender Document', ['/home/tor-download', 'ref' => $_GET['ref']], ['class'=>'btn btn-danger pull-right', 'target' => '_blank', 'style' => 'margin-right: 10px;']) ?>
                     
                     </h4>
                 </div>
@@ -46,7 +46,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                                 'label' => 'Procurement Method',
                                                 'headerOptions' => ['width'=>'10%'],
                                             ],
-                                            [
+                                            /* [
                                                 'attribute'=>'No',
                                                 'label' => 'Ref No.',
                                                 'headerOptions' => ['width'=>'10%'],
@@ -55,7 +55,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                                 'attribute'=>'Doc',
                                                 'label' => 'Document No.',
                                                 'headerOptions' => ['width'=>'10%'],
-                                            ],
+                                            ], */
                                             ['attribute'=>'Title',
                                             'headerOptions' => ['width'=>'10%'],
                                             ],

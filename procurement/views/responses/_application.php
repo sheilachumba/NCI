@@ -7,6 +7,8 @@ $this->title = 'Tender Response';
 $baseUrl = Yii::$app->request->baseUrl;
 $this->params['breadcrumbs'][] = ['label'=>'My Applications','url'=>['/home/applications']];
 $this->params['breadcrumbs'][] = $this->title;
+
+// var_dump($Tender); exit;
 ?>
 <section id="custom-listgroup">                    
     <div class="row match-height">
@@ -46,7 +48,9 @@ $this->params['breadcrumbs'][] = $this->title;
                             </tr>
                             <tr>
                                 <td width="20%">Closing Date</td>
-                                <td><?=@$Tender->Closing_Date ?></td>
+                                <td>
+                                    <?= isset($Tender->Closing_Date_Time) ? date('Y-m-d', strtotime($Tender->Closing_Date_Time)) : '' ?>
+                                </td>
                             </tr>
                         </table>
                         <h5>Response</h5>
@@ -59,58 +63,71 @@ $this->params['breadcrumbs'][] = $this->title;
                                 <th>Action</th>
                             </tr>
                             <?php
-                                if(@$Response->Response_Lines->Response_Lines){
-                                $count = 1;
-                                foreach($Response->Response_Lines->Response_Lines as $Line){ 
-                                    if($Line->Evaluation_Guide) continue;
-                            ?>                                
-                                <tr>
-                                    <td><?=$count++ ?></td>
-                                    <td><?=@$Line->Description ?></td>
-                                    <td><?=@$Line->Response ?></td>
-                                    <td><?=@$Line->Document_No ? @$Line->Document_No : '_' ?></td>
-                                    <td width="15%">
-                                        <?php if(@$Line->Requires_Attachment){?>
-                                        <a target="_blank" href="/responses/view-file?ref=<?=@$Line->Requirement_ID?>&rec=<?=@$Line->Response_Header_No?>">View File</a>
-                                        <?php } ?>
-                                    </td>
-                                </tr>
-                            <?php }} ?>
+                                if (isset($Response->Control10->Response_Lines)) {
+                                    $count = 1;
+                                    foreach ($Response->Control10->Response_Lines as $Line) {
+                                        // Skip lines with Evaluation_Guide
+                                        if ($Line->Evaluation_Guide) continue;
+                                        ?>                                
+                                        <tr>
+                                            <td><?= $count++ ?></td>
+                                            <td><?= @$Line->Description ?></td>
+                                            <td><?= @$Line->Response ?></td>
+                                            <td><?= @$Line->Document_No ? @$Line->Document_No : '_' ?></td>
+                                            <td width="15%">
+                                                <?php if ($Line->Requires_Attachment) { ?>
+                                                <a target="_blank" href="/responses/view-file?ref=<?= @$Line->Requirement_ID ?>&rec=<?= @$Line->Response_Header_No ?>">View File</a>
+                                                <?php } ?>
+                                            </td>
+                                        </tr>
+                                        <?php
+                                    }
+                                } else {
+                                    echo "Response_Lines not found.";
+                                }
+                                ?>
                         </table>
                         <?php 
-                            if(@$Response->Financial_Response_Lines){
-                        ?>
-                        <h5>Financials (Prices Inclusive of Taxes)</h5>  
-                        <table class="table table-striped table-condensed table-bordered">
-                            <tr>
-                                <th>#</th>
-                                <th>Description</th>
-                                <th>Unit of Measure</th>
-                                <th>Quantity</th>
-                                <th>Unit Price</th>
-                                <th>Total Amount</th>
-                            </tr>
-                            <?php
-                                if(@$Response->Financial_Response_Lines->Financial_Response_Lines){
-                                $count = 1; $Amount = 0;
-                                foreach($Response->Financial_Response_Lines->Financial_Response_Lines as $Line){ 
-                                    $Amount += @$Line->Amount;
-                            ?>                                
-                                <tr>
-                                    <td><?=$count++ ?></td>
-                                    <td><?=$Line->Description ?></td>
-                                    <td><?=@$Line->Unit_of_Measure ?></td>
-                                    <td><?=@$Line->Quantity ?></td>
-                                    <td><?=number_format(@$Line->Unit_Price, 2) ?></td>
-                                    <th style="font-weight: 600;"><?=number_format(@$Line->Amount, 2) ?></th>             
-                                </tr>
-                            <?php }} ?>
-                            <tr>
-                                <th style="font-weight: 600; text-align: center;" colspan="5">Total</th>
-                                <th style="font-weight: 600;"><?=number_format(@$Amount, 2) ?></th>
-                            </tr>
-                        </table>
-                        <?php } ?>
+                            if (isset($Response->Control14->Financial_Response_Lines)) {
+                            ?>
+                                <h5>Financials (Prices Inclusive of Taxes)</h5>  
+                                <table class="table table-striped table-condensed table-bordered">
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Description</th>
+                                        <th>Unit of Measure</th>
+                                        <th>Quantity</th>
+                                        <th>Unit Price</th>
+                                        <th>Total Amount</th>
+                                    </tr>
+                                    <?php
+                                        $count = 1; 
+                                        $Amount = 0;
+
+                                        // Accessing Financial_Response_Lines correctly
+                                        foreach ($Response->Control14->Financial_Response_Lines as $Line) { 
+                                            $Amount += @$Line->Amount;
+                                    ?>                                  
+                                        <tr>
+                                            <td><?= $count++ ?></td>
+                                            <td><?= @$Line->Description ?></td>
+                                            <td><?= @$Line->Unit_of_Measure ?></td>
+                                            <td><?= @$Line->Quantity ?></td>
+                                            <td><?= number_format(@$Line->Unit_Price, 2) ?></td>
+                                            <th style="font-weight: 600;"><?= number_format(@$Line->Amount, 2) ?></th>             
+                                        </tr>
+                                    <?php } ?>
+                                    <tr>
+                                        <th style="font-weight: 600; text-align: center;" colspan="5">Total</th>
+                                        <th style="font-weight: 600;"><?= number_format(@$Amount, 2) ?></th>
+                                    </tr>
+                                </table>
+                            <?php 
+                            } else {
+                                echo "No financial response lines found.";
+                            }
+                            ?>
+
                     </div>
                 </div>
             </div>

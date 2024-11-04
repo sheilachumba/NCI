@@ -98,6 +98,7 @@ class Navhelper extends Component{
         }
         
         $results = Yii::$app->navision->addFile($creds, $soapWsdl, $entry, $service);
+        // var_dump($results); exit;
         
         if (is_object($results)) {
             $lv = (array)$results;
@@ -108,7 +109,7 @@ class Navhelper extends Component{
         
     }
 
-    public function getFile($service, $data , $Codeunit = '')   
+    public function getFile($service, $data, $Codeunit = '')   
     {
         $username = 'TOTALENERGIES\Administrator';
         $password = 'gY3nE$Cp4';
@@ -116,15 +117,16 @@ class Navhelper extends Component{
         $creds = (object)[];
         $creds->UserName = $username;
         $creds->PassWord = $password;
-
+        
         $url = new Services($service);
-        $soapWsdl = $url->getUrl();
-
+        $soapWsdl = $url->getUrl($Codeunit);
+        
         if (!Yii::$app->navision->isUp($soapWsdl, $creds)) {
             throw new \yii\web\HttpException(503, 'Service unavailable');
         }
-
+        
         $results = Yii::$app->navision->readFile($creds, $soapWsdl, $data, $service);
+        var_dump($results); exit;
 
         if (is_object($results)) {
             $lv = (array)$results;

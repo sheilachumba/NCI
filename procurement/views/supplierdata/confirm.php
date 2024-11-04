@@ -126,7 +126,11 @@ $count = 1;
                                                 <tr>
                                                     <td><?= $count++ ?></td>
                                                     <td>
-                                                        <?=$DocumentID->Description ?>
+                                                        <?php 
+                                                        if (isset($DocumentID->Description)) {
+                                                            echo htmlspecialchars($DocumentID->Description, ENT_QUOTES, 'UTF-8');
+                                                        }
+                                                        ?>
                                                     </td>  
                                                     <td style="color: <?= $DocumentID->Mandatory ? 'red' : 'inherit' ?>;">
                                                         <?= $DocumentID->Mandatory ? 'Mandatory' : 'Optional' ?>

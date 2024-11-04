@@ -43,7 +43,7 @@ $count = 0;
 
             // Check for existing documents in SupplierDocuments
             foreach ($SupplierDocuments as $Doc) {
-                if ($Doc->Document_Type === $DocumentID && !empty($Doc->File_Name)) {
+                if (isset($Doc->Document_Type) && $Doc->Document_Type === $DocumentID && !empty($Doc->File_Name)) {
                     $hasExistingDocument = true;
                     break;
                 }
@@ -62,7 +62,7 @@ $count = 0;
                 <td>
                     <?php 
                     foreach ($SupplierDocuments as $Doc) {
-                        if ($Doc->Document_Type === $DocumentID) { 
+                        if (isset($Doc->Document_Type) && $Doc->Document_Type === $DocumentID) { 
                             echo Html::a(@$Doc->File_Name, ['supplierdata/view-document', 'ref' => $Doc->Document_Type]) . '<br>';
                         }
                     }
