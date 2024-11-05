@@ -13,6 +13,10 @@ class AppAsset extends AssetBundle
 	public $baseUrl = '@web';
 	public $css = [
 		'css/site.css',
+		//Newly added
+		'assets/css/atlantis.min.css',
+		'assets/css/bootstrap.min.css',
+		'assets/css/demo.css',
 		// BEGIN: Vendor CSS
 		'app-assets/vendors/css/material-vendors.min.css',
 		'app-assets/vendors/css/calendars/fullcalendar.min.css',

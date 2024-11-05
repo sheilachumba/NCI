@@ -117,19 +117,38 @@ class HomeController extends Controller
             $service = Yii::$app->params['ServiceName']['SupplierFavorites'];
             $Filter = ['SupplierNo'=>$SupplierID, 'TenderNo' => $ref];     
             $FavRecord = Yii::$app->navhelper->getData($service,$Filter);
-            
+            // var_dump($FavRecord);exit;
             if(!$FavRecord){
                 //mark it as favorite, confirm if is allowed to view                
-                $Sql = "SELECT RQ.*             			
+                /* $Sql = "SELECT RQ.*             			
                 FROM [$DBCompany\$Procurement Request] RQ
                 WHERE ( RQ.[Procument Method] in (SELECT Code from [$DBCompany\$Procurement Methods] where [Use Prequalified] = 0)
                 or (
                     RQ.[Procument Method]  in (SELECT Code from [$DBCompany\$Procurement Methods] where [Use Prequalified] = 1)
                     and RQ.No in (SELECT [Reference No_] from [$DBCompany\$Supplier Selection] where [Supplier Name] = '".strtoupper($Company)."' and Invited = 1)
-                ))AND RQ.No = '$ref'";
+                ))AND RQ.No = '$ref'"; */
+                $Sql = "SELECT RQ.*
+                        FROM [Demo Database BC (22-0)].[dbo].[TOTALEnergiesCPFA\$Procurement Request] RQ
+                        WHERE ( RQ.[Procument Method] IN (
+                            SELECT Code 
+                            FROM [Demo Database BC (22-0)].[dbo].[TOTALEnergiesCPFA\$Procurement Methods\$c69639b6-f767-4920-8dc1-e7035e26c9e7] 
+                            WHERE [Use Prequalified] = 0)
+                        OR (
+                            RQ.[Procument Method] IN (
+                                SELECT Code 
+                                FROM [Demo Database BC (22-0)].[dbo].[TOTALEnergiesCPFA\$Procurement Methods\$c69639b6-f767-4920-8dc1-e7035e26c9e7] 
+                                WHERE [Use Prequalified] = 0)
+                            AND RQ.No IN (
+                                SELECT [Reference No_] 
+                                FROM [Demo Database BC (22-0)].[dbo].[TOTALEnergiesCPFA\$Supplier Selection\$c69639b6-f767-4920-8dc1-e7035e26c9e7] 
+                                WHERE [Supplier Name] = '".strtoupper($Company)."' AND Invited = 1)
+                        )) 
+                        AND RQ.No = '$ref'";
+                        // var_dump($Sql);exit;
                 $RfxList = ProcurementRequest::findBySql($Sql)->asArray()->all();
                 // var_dump($RfxList);exit;       
-                if($RfxList){
+
+                if(!$RfxList){
                     $data = ['SupplierNo' => $SupplierID, 'TenderNo'  => $ref];
                     $result = Yii::$app->navhelper->postData($service ,$data);
                     // var_dump($result);exit;
@@ -153,15 +172,16 @@ class HomeController extends Controller
         $Company = $this->companyName();
         $Sql = "SELECT RQ.*,
             CASE 
-                WHEN (SELECT COUNT(*) from [$DBCompany\$Response Header] where [Supplier ID] = '$Company' and [Tender No] = RQ.No) > 0
+                WHEN (SELECT COUNT(*) from [Demo Database BC (22-0)].[dbo].[TOTALEnergiesCPFA\$Response Header\$c69639b6-f767-4920-8dc1-e7035e26c9e7] where [Supplier ID] = '$Company' and [Tender No] = RQ.No) > 0
                 THEN 'Responded'
                 ELSE 'Not Responded'
             END 
             as 'Response Status'			
-        FROM [$DBCompany\$Procurement Request] RQ
-        WHERE RQ.No in (SELECT TenderNo from [$DBCompany\$SupplierFavourites] where [SupplierNo] = '$SupplierID')";
+        FROM [Demo Database BC (22-0)].[dbo].[TOTALEnergiesCPFA\$Procurement Request] RQ
+        WHERE RQ.No in (SELECT TenderNo from [Demo Database BC (22-0)].[dbo].[TOTALEnergiesCPFA\$SupplierFavourites] where [SupplierNo] = '$SupplierID')";
         //echo $Sql; exit;
         $RfxList = ProcurementRequest::findBySql($Sql)->asArray()->all();
+        // var_dump($RfxList);exit;
         $DataArray=[];
         $Count = 1;
         foreach($RfxList as $Rfx){            
@@ -961,6 +981,7 @@ class HomeController extends Controller
     }
         
     public function actionList($active){
+        $this->layout = 'main';
         if ($active == 0) {
             $RfxList = $this->GetexpiredRfx($active);
         }else{
@@ -980,7 +1001,9 @@ class HomeController extends Controller
                 <a style="text-transform: none;" href="/home/favourites?ref='.$Rfx['No'].'" class="btn btn-danger btn-sm">Favorite</a>
                 '                      
             ];
-        }            return $this->render('list', ['Provider'=> json_encode($DataArray), 'active' => $active]);
+        }            
+        // var_dump($DataArray);exit();                                
+        return $this->render('list', ['Provider'=> json_encode($DataArray), 'active' => $active]);
     }   
     
     private static function myRfqs()

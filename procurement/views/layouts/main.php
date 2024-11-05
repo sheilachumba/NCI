@@ -1,261 +1,562 @@
 <?php
 
-/* @var $this \yii\web\View */
-/* @var $content string */
 
-use backend\assets\AppAsset;
-use yii\helpers\Html;
-use yii\bootstrap\Nav;
-use yii\bootstrap\NavBar;
 use yii\widgets\Breadcrumbs;
 use common\widgets\Alert;
-
 
 $baseUrl = Yii::$app->request->baseUrl;
 $UserName = Yii::$app->user->identity->FirstName.' '.Yii::$app->user->identity->MiddleName;
 $CompanyName = Yii::$app->user->identity->CompanyName;
 $ProfilePhoto = Yii::$app->user->identity->ProfilePhoto;
-
-AppAsset::register($this);
+$identity = Yii::$app->user->identity;
 ?>
-<?php $this->beginPage() ?>
 <!DOCTYPE html>
-<html lang="<?= Yii::$app->language ?>">
+<html lang="en">
 <head>
-	<meta charset="<?= Yii::$app->charset ?>">
-	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-	<meta http-equiv="X-UA-Compatible" content="IE=edge">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui">
-	<meta name="description" content="Modern admin is super flexible, powerful, clean &amp; modern responsive bootstrap 4 admin template with unlimited possibilities with bitcoin dashboard.">
-	<meta name="keywords" content="admin template, modern admin template, dashboard template, flat admin template, responsive admin template, web app, crypto dashboard, bitcoin dashboard">
-	<meta name="author" content="PIXINVENT">
-	<!-- <meta name="viewport" content="width=device-width, initial-scale=1"> -->
+	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+	<title>Atlantis Lite - Bootstrap 4 Admin Dashboard</title>
+	<meta content='width=device-width, initial-scale=1.0, shrink-to-fit=no' name='viewport' />
+	<link rel="icon" href="../assets/img/icon.ico" type="image/x-icon"/>
 
-	
-	<link rel="apple-touch-icon" href="<?= $baseUrl; ?>/images/icon-1.png">
-    <link rel="shortcut icon" type="image/x-icon" href="<?= $baseUrl; ?>/images/icon-1.png">
-    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i%7CQuicksand:300,400,500,700" rel="stylesheet">
-    <link href="http://fonts.cdnfonts.com/css/helvetica-neue-9" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+	<!-- Fonts and icons -->
+	<script src="../assets/js/plugin/webfont/webfont.min.js"></script>
+	<script>
+		WebFont.load({
+			google: {"families":["Lato:300,400,700,900"]},
+			custom: {"families":["Flaticon", "Font Awesome 5 Solid", "Font Awesome 5 Regular", "Font Awesome 5 Brands", "simple-line-icons"], urls: ['../assets/css/fonts.min.css']},
+			active: function() {
+				sessionStorage.fonts = true;
+			}
+		});
+	</script>
 
-    <!-- BEGIN: Vendor CSS-->	
-    <link rel="stylesheet" type="text/css" href="<?= $baseUrl; ?>/vendors/css/material-vendors.min.css">
-    <link rel="stylesheet" type="text/css" href="<?= $baseUrl; ?>/vendors/css/pickers/daterange/daterangepicker.css">
-	<link rel="stylesheet" type="text/css" href="<?= $baseUrl; ?>/vendors/css/tables/datatable/dataTables.bootstrap4.min.css">
-    <link rel="stylesheet" type="text/css" href="<?= $baseUrl; ?>/datatables/datatables.min.css">
-    <!-- END: Vendor CSS-->
+	<!-- CSS Files -->
+	<link rel="stylesheet" href="../assets/css/bootstrap.min.css">
+	<link rel="stylesheet" href="../assets/css/atlantis.min.css">
 
-    <!-- BEGIN: Theme CSS-->
-    <link rel="stylesheet" type="text/css" href="<?= $baseUrl; ?>/css/material.css">
-    <link rel="stylesheet" type="text/css" href="<?= $baseUrl; ?>/css/components.css">
-    <link rel="stylesheet" type="text/css" href="<?= $baseUrl; ?>/css/bootstrap-extended.css">
-    <link rel="stylesheet" type="text/css" href="<?= $baseUrl; ?>/css/material-extended.css">
-    <link rel="stylesheet" type="text/css" href="<?= $baseUrl; ?>/css/material-colors.css">
-    <!-- END: Theme CSS-->
-
-    <!-- BEGIN: Page CSS-->
-    <link rel="stylesheet" type="text/css" href="<?= $baseUrl; ?>/css/core/menu/menu-types/material-vertical-menu-modern.css">
-    <link rel="stylesheet" type="text/css" href="<?= $baseUrl; ?>/css/plugins/forms/wizard.css">
-    <link rel="stylesheet" type="text/css" href="<?= $baseUrl; ?>/css/plugins/pickers/daterange/daterange.css">
-    <!-- END: Page CSS-->
-
-    <!-- BEGIN: Custom CSS-->
-    <link rel="stylesheet" type="text/css" href="<?= $baseUrl; ?>/assets/css/style.css">
-     <link rel="stylesheet" type="text/css" href="<?= $baseUrl; ?>/css/site.css">
-    <!-- END: Custom CSS-->
-	<?php $this->registerCsrfMetaTags() ?>
-	<title><?= Html::encode($this->title) ?></title>
-
-
-
-	<?php $this->head() ?>	
-	<style>
-        /*body{
-            font-size: 12px;
-            font-family: 'Helvetica Neue'!important;
-        }
-        .header-navbar{
-            font-size: 12px;
-            font-family: 'Helvetica Neue'!important;
-
-        }        
-        .main-menu{
-            font-size: 12px;
-            font-family: 'Helvetica Neue'!important;
-
-        }*/
-		form div.required label.control-label:after {
-            content:" * ";
-            color:red;
-        }
-        .hideexternally{
-            display: none;
-        }		
-	</style>	
+	<!-- CSS Just for demo purpose, don't include it in your project -->
+	<link rel="stylesheet" href="../assets/css/demo.css">
 </head>
-<body class="vertical-layout vertical-menu-modern material-vertical-layout material-layout 2-columns   fixed-navbar" data-open="click" data-menu="vertical-menu-modern" data-col="2-columns">
-<?php $this->beginBody() ?>
-	<!-- BEGIN: Header-->
-	<nav class="header-navbar navbar-expand-lg navbar navbar-with-menu navbar-without-dd-arrow fixed-top navbar-semi-dark navbar-shadow" style="background-color: #D53131!important;">
-    <div class="navbar-wrapper">
-        <div class="navbar-header" style="background-color: #D53131!important;">
-            <ul class="nav navbar-nav flex-row">
-                <li class="nav-item mobile-menu d-lg-none mr-auto">
-                    <a class="nav-link nav-menu-main menu-toggle" href="#" data-toggle="collapse" data-target="#navbar-mobile">
-                        <i class="ft-menu font-large-1"></i>
-                    </a>
-                </li>
-                <li class="nav-item mr-auto">
-                    <a class="navbar-brand" href="<?= $baseUrl; ?>/home/">
-                        <h3 class="brand-text">Supplier Portal</h3>
-                    </a>
-                </li>
-                <li class="nav-item d-lg-none">
-                    <a class="nav-link open-navbar-container" data-toggle="collapse" data-target="#navbar-mobile">
-                        <i class="material-icons mt-1">more_vert</i>
-                    </a>
-                </li>
-            </ul>
-        </div>
-        <div class="navbar-container content">
-            <div class="collapse navbar-collapse" id="navbar-mobile">
-                <ul class="nav navbar-nav mr-auto float-left">
-                    <li class="nav-item d-lg-block d-none">
-                        <a class="nav-link nav-link-expand" style="color: white!important;" href="#">
-                            <i class="ficon ft-maximize"></i>
-                        </a>
-                    </li>
-                </ul>
-                <?php
-                $identity = Yii::$app->user->identity;
-                ?>
-                <li class="dropdown dropdown-user">
-                    <a class="nav-link dropdown-toggle link" data-toggle="dropdown" aria-expanded="false">
-                        <span class="mr-1 user-name text-bold-700" style="color: white"><?= is_object($identity) ? $identity->FirstName . ' ' . $identity->MiddleName : 'John Doe' ?></span>
-                        <i class="material-icons" style="font-size: 48px; color: white;">account_circle</i>
-                    </a>
-                    <div class="dropdown-menu dropdown-arrow dropdown-menu-right admin-dropdown-menu" style="background-color: #B92027!important;">
-                        <div class="dropdown-header text-center">
-                            User Profile
-                        </div>
-                        <div class="admin-menu-features" style="display: grid; grid-template-columns: repeat(2, 1fr); text-align: center;">
-                            <a class="admin-features-item" href="<?= $baseUrl; ?>/supplierdata/user-profile" style="display: flex; flex-direction: column; align-items: center;">
-                                <i class="material-icons">person</i>
-                                <span>Profile</span>
-                            </a>
-                            <a class="admin-features-item" href="<?= $baseUrl; ?>/site/logout" style="display: flex; flex-direction: column; align-items: center;">
-                                <i class="material-icons">logout</i>
-                                <span>Logout</span>
-                            </a>
-                        </div>
-                    </div>
-                </li>
-            </div>
-        </div>
-    </div>
-</nav>
+<body>
+	<div class="wrapper">
+		<div class="main-header">
+			<!-- Logo Header -->
+			<div class="logo-header" data-background-color="blue">
+				
+				<a href="index.html" class="logo">
+					<img src="../assets/img/logo.svg" alt="navbar brand" class="navbar-brand">
+				</a>
+				<button class="navbar-toggler sidenav-toggler ml-auto" type="button" data-toggle="collapse" data-target="collapse" aria-expanded="false" aria-label="Toggle navigation">
+					<span class="navbar-toggler-icon">
+						<i class="icon-menu"></i>
+					</span>
+				</button>
+				<button class="topbar-toggler more"><i class="icon-options-vertical"></i></button>
+				<div class="nav-toggle">
+					<button class="btn btn-toggle toggle-sidebar">
+						<i class="icon-menu"></i>
+					</button>
+				</div>
+			</div>
+			<!-- End Logo Header -->
 
-	<!-- END: Header-->
-	<!-- BEGIN: Main Menu-->
-	<div class="main-menu material-menu menu-fixed menu-light menu-accordion menu-shadow" data-scroll-to-active="true" style="background-color: #009EE5!important">
-		<div style="background-color: #009EE5!important" class="">
-			<div class="user-info text-center pb-2"><img class="user-img img-fluid rounded-circle w-0 mt-2"  />
-				<div class="name-wrapper d-block dropdown mt-1">
-					<a class="" id="user-account" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="user-name">
-						<strong><a class="white" href="<?= $baseUrl; ?>/supplierdata/profile"><?= $CompanyName; ?></a></strong></span>
-					</a>	
+			<!-- Navbar Header -->
+			<nav class="navbar navbar-header navbar-expand-lg" data-background-color="blue2">
+				
+				<div class="container-fluid">
+					<div class="collapse" id="search-nav">
+						<form class="navbar-left navbar-form nav-search mr-md-3">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<button type="submit" class="btn btn-search pr-1">
+										<i class="fa fa-search search-icon"></i>
+									</button>
+								</div>
+								<input type="text" placeholder="Search ..." class="form-control">
+							</div>
+						</form>
+					</div>
+					<ul class="navbar-nav topbar-nav ml-md-auto align-items-center">
+						<li class="nav-item toggle-nav-search hidden-caret">
+							<a class="nav-link" data-toggle="collapse" href="#search-nav" role="button" aria-expanded="false" aria-controls="search-nav">
+								<i class="fa fa-search"></i>
+							</a>
+						</li>
+						<li class="nav-item dropdown hidden-caret">
+							<a class="nav-link dropdown-toggle" href="#" id="messageDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+								<i class="fa fa-envelope"></i>
+							</a>
+							<ul class="dropdown-menu messages-notif-box animated fadeIn" aria-labelledby="messageDropdown">
+								<li>
+									<div class="dropdown-title d-flex justify-content-between align-items-center">
+										Messages 									
+										<a href="#" class="small">Mark all as read</a>
+									</div>
+								</li>
+								<li>
+									<div class="message-notif-scroll scrollbar-outer">
+										<div class="notif-center">
+											<a href="#">
+												<div class="notif-img"> 
+													<img src="../assets/img/jm_denis.jpg" alt="Img Profile">
+												</div>
+												<div class="notif-content">
+													<span class="subject">Jimmy Denis</span>
+													<span class="block">
+														How are you ?
+													</span>
+													<span class="time">5 minutes ago</span> 
+												</div>
+											</a>
+											<a href="#">
+												<div class="notif-img"> 
+													<img src="../assets/img/chadengle.jpg" alt="Img Profile">
+												</div>
+												<div class="notif-content">
+													<span class="subject">Chad</span>
+													<span class="block">
+														Ok, Thanks !
+													</span>
+													<span class="time">12 minutes ago</span> 
+												</div>
+											</a>
+											<a href="#">
+												<div class="notif-img"> 
+													<img src="../assets/img/mlane.jpg" alt="Img Profile">
+												</div>
+												<div class="notif-content">
+													<span class="subject">Jhon Doe</span>
+													<span class="block">
+														Ready for the meeting today...
+													</span>
+													<span class="time">12 minutes ago</span> 
+												</div>
+											</a>
+											<a href="#">
+												<div class="notif-img"> 
+													<img src="../assets/img/talha.jpg" alt="Img Profile">
+												</div>
+												<div class="notif-content">
+													<span class="subject">Talha</span>
+													<span class="block">
+														Hi, Apa Kabar ?
+													</span>
+													<span class="time">17 minutes ago</span> 
+												</div>
+											</a>
+										</div>
+									</div>
+								</li>
+								<li>
+									<a class="see-all" href="javascript:void(0);">See all messages<i class="fa fa-angle-right"></i> </a>
+								</li>
+							</ul>
+						</li>
+						<li class="nav-item dropdown hidden-caret">
+							<a class="nav-link dropdown-toggle" href="#" id="notifDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+								<i class="fa fa-bell"></i>
+								<span class="notification">0</span>
+							</a>
+							<ul class="dropdown-menu notif-box animated fadeIn" aria-labelledby="notifDropdown">
+								<li>
+									<div class="dropdown-title">You have no new notification</div>
+								</li>
+								<li>
+									<div class="notif-scroll scrollbar-outer">
+										<div class="notif-center">
+											<a href="#">
+												<div class="notif-icon notif-primary"> <i class="fa fa-user-plus"></i> </div>
+												<div class="notif-content">
+													<span class="block">
+														New user registered
+													</span>
+													<span class="time">5 minutes ago</span> 
+												</div>
+											</a>
+											<a href="#">
+												<div class="notif-icon notif-success"> <i class="fa fa-comment"></i> </div>
+												<div class="notif-content">
+													<span class="block">
+														Rahmad commented on Admin
+													</span>
+													<span class="time">12 minutes ago</span> 
+												</div>
+											</a>
+											<a href="#">
+												<div class="notif-img"> 
+													<img src="../assets/img/profile2.jpg" alt="Img Profile">
+												</div>
+												<div class="notif-content">
+													<span class="block">
+														Reza send messages to you
+													</span>
+													<span class="time">12 minutes ago</span> 
+												</div>
+											</a>
+											<a href="#">
+												<div class="notif-icon notif-danger"> <i class="fa fa-heart"></i> </div>
+												<div class="notif-content">
+													<span class="block">
+														Farrah liked Admin
+													</span>
+													<span class="time">17 minutes ago</span> 
+												</div>
+											</a>
+										</div>
+									</div>
+								</li>
+								<li>
+									<a class="see-all" href="javascript:void(0);">See all notifications<i class="fa fa-angle-right"></i> </a>
+								</li>
+							</ul>
+						</li>
+						<li class="nav-item dropdown hidden-caret">
+							<a class="dropdown-toggle profile-pic" data-toggle="dropdown" href="#" aria-expanded="false">
+								<div class="avatar-sm">
+									<img src="../assets/img/profile.jpg" alt="..." class="avatar-img rounded-circle">
+								</div>
+							</a>
+							<ul class="dropdown-menu dropdown-user animated fadeIn">
+								<div class="dropdown-user-scroll scrollbar-outer">
+									<li>
+										<div class="user-box">
+											<div class="avatar-lg"><img src="../assets/img/profile.jpg" alt="image profile" class="avatar-img rounded"></div>
+											<div class="u-text">
+												<h4><?= is_object($identity) ? $identity->FirstName . ' ' . $identity->MiddleName : 'John Doe' ?></h4>
+												<p class="text-muted"><?= $identity->Email ?></p><a href="<?= $baseUrl; ?>/supplierdata/user-profile" class="btn btn-xs btn-secondary btn-sm">View Profile</a>
+											</div>
+										</div>
+									</li>
+									<li>
+										<div class="dropdown-divider"></div>
+										<!-- <a class="dropdown-item" href="#">My Profile</a> -->
+										<!-- <a class="dropdown-item" href="#">My Balance</a> -->
+										<!-- <a class="dropdown-item" href="#">Inbox</a> -->
+										<div class="dropdown-divider"></div>
+										<!-- <a class="dropdown-item" href="#">Account Setting</a> -->
+										<div class="dropdown-divider"></div>
+										<a class="dropdown-item" href="<?= $baseUrl; ?>/site/logout"">Logout</a>
+									</li>
+								</div>
+							</ul>
+						</li>
+					</ul>
+				</div>
+			</nav>
+			<!-- End Navbar -->
+		</div>
+
+		<!-- Sidebar -->
+		<div class="sidebar sidebar-style-2">			
+			<div class="sidebar-wrapper scrollbar scrollbar-inner">
+				<div class="sidebar-content">
+					
+					<ul class="nav nav-primary">
+						<li class="nav-item active">
+							<a href="<?= $baseUrl; ?>/supplierdata/profile" class="collapsed" aria-expanded="false">
+								<i class="fas fa-home"></i>
+								<!-- <p>Dashboard</p> -->
+								<p>Business Particulars</p>
+							</a>
+						</li>
+						<li class="nav-item">
+							<a href="<?= $baseUrl; ?>/home/dashboard">
+								<i class="fas fa-layer-group"></i>
+								<p>Registration Dashboard</p>
+							</a>
+						</li>
+						<!-- <li class="nav-item">
+							<a href="<?= $baseUrl; ?>/home/favourites">
+								<i class="fas fa-th-list"></i>
+								<p>My Favourites</p>
+							</a>
+						</li> -->
+						<li class="nav-item">
+							<a href="<?= $baseUrl; ?>/home/applications">
+								<i class="fas fa-table"></i>
+								<p>My Applications</p>
+							</a>
+						</li>
+						<li class="nav-item">
+							<a data-toggle="collapse" href="#maps">
+								<i class="fas fa-map-marker-alt"></i>
+								<p>Tenders</p>
+								<span class="caret"></span>
+							</a>
+							<div class="collapse" id="maps">
+								<ul class="nav nav-collapse">
+									<li>
+										<a href="/home/list?active=1">
+											<span class="sub-item">Open RFX</span>
+										</a>
+									</li>
+                                    <li>
+                                        <a href="/home/list?active=0">
+                                            <span class="sub-item">Closed RFX</span>
+                                        </a>
+                                    </li>
+								</ul>
+							</div>
+						</li>
+						<li class="nav-item">
+							<a href="/home/help">
+								<i class="far fa-chart-bar"></i>
+								<p>Help</p>
+							</a>
+						</li>
+					</ul>
 				</div>
 			</div>
 		</div>
-		<div class="main-menu-content" style="background-color: #009EE5!important">
-			<ul  class="navigation navigation-main" id="main-menu-navigation" data-menu="menu-navigation">					
-				<li class="nav-item">
-					<a style="background-color: #009EE5!important" class="white" href="<?= $baseUrl; ?>/supplierdata/profile"><i class="material-icons">home</i><span class="menu-title" data-i18n="">Business Particulars</span></a>
-				</li>			
-				<li class="nav-item">
-					<a style="background-color: #009EE5!important" class="white" href="<?= $baseUrl; ?>/home/dashboard"><i class="material-icons">person</i><span class="menu-title" data-i18n="">Registration Dashboard</span></a>
-				</li>
-				<li class=" nav-item">
-					<a style="background-color: #009EE5!important" class="white" href="<?= $baseUrl; ?>/home/favourites"><i class="material-icons">star</i><span class="menu-title" data-i18n="">My Favourites</span></a>
-				</li>			
-				<!-- <li class=" nav-item">
-					<a style="background-color: #009EE5!important" class="white" href="<?= $baseUrl; ?>/home/successful-applications"><i class="material-icons">pending</i><span class="menu-title" data-i18n="">Award Pending Acceptance</span></a>
-				</li> -->
-				<li class=" nav-item">
-					<a style="background-color: #009EE5!important" class="white" href="<?= $baseUrl; ?>/home/applications"><i class="material-icons">approval</i><span class="menu-title" data-i18n="">My Applications</span></a>
-				</li>				
-				<li class=" nav-item"><a style="background-color: #009EE5!important" class="white" href="#"><i class="material-icons">touch_app</i><span class="menu-title" data-i18n="nav.menu_levels.main">Tenders</span></a>
-					<ul class="menu-content" style="background-color: #912ECB">
-						<li class="menu-item">
-							<a class="white" href="/home/list?active=1"><i class="material-icons">lock_open</i><span class="menu-title" data-i18n="">Open RFX</span></a>
-						</li>						
-						<li class="menu-item">
-							<!-- <a class="white" href="/home/list?active=0"><i class="material-icons">lock</i><span class="menu-title" data-i18n="">Expired RFX</span></a> -->
-						</li>
-					</ul>
-				</li>
-				<li class=" nav-item">
-					<a style="background-color: #009EE5!important" class="white" href="/home/help"><i class="material-icons">help</i><span class="menu-title" data-i18n="">Help</span></a>
-				</li>	
-			</ul>
+		<!-- End Sidebar -->
+
+		<div class="main-panel">
+			<div class="content">
+                <div class="content-wrapper">
+                    <div class="content-body p-2">
+                        <?= Breadcrumbs::widget([
+                            'itemTemplate' => "<div style='color: #19AAD8;'>{link}</div> / ",
+                            'activeItemTemplate' => "<div style='color: #19AAD8;'>{link}</div>",
+                            'links' => isset($this->params['breadcrumbs']) ? $this->params['breadcrumbs'] : [],
+                        ]) ?>
+                        <?= $content ?>
+                    </div>
+                </div>
+			</div>
+			<footer class="footer">
+				<div class="container-fluid">
+					<nav class="pull-left">
+						<ul class="nav">
+							<li class="nav-item">
+								<a class="nav-link" href="https://www.themekita.com">
+									ThemeKita
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="#">
+									Help
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="#">
+									Licenses
+								</a>
+							</li>
+						</ul>
+					</nav>
+					<div class="copyright ml-auto">
+						2018, made with <i class="fa fa-heart heart text-danger"></i> by <a href="https://www.themekita.com">ThemeKita</a>
+					</div>				
+				</div>
+			</footer>
 		</div>
+		
+		<!-- Custom template | don't include it in your project! -->
+		<div class="custom-template">
+			<div class="title">Settings</div>
+			<div class="custom-content">
+				<div class="switcher">
+					<div class="switch-block">
+						<h4>Logo Header</h4>
+						<div class="btnSwitch">
+							<button type="button" class="changeLogoHeaderColor" data-color="dark"></button>
+							<button type="button" class="selected changeLogoHeaderColor" data-color="blue"></button>
+							<button type="button" class="changeLogoHeaderColor" data-color="purple"></button>
+							<button type="button" class="changeLogoHeaderColor" data-color="light-blue"></button>
+							<button type="button" class="changeLogoHeaderColor" data-color="green"></button>
+							<button type="button" class="changeLogoHeaderColor" data-color="orange"></button>
+							<button type="button" class="changeLogoHeaderColor" data-color="red"></button>
+							<button type="button" class="changeLogoHeaderColor" data-color="white"></button>
+							<br/>
+							<button type="button" class="changeLogoHeaderColor" data-color="dark2"></button>
+							<button type="button" class="changeLogoHeaderColor" data-color="blue2"></button>
+							<button type="button" class="changeLogoHeaderColor" data-color="purple2"></button>
+							<button type="button" class="changeLogoHeaderColor" data-color="light-blue2"></button>
+							<button type="button" class="changeLogoHeaderColor" data-color="green2"></button>
+							<button type="button" class="changeLogoHeaderColor" data-color="orange2"></button>
+							<button type="button" class="changeLogoHeaderColor" data-color="red2"></button>
+						</div>
+					</div>
+					<div class="switch-block">
+						<h4>Navbar Header</h4>
+						<div class="btnSwitch">
+							<button type="button" class="changeTopBarColor" data-color="dark"></button>
+							<button type="button" class="changeTopBarColor" data-color="blue"></button>
+							<button type="button" class="changeTopBarColor" data-color="purple"></button>
+							<button type="button" class="changeTopBarColor" data-color="light-blue"></button>
+							<button type="button" class="changeTopBarColor" data-color="green"></button>
+							<button type="button" class="changeTopBarColor" data-color="orange"></button>
+							<button type="button" class="changeTopBarColor" data-color="red"></button>
+							<button type="button" class="changeTopBarColor" data-color="white"></button>
+							<br/>
+							<button type="button" class="changeTopBarColor" data-color="dark2"></button>
+							<button type="button" class="selected changeTopBarColor" data-color="blue2"></button>
+							<button type="button" class="changeTopBarColor" data-color="purple2"></button>
+							<button type="button" class="changeTopBarColor" data-color="light-blue2"></button>
+							<button type="button" class="changeTopBarColor" data-color="green2"></button>
+							<button type="button" class="changeTopBarColor" data-color="orange2"></button>
+							<button type="button" class="changeTopBarColor" data-color="red2"></button>
+						</div>
+					</div>
+					<div class="switch-block">
+						<h4>Sidebar</h4>
+						<div class="btnSwitch">
+							<button type="button" class="selected changeSideBarColor" data-color="white"></button>
+							<button type="button" class="changeSideBarColor" data-color="dark"></button>
+							<button type="button" class="changeSideBarColor" data-color="dark2"></button>
+						</div>
+					</div>
+					<div class="switch-block">
+						<h4>Background</h4>
+						<div class="btnSwitch">
+							<button type="button" class="changeBackgroundColor" data-color="bg2"></button>
+							<button type="button" class="changeBackgroundColor selected" data-color="bg1"></button>
+							<button type="button" class="changeBackgroundColor" data-color="bg3"></button>
+							<button type="button" class="changeBackgroundColor" data-color="dark"></button>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="custom-toggle">
+				<i class="flaticon-settings"></i>
+			</div>
+		</div>
+		<!-- End Custom template -->
 	</div>
-	
-	<!-- END: Main Menu-->
+	<!--   Core JS Files   -->
+	<script src="../assets/js/core/jquery.3.2.1.min.js"></script>
+	<script src="../assets/js/core/popper.min.js"></script>
+	<script src="../assets/js/core/bootstrap.min.js"></script>
+
+	<!-- jQuery UI -->
+	<script src="../assets/js/plugin/jquery-ui-1.12.1.custom/jquery-ui.min.js"></script>
+	<script src="../assets/js/plugin/jquery-ui-touch-punch/jquery.ui.touch-punch.min.js"></script>
+
+	<!-- jQuery Scrollbar -->
+	<script src="../assets/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js"></script>
 
 
-	 <!-- BEGIN: Content-->
-	<div class="app-content content">
-        <div class="content-wrapper">
-            <div class="content-body">
+	<!-- Chart JS -->
+	<script src="../assets/js/plugin/chart.js/chart.min.js"></script>
 
-            <!----Body   -->
-			<?= Breadcrumbs::widget([
-				'itemTemplate' => "<div style='color: #19AAD8;'>{link}</div> / ",
-				'activeItemTemplate' => "<div style='color: #19AAD8;'>{link}</div>",
-				'links' => isset($this->params['breadcrumbs']) ? $this->params['breadcrumbs'] : [],
-			]) ?>
-			<?= $content ?>
+	<!-- jQuery Sparkline -->
+	<script src="../assets/js/plugin/jquery.sparkline/jquery.sparkline.min.js"></script>
 
-            <!-- end Body -->
+	<!-- Chart Circle -->
+	<script src="../assets/js/plugin/chart-circle/circles.min.js"></script>
 
-            </div>
-        </div>
-    </div>
+	<!-- Datatables -->
+	<script src="../assets/js/plugin/datatables/datatables.min.js"></script>
 
-	<div class="sidenav-overlay"></div>
-	<div class="drag-target"></div>
+	<!-- Bootstrap Notify -->
+	<script src="../assets/js/plugin/bootstrap-notify/bootstrap-notify.min.js"></script>
 
-	<!-- BEGIN: Footer-->
-	<footer class="footer footer-static footer-light navbar-shadow">
-        <p class="clearfix blue-grey lighten-2 text-sm-center mb-0 px-2" style="color:#36454F !important;"><span class="float-md-left d-block d-md-inline-block"><b>Copyright &copy; <?= date('Y') ?> <a class="text-bold-800 grey darken-2" href="https://tepngcpfa.com/"style="color:#36454F !important;" target="_blank">TotalEnergies EP Nigeria CPFA</a></b></span><span class="float-md-right d-none d-lg-block"><b>Powered By <a class="text-bold-800 grey darken-2" href="http://attain-es.com" style="color:#36454F !important;" target="_blank">Attain Enterprise Solutions Limited</a></b><span id="scroll-top"></span></span></p>
-    </footer>
-	<!-- END: Footer--> 
-	
-	<!-- BEGIN: Vendor JS-->
-	<script src="<?= $baseUrl; ?>/vendors/js/material-vendors.min.js"></script>
-	<!-- BEGIN Vendor JS-->
+	<!-- jQuery Vector Maps -->
+	<script src="../assets/js/plugin/jqvmap/jquery.vmap.min.js"></script>
+	<script src="../assets/js/plugin/jqvmap/maps/jquery.vmap.world.js"></script>
 
-	<!-- BEGIN: Page Vendor JS-->
-	<!----Jquery---->
-	
-	<script src="<?= $baseUrl; ?>/vendors/js/extensions/jquery.steps.min.js"></script>
-	<script src="<?= $baseUrl; ?>/vendors/js/pickers/dateTime/moment-with-locales.min.js"></script>
-	<script src="<?= $baseUrl; ?>/vendors/js/pickers/daterange/daterangepicker.js"></script>
-	<script src="<?= $baseUrl; ?>/vendors/js/forms/validation/jquery.validate.min.js"></script>
-	<script src="<?= $baseUrl; ?>/vendors/js/tables/jquery.dataTables.min.js"></script>
-	<script src="<?= $baseUrl; ?>/vendors/js/tables/datatable/dataTables.bootstrap4.min.js"></script>
-	<!-- END: Page Vendor JS-->
+	<!-- Sweet Alert -->
+	<script src="../assets/js/plugin/sweetalert/sweetalert.min.js"></script>
 
-	<!-- BEGIN: Theme JS-->
-	<script src="<?= $baseUrl; ?>/js/core/app-menu.js"></script>
-	<script src="<?= $baseUrl; ?>/js/core/app.js"></script>
-	
-	<!-- BEGIN: Page JS-->
-	<script src="<?= $baseUrl; ?>/js/scripts/pages/material-app.js"></script>
-	<?php $this->registerJsFile($baseUrl.'/datatables/datatables.min.js', ['depends' => [yii\web\JqueryAsset::className()]]); ?>
-	<!-- END: Page JS-->
-	<?php $this->endBody() ?>
+	<!-- Atlantis JS -->
+	<script src="../assets/js/atlantis.min.js"></script>
+
+	<!-- Atlantis DEMO methods, don't include it in your project! -->
+	<script src="../assets/js/setting-demo.js"></script>
+	<script src="../assets/js/demo.js"></script>
+	<script>
+		Circles.create({
+			id:'circles-1',
+			radius:45,
+			value:60,
+			maxValue:100,
+			width:7,
+			text: 5,
+			colors:['#f1f1f1', '#FF9E27'],
+			duration:400,
+			wrpClass:'circles-wrp',
+			textClass:'circles-text',
+			styleWrapper:true,
+			styleText:true
+		})
+
+		Circles.create({
+			id:'circles-2',
+			radius:45,
+			value:70,
+			maxValue:100,
+			width:7,
+			text: 36,
+			colors:['#f1f1f1', '#2BB930'],
+			duration:400,
+			wrpClass:'circles-wrp',
+			textClass:'circles-text',
+			styleWrapper:true,
+			styleText:true
+		})
+
+		Circles.create({
+			id:'circles-3',
+			radius:45,
+			value:40,
+			maxValue:100,
+			width:7,
+			text: 12,
+			colors:['#f1f1f1', '#F25961'],
+			duration:400,
+			wrpClass:'circles-wrp',
+			textClass:'circles-text',
+			styleWrapper:true,
+			styleText:true
+		})
+
+		var totalIncomeChart = document.getElementById('totalIncomeChart').getContext('2d');
+
+		var mytotalIncomeChart = new Chart(totalIncomeChart, {
+			type: 'bar',
+			data: {
+				labels: ["S", "M", "T", "W", "T", "F", "S", "S", "M", "T"],
+				datasets : [{
+					label: "Total Income",
+					backgroundColor: '#ff9e27',
+					borderColor: 'rgb(23, 125, 255)',
+					data: [6, 4, 9, 5, 4, 6, 4, 3, 8, 10],
+				}],
+			},
+			options: {
+				responsive: true,
+				maintainAspectRatio: false,
+				legend: {
+					display: false,
+				},
+				scales: {
+					yAxes: [{
+						ticks: {
+							display: false //this will remove only the label
+						},
+						gridLines : {
+							drawBorder: false,
+							display : false
+						}
+					}],
+					xAxes : [ {
+						gridLines : {
+							drawBorder: false,
+							display : false
+						}
+					}]
+				},
+			}
+		});
+
+		$('#lineChart').sparkline([105,103,123,100,95,105,115], {
+			type: 'line',
+			height: '70',
+			width: '100%',
+			lineWidth: '2',
+			lineColor: '#ffa534',
+			fillColor: 'rgba(255, 165, 52, .14)'
+		});
+	</script>
 </body>
 </html>
-<?php $this->endPage() ?>
