@@ -8,7 +8,7 @@ use yii\widgets\DetailView;
 /* @var $this yii\web\View */
 /* @var $model frontend\models\Supplierdata */
 
-$this->title = "TotalEnergies Procurement";
+$this->title = "NCI Procurement";
 
 $baseUrl = Yii::$app->request->baseUrl;
 

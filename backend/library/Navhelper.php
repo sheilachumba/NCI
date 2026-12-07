@@ -51,7 +51,7 @@ class Navhelper extends Component
     public function postData($service, $data)
     {
         $identity = \Yii::$app->user->identity;
-        $username = 'TOTALENERGIES\Administrator';
+        $username = 'NCI\Administrator';
         $password = 'gY3nE$Cp4';
         $post = Yii::$app->request->post();
 
@@ -87,7 +87,7 @@ class Navhelper extends Component
     public function updateData($service, $data)
     {
         $identity = \Yii::$app->user->identity;
-        $username = 'TOTALENERGIES\Administrator';
+        $username = 'NCI\Administrator';
         $password = 'gY3nE$Cp4';
         $post = Yii::$app->request->post();
 
@@ -124,7 +124,7 @@ class Navhelper extends Component
     public function deleteData($service, $key)
     {
         $identity = \Yii::$app->user->identity;
-        $username = 'TOTALENERGIES\Administrator';
+        $username = 'NCI\Administrator';
         $password = 'gY3nE$Cp4';
         $url = new Services($service);
         $creds = (object)[];

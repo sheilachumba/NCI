@@ -22,9 +22,9 @@ $baseUrl = Yii::$app->request->baseUrl;
     <meta name="description" content="Modern admin is super flexible, powerful, clean &amp; modern responsive bootstrap 4 admin template with unlimited possibilities with bitcoin dashboard.">
     <meta name="keywords" content="admin template, modern admin template, dashboard template, flat admin template, responsive admin template, web app, crypto dashboard, bitcoin dashboard">
     <meta name="author" content="PIXINVENT">
-    <title>TotalEnergies EP Nigeria CPFA SUPPLIER PORTAL</title>
+    <title>NCI SUPPLIER PORTAL</title>
     <link rel="apple-touch-icon" href="<?= $baseUrl; ?>/images/ico/apple-icon-120.png">
-    <link rel="shortcut icon" type="image/x-icon" href="<?= $baseUrl; ?>/images/icon-1.png">
+    <link rel="icon" href="../assets/img/nci_logo.png" type="image/x-icon"/>
     <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i%7CQuicksand:300,400,500,700" rel="stylesheet">
     <link href="http://fonts.cdnfonts.com/css/helvetica-neue-9" rel="stylesheet">
 
@@ -135,7 +135,7 @@ $baseUrl = Yii::$app->request->baseUrl;
 
     <!-- BEGIN: Footer-->
     <footer class="footer footer-static footer-light navbar-shadow p-5">
-        <p class="clearfix blue-grey lighten-2 text-sm-center mb-0 px-2" style="color:#36454F !important;"><span class="float-md-left d-block d-md-inline-block"><b>Copyright &copy; <?= date('Y') ?> <a class="text-bold-800 grey darken-2" style="color:#36454F !important;" href="https://tepngcpfa.com/" target="_blank">TotalEnergies EP Nigeria CPFA</a></b></span><span class="float-md-right d-none d-lg-block"><b>Powered By <?= date('Y') ?> <a class="text-bold-800 grey darken-2" style="color:#36454F !important;" href="http://attain-es.com" target="_blank">Attain Enterprise Solutions Limited</a></b><span id="scroll-top"></span></span></p>
+        <p class="clearfix blue-grey lighten-2 text-sm-center mb-0 px-2" style="color:#36454F !important;"><span class="float-md-left d-block d-md-inline-block"><b>Copyright &copy; <?= date('Y') ?> <a class="text-bold-800 grey darken-2" style="color:#36454F !important;" href="https://ncikenya.go.ke/" target="_blank">NCI</a></b></span><span class="float-md-right d-none d-lg-block"><b>Powered By <?= date('Y') ?> <a class="text-bold-800 grey darken-2" style="color:#36454F !important;" href="http://attain-es.com" target="_blank">Attain Enterprise Solutions Limited</a></b><span id="scroll-top"></span></span></p>
     </footer>
     <!-- END: Footer-->   
     <!-- BEGIN: Vendor JS-->

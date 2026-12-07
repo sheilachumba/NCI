@@ -20,15 +20,30 @@ $this->params['breadcrumbs'][] = $this->title;
                     <h4 class="card-title text-uppercase"><?=$this->title;?>
                     <?php 
                         if($ClosingDate >= date('Y-m-d H:i:s')){
-                            echo Html::a('Apply', ['responses/response', 'id' => $_GET['ref']], ['class'=>'btn btn-primary pull-right']);
+                            echo Html::a('Apply', ['responses/response', 'id' => $_GET['ref']], ['class'=>'btn btn-primary pull-right' , 'style' => 'color: white!important;']);
                         } 
                     ?>
-                    <?= Html::a('Download Tender Document', ['/home/tor-download', 'ref' => $_GET['ref']], ['class'=>'btn btn-danger pull-right', 'target' => '_blank', 'style' => 'margin-right: 10px;']) ?>
+                    <?= Html::a('Download Tender Document', ['/home/tor-download', 'ref' => $_GET['ref']], ['class'=>'btn btn-danger pull-right', 'target' => '_blank', 'style' => 'margin-right: 10px; color: white!important;']) ?>
                     
                     </h4>
                 </div>
                 <div class="card-content collapse show">
                     <div class="card-body">
+                    <?php if (Yii::$app->session->hasFlash('success')): ?>
+                              <div class="alert alert-success alert-dismissable">
+                                  <button aria-hidden="true" data-dismiss="alert" class="close" type="button">×</button>
+                                  <h4><i class="icon fa fa-check"></i>Saved!</h4>
+                                  <?= Yii::$app->session->getFlash('success') ?>
+                              </div>
+                            <?php endif; ?>
+
+                            <?php if (Yii::$app->session->hasFlash('error')):  // display error message ?>
+                              <div class="alert alert-danger alert-dismissable">
+                                  <button aria-hidden="true" data-dismiss="alert" class="close" type="button">×</button>
+                                  <h4><i class="icon fa fa-check"></i>Error!</h4>
+                                  <?= Yii::$app->session->getFlash('error') ?>
+                              </div>
+                        <?php endif; ?>
                         <form class="form form-horizontal">
                             <div class="form-body">
                                 

@@ -31,9 +31,13 @@ class Navision extends Component
     {
         
         $client = $this->createClient($credentials, $soapWsdl);
-        //print_r($client); exit;
+        if(!is_object($client)){
+            print_r($client); exit; 
+        }
+        // print_r($client); exit;
         try {
             $result = $client->ReadMultiple(['filter' => $filter, 'setSize' => 1000]);
+            // print_r($result); exit;
             return $result;
         } catch (Exception $e) {
             return $e->getMessage();
@@ -80,17 +84,107 @@ class Navision extends Component
 
     }
 
-    public function readFile($credentials, $soapWsdl, $Entry, $EntryID)
+    public function uploadTenderFile($credentials, $soapWsdl, $Entry, $EntryID)
     {
         $client = $this->createClient($credentials, $soapWsdl);
-        // var_dump($EntryID); exit;
         try {
-            $result = $client->RetrieveDocument([$Entry]);
+            $result = $client->UploadTenderResponseDocument($Entry);
+            return $result;
+        } catch (\SoapFault $e) {
+           return $e->getMessage();
+        }
+
+    }
+
+    public function readFile($credentials, $soapWsdl, $Entry)
+    {
+        $client = $this->createClient($credentials, $soapWsdl);
+        try {
+            $result = $client->RetrieveSupplierDocument($Entry);
+            // var_dump($result); exit;
             return $result;
         } catch (\SoapFault $e) {
             return $e->getMessage();
         }
     }
+    public function readTenderFile($credentials, $soapWsdl, $Entry)
+    {
+        $client = $this->createClient($credentials, $soapWsdl);
+        try {
+            $result = $client->RetrieveTenderResponseDocument($Entry);
+            return $result;
+        } catch (\SoapFault $e) {
+            return $e->getMessage();
+        }
+    }
+    public function addAcceptaceLetter($credentials, $soapWsdl, $Entry)
+    {
+        $client = $this->createClient($credentials, $soapWsdl);
+        try {
+            $result = $client->UploadResponseAcceptanceLetter($Entry);
+            return $result;
+        } catch (\SoapFault $e) {
+            return $e->getMessage();
+        }
+    }
+    public function addAcceptanceLetterStatu($credentials, $soapWsdl, $Entry)
+    {
+        $client = $this->createClient($credentials, $soapWsdl);
+        try {
+            $result = $client->AcceptAward($Entry);
+            return $result;
+        } catch (\SoapFault $e) {
+            return $e->getMessage();
+        }
+    }
+
+    public function RetrieveResponseAcceptanceLetter($credentials, $soapWsdl, $Entry)
+    {
+        
+        $client = $this->createClient($credentials, $soapWsdl);
+        try {
+            $result = $client->RetrieveResponseAcceptanceLetter($Entry);
+            return $result;
+        } catch (\SoapFault $e) {
+            return $e->getMessage();
+        }
+    }
+    public function RetrieveResponseBidDocument($credentials, $soapWsdl, $Entry)
+    {
+        
+        $client = $this->createClient($credentials, $soapWsdl);
+        try {
+            $result = $client->RetrieveResponseBidDocument($Entry);
+            return $result;
+        } catch (\SoapFault $e) {
+            return $e->getMessage();
+        }
+    }
+    
+    public function addBidResponseDocument($credentials, $soapWsdl, $Entry)
+    {
+        $client = $this->createClient($credentials, $soapWsdl);
+        try {
+            $result = $client->UploadResponseBidDocument($Entry);
+            return $result;
+        } catch (\SoapFault $e) {
+            return $e->getMessage();
+        }
+    }
+    
+    
+    public function readTorFile($credentials, $soapWsdl, $Entry)
+    {
+        $client = $this->createClient($credentials, $soapWsdl);
+        try {
+            $result = $client->RetrieveDocument($Entry);
+            // var_dump($result); exit;
+            return $result;
+        } catch (\SoapFault $e) {
+            return $e->getMessage();
+        }
+    }
+    
 
     public function addPrequalifications($credentials, $soapWsdl, $SupplierID){
        /* print '<pre>';
@@ -636,7 +730,9 @@ public function cancel_request_approval($credentials, $soapWsdl, $Entry)//send l
     {
         
         $client = $this->createClient($credentials, $soapWsdl);
-
+        if(!is_object($client)){
+            var_dump($soapWsdl);exit;
+        }
         try {
             $result = $client->Update([$EntryID => $Entry]);
             //ini_set('soap.wsdl_cache_ttl', 1);
@@ -669,8 +765,7 @@ public function cancel_request_approval($credentials, $soapWsdl, $Entry)//send l
             return $e->getMessage();
         }
     }
-
-    private function createClient($credentials, $soapWsdl)
+        public function createClient($credentials, $soapWsdl)
     {
 
         if (!defined('USERPWD'))
@@ -712,20 +807,86 @@ public function cancel_request_approval($credentials, $soapWsdl, $Entry)//send l
             stream_wrapper_unregister('http');
             // we register the new HTTP wrapper //'\\common\\components\\NTLMStream'
             stream_wrapper_register('http', '\\procurement\\library\\NTLMStream') or die("Failed to register protocol");
+
+            try{
+                $client = new NTLMSoapClient($soapWsdl, $options);
+
+                if(!is_object($client)){
+                    throw new \yii\web\HttpException(503, 'You are Not Authorised. Contact System Admin');
+                }else{
+                    return $client;
+                }
+            }catch (\Exception $e){
+                return $e->getMessage();
+            }
             
-            
-            $client = new NTLMSoapClient($soapWsdl, $options);
-            //$client = new \SoapClient($soapWsdl, $options);
-            //print_r($client);exit();
-            
-            
-           return $client;
+
         } catch (\Exception $e) {
-            throw new \yii\web\HttpException(503, 'Service unavailable:'.$e);
-            //return $e->getMessage();
+            // throw new \yii\web\HttpException(503, 'You are Not Authorised. Contact System Admin'.$e);
+            throw new \yii\web\HttpException(503, 'You are Not Authorised. Contact System Admin');
+            // return $e->getMessage();
+            // return null;
         }
+
         return false;
     }
+
+    // private function createClient($credentials, $soapWsdl)
+    // {
+
+    //     if (!defined('USERPWD'))
+    //         define('USERPWD', "$credentials->UserName:$credentials->PassWord");
+    //     try {
+    //         $opts = array(
+    //             'ssl' => array(
+    //                 'verify_peer' => false,
+    //                 'verify_peer_name' => false,
+    //                 'allow_self_signed' => true,
+    //             )
+    //         );
+    //         $oPtions = [
+    //             'soap_version' => SOAP_1_2,
+    //             'connection_timeout' => 180,
+    //             'login' => $credentials->UserName,
+    //             'password' => $credentials->PassWord,
+
+    //             'trace' => 1,
+    //             'stream_context' => stream_context_create($opts)
+    //         ];
+
+    //         $context = stream_context_create([
+    //             'ssl' => [
+    //                 // set some SSL/TLS specific options
+    //                 'verify_peer' => false,
+    //                 'verify_peer_name' => false,
+    //                 'allow_self_signed' => true
+    //             ]
+    //         ]);
+
+    //         $options = array("login" => $credentials->UserName,
+    //             "password" => $credentials->PassWord,
+    //             "features" => SOAP_SINGLE_ELEMENT_ARRAYS,
+    //             "stream_context" => $context);
+
+    //         //$client = new \SoapClient($soapWsdl, $options);
+    //         // we unregister the current HTTP wrapper
+    //         stream_wrapper_unregister('http');
+    //         // we register the new HTTP wrapper //'\\common\\components\\NTLMStream'
+    //         stream_wrapper_register('http', '\\procurement\\library\\NTLMStream') or die("Failed to register protocol");
+            
+            
+    //         $client = new NTLMSoapClient($soapWsdl, $options);
+    //         //$client = new \SoapClient($soapWsdl, $options);
+    //         //print_r($client);exit();
+            
+            
+    //        return $client;
+    //     } catch (\Exception $e) {
+    //         throw new \yii\web\HttpException(503, 'Service unavailable:'.$e);
+    //         //return $e->getMessage();
+    //     }
+    //     return false;
+    // }
 
 }
 

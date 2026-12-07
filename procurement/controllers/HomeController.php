@@ -28,6 +28,8 @@ use Office365\SharePoint\ListCreationInformation;
 use Office365\SharePoint\SPList;
 use Office365\SharePoint\Web;
 use Office365\SharePoint\ListTemplateType;
+use procurement\models\UploadFiles;
+use yii\web\UploadedFile;
 
 
 /**
@@ -48,7 +50,7 @@ class HomeController extends Controller
                         'allow' => true,
                     ],
                     [
-                        'actions' => ['logout', 'tordoc', 'help', 'index','applications','list','prequalifications','view','viewitem','favourite','favourites','dashboard','tor-download','opened-rfq', 'apply','viewdoc','view_tender','viewref', 'successful-applications', 'viewaward', 'accept', 'reject', 'act'],
+                        'actions' => ['logout', 'tordoc' , 'help', 'index','applications','list','prequalifications','view','viewitem','favourite','favourites','dashboard','tor-download','opened-rfq', 'apply','viewdoc','view_tender','viewref', 'successful-applications', 'viewaward', 'accept', 'reject', 'act'],
                         'allow' => true,
                         'roles' => ['@'],
                     ],
@@ -108,97 +110,6 @@ class HomeController extends Controller
 		];        
         return $Statistics;        
     }
-    public function actionFavourites($ref=''){ 
-        $SupplierID = Yii::$app->user->identity->ApplicantId;
-        $Company = $this->companyName();
-        $DBCompany = Yii::$app->params['DbName'];
-        if($ref){
-            //mark as favorite, test if already marked
-            $service = Yii::$app->params['ServiceName']['SupplierFavorites'];
-            $Filter = ['SupplierNo'=>$SupplierID, 'TenderNo' => $ref];     
-            $FavRecord = Yii::$app->navhelper->getData($service,$Filter);
-            // var_dump($FavRecord);exit;
-            if(!$FavRecord){
-                //mark it as favorite, confirm if is allowed to view                
-                /* $Sql = "SELECT RQ.*             			
-                FROM [$DBCompany\$Procurement Request] RQ
-                WHERE ( RQ.[Procument Method] in (SELECT Code from [$DBCompany\$Procurement Methods] where [Use Prequalified] = 0)
-                or (
-                    RQ.[Procument Method]  in (SELECT Code from [$DBCompany\$Procurement Methods] where [Use Prequalified] = 1)
-                    and RQ.No in (SELECT [Reference No_] from [$DBCompany\$Supplier Selection] where [Supplier Name] = '".strtoupper($Company)."' and Invited = 1)
-                ))AND RQ.No = '$ref'"; */
-                $Sql = "SELECT RQ.*
-                        FROM [Demo Database BC (22-0)].[dbo].[TOTALEnergiesCPFA\$Procurement Request] RQ
-                        WHERE ( RQ.[Procument Method] IN (
-                            SELECT Code 
-                            FROM [Demo Database BC (22-0)].[dbo].[TOTALEnergiesCPFA\$Procurement Methods\$c69639b6-f767-4920-8dc1-e7035e26c9e7] 
-                            WHERE [Use Prequalified] = 0)
-                        OR (
-                            RQ.[Procument Method] IN (
-                                SELECT Code 
-                                FROM [Demo Database BC (22-0)].[dbo].[TOTALEnergiesCPFA\$Procurement Methods\$c69639b6-f767-4920-8dc1-e7035e26c9e7] 
-                                WHERE [Use Prequalified] = 0)
-                            AND RQ.No IN (
-                                SELECT [Reference No_] 
-                                FROM [Demo Database BC (22-0)].[dbo].[TOTALEnergiesCPFA\$Supplier Selection\$c69639b6-f767-4920-8dc1-e7035e26c9e7] 
-                                WHERE [Supplier Name] = '".strtoupper($Company)."' AND Invited = 1)
-                        )) 
-                        AND RQ.No = '$ref'";
-                        // var_dump($Sql);exit;
-                $RfxList = ProcurementRequest::findBySql($Sql)->asArray()->all();
-                // var_dump($RfxList);exit;       
-
-                if(!$RfxList){
-                    $data = ['SupplierNo' => $SupplierID, 'TenderNo'  => $ref];
-                    $result = Yii::$app->navhelper->postData($service ,$data);
-                    // var_dump($result);exit;
-                    
-                    if($result){
-                        Yii::$app->session->setFlash('success', "The record has been added to your favorites!");
-                    }
-                    else{
-                        Yii::$app->session->setFlash('error', "The record could not be added to your favorites!");
-                    }                    
-                }
-                else{
-                    Yii::$app->session->setFlash('error', "This record cannot be added to your favorites!");
-                }
-            }
-            else{
-                Yii::$app->session->setFlash('success', "The record has already been added to your favorites!");
-            }
-            return $this->redirect(Yii::$app->request->referrer);
-        }
-        $Company = $this->companyName();
-        $Sql = "SELECT RQ.*,
-            CASE 
-                WHEN (SELECT COUNT(*) from [Demo Database BC (22-0)].[dbo].[TOTALEnergiesCPFA\$Response Header\$c69639b6-f767-4920-8dc1-e7035e26c9e7] where [Supplier ID] = '$Company' and [Tender No] = RQ.No) > 0
-                THEN 'Responded'
-                ELSE 'Not Responded'
-            END 
-            as 'Response Status'			
-        FROM [Demo Database BC (22-0)].[dbo].[TOTALEnergiesCPFA\$Procurement Request] RQ
-        WHERE RQ.No in (SELECT TenderNo from [Demo Database BC (22-0)].[dbo].[TOTALEnergiesCPFA\$SupplierFavourites] where [SupplierNo] = '$SupplierID')";
-        //echo $Sql; exit;
-        $RfxList = ProcurementRequest::findBySql($Sql)->asArray()->all();
-        // var_dump($RfxList);exit;
-        $DataArray=[];
-        $Count = 1;
-        foreach($RfxList as $Rfx){            
-            $DataArray[]= [  
-                $Count++,           
-                $Rfx['Document No'],
-                $Rfx['Title'],
-                date('d/m/Y h:i a', strtotime($Rfx['Closing Date Time'])),
-                $Rfx['Response Status'],
-                '<a href="/home/viewref?ref='.$Rfx['No'].'" class="btn btn-primary btn-sm">View RFX</a>'                      
-            ];
-        }
-              
-        return $this->render('index',[
-            'Provider'=> json_encode($DataArray),
-        ]);
-    }
 	
 	public function GetSupplierApplications(){
         $Supplier = Yii::$app->user->identity->ApplicantId;   
@@ -235,7 +146,7 @@ class HomeController extends Controller
         ]);
     }
     private function Success_Entry($Supplier, $Tender){        
-        $username = 'TOTALENERGIES\Administrator';
+        $username = 'NCI\Administrator';
         $password = 'gY3nE$Cp4';
         $creds = (object)[];
         $creds->UserName = $username;
@@ -856,7 +767,7 @@ class HomeController extends Controller
         $filter = array('No' => $ref);
         $navData=Yii::$app->navhelper->getData($service,$filter);
         // $service = Yii::$app->params['ServiceName']['TenderEvaluationList'];
-        $service = Yii::$app->params['ServiceName']['RequirementsEvaluationList'];
+        $service = Yii::$app->params['ServiceName']['Requirements_EvaluationList'];
         $RequirementsFilter = array('RFP_No' => $ref);
         
         $list=Yii::$app->navhelper->getData($service, $RequirementsFilter);
@@ -925,9 +836,57 @@ class HomeController extends Controller
             'financedata'=>$financedata, 'Mandatory' => $Mandatory, 'ClosingDate' => $ClosingDate,
         ]);
     }
-	
-	public function GetRfx($active){             
-        $today = date('Y-m-d');        
+
+	public function GetRfx_old($active){             
+        $today = date('Y-m-d');  
+        $Supplier_ID=Yii::$app->user->identity->ApplicantId;
+        $filterid = [
+            'Supplier_Id' => $Supplier_ID,
+        ];
+        $SupplierSelectionservice = Yii::$app->params['ServiceName']['SupplierSelection'];    
+        $service = Yii::$app->params['ServiceName']['ApprovedTenderList'];
+    
+        $supplierdata = Yii::$app->navhelper->getData($SupplierSelectionservice, $filterid);
+        $supplier_ids = [];
+        $tenders = [];
+        foreach($supplierdata as $supplier){
+            $supplier_ids[]= $supplier->Reference_No;
+        }
+        foreach($supplier_ids as $supplier_id){
+            $filter = [
+                'Closing_Date_Time'  => !date('Y-m-d'),
+                'No'=>$supplier_id,
+                // 'Closed'  => 0,
+            ];
+            $tenders[] = Yii::$app->navhelper->getData($service, $filter);
+        }
+        
+        $TENDER=[];         
+        //$tempFilter = ['EOI', 'OT'];
+        $tempFilter = [];
+        
+        foreach($tenders as $key => $v){
+            if(@$v[$key]->Closing_Date_Time < $today || @$v[$key]->Advert_Start_Date > $today ){
+            if(in_array(@$v[$key]->Procument_Method, $tempFilter)) continue;
+            $TENDER[]= [                    
+                'Key' => $v[$key]->Key,
+                'No' => $v[$key]->No,
+                'Title' => isset($v[$key]->Title)?$v[$key]->Title:'',
+                '',
+                // 'Status' => $v->Status,                    
+                'StartDate'=>isset($v[$key]->Advert_Start_Date)?$v[$key]->Advert_Start_Date:'',                
+                'EndDate'=>isset($v[$key]->Closing_Date_Time)?$v[$key]->Closing_Date_Time:'',
+            ];
+            };  
+        }
+        // var_dump($TENDER).exit();
+        return $TENDER;
+
+    }
+    public function GetRfx($active){             
+        $today = date('Y-m-d');
+        $procurementmethodservice = Yii::$app->params['ServiceName']['procurementmethod']; 
+        $SupplierSelectionservice = Yii::$app->params['ServiceName']['SupplierSelection'];        
         $service = Yii::$app->params['ServiceName']['ApprovedTenderList'];
         $filter = [
             'Closing_Date_Time'  => !date('Y-m-d'),
@@ -939,19 +898,38 @@ class HomeController extends Controller
         $tempFilter = [];
         
         foreach($tenders as $v){
+            $filterSupplierSelection = [
+                'Reference_No'=>$v->No,
+                'Supplier_Id' => Yii::$app->user->identity->ApplicantId,
+            ];
+            $procurementmethod_record = Yii::$app->navhelper->getData($procurementmethodservice,['Code'=>$v->Procument_Method]);
+            $SupplierSelection = Yii::$app->navhelper->getData($SupplierSelectionservice,$filterSupplierSelection);
             if(@$v->Closing_Date_Time < $today || @$v->Advert_Start_Date > $today ) continue;
             if(in_array(@$v->Procument_Method, $tempFilter)) continue;
-            $TENDER[]= [                    
-                'Key' => $v->Key,
-                'No' => $v->No,
-                'Title' => isset($v->Title)?$v->Title:'',
-                '',
-                // 'Status' => $v->Status,                    
-                'StartDate'=>isset($v->Advert_Start_Date)?$v->Advert_Start_Date:'',                
-                'EndDate'=>isset($v->Closing_Date_Time)?$v->Closing_Date_Time:'',
-            ];
+            if($procurementmethod_record[0]->Use_Prequalified && $SupplierSelection){
+                $TENDER[]= [                    
+                    'Key' => $v->Key,
+                    'No' => $v->No,
+                    'Title' => isset($v->Title)?$v->Title:'',
+                    '',
+                    // 'Status' => $v->Status,                    
+                    'StartDate'=>isset($v->Advert_Start_Date)?$v->Advert_Start_Date:'',                
+                    'EndDate'=>isset($v->Closing_Date_Time)?$v->Closing_Date_Time:'',
+                ];
+
+            }else if(!$procurementmethod_record[0]->Use_Prequalified){
+                $TENDER[]= [                    
+                    'Key' => $v->Key,
+                    'No' => $v->No,
+                    'Title' => isset($v->Title)?$v->Title:'',
+                    '',
+                    // 'Status' => $v->Status,                    
+                    'StartDate'=>isset($v->Advert_Start_Date)?$v->Advert_Start_Date:'',                
+                    'EndDate'=>isset($v->Closing_Date_Time)?$v->Closing_Date_Time:'',
+                ];
+            }
+            
         }
-        // var_dump($TENDER).exit();
         return $TENDER;
 
     }
@@ -998,8 +976,8 @@ class HomeController extends Controller
                 date('d/m/Y h:i a', strtotime($Rfx['EndDate'])),
                 // $Rfx['Status'],
                 '<a style="text-transform: none;" href="/home/viewref?ref='.$Rfx['No'].'" class="btn btn-primary btn-sm">View</a>
-                <a style="text-transform: none;" href="/home/favourites?ref='.$Rfx['No'].'" class="btn btn-danger btn-sm">Favorite</a>
                 '                      
+                //<a style="text-transform: none;" href="/home/favourites?ref='.$Rfx['No'].'" class="btn btn-danger btn-sm">Favorite</a>
             ];
         }            
         // var_dump($DataArray);exit();                                
@@ -1627,7 +1605,38 @@ class HomeController extends Controller
     }
 
     public function actionTorDownload($ref){   
-        $this->layout = 'main';
+        $filter=[
+            'No' => $ref,
+            'Document_Name'=>'TOR',
+        ];
+        // var_dump($filter); exit;
+        $service = Yii::$app->params['ServiceName']['TorDocument'];
+        $data = Yii::$app->navhelper->getData($service, $filter);
+        $DocsService = Yii::$app->params['ServiceName']['PortalFunctions'];
+        $TorDoc = Yii::$app->navhelper->getToR($DocsService, $data, $DocsService);
+        if ($TorDoc && isset($TorDoc['return_value'])) {
+            $fileUpload = new UploadFiles();
+            $fileName = Yii::$app->user->identity->ApplicantId.' TOR'; 
+            $saved = $fileUpload->saveBase64($TorDoc['return_value'], $fileName);
+            
+            if ($saved) {
+                return Yii::$app->response->sendFile(
+                    Yii::getAlias('@webroot') . '/uploads/' . $fileName . '.pdf',
+                    $fileName . '.pdf',
+                    [
+                        'mimeType' => 'application/pdf',
+                        'inline' => true,
+                    ]
+                );
+                
+            } else {
+                Yii::$app->session->setFlash('error', 'Failed to save the document.');
+            }
+        } else {
+            Yii::$app->session->setFlash('error', 'Document not found.');
+        }
+        return $this->redirect(Yii::$app->request->referrer);
+        /* $this->layout = 'main';
         $filter=['No' => $ref];
         $service = Yii::$app->params['ServiceName']['QuotationsOnPortalCard'];
         $RFX = Yii::$app->navhelper->getData($service, $filter);
@@ -1648,7 +1657,7 @@ class HomeController extends Controller
             }
             // throw new \yii\web\HttpException(404, 'File not found.');
         }
-        throw new \yii\web\HttpException(417, 'Invalid reference number.');        
+        throw new \yii\web\HttpException(417, 'Invalid reference number.');   */      
     }
 
     private static function getSupplierName($id)

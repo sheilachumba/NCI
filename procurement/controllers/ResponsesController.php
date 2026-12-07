@@ -37,7 +37,7 @@ class ResponsesController extends Controller
                     [
                         'actions' => ['index','create','update','view','delete','no-quote',
                         'viewapplicationitems','apply','submit','submitpreq','viewprequalification',
-                        'delete','view-file','viewdocs', 'view_tender','Viewref','response', 'view-response'],
+                        'delete','view-file','upload-acceptance-letter','view-download-bid-document','view-uploaded-acceptance-letter','viewdocs', 'view_tender','Viewref','response', 'view-response'],
                         'allow' => true,
                         'roles' => ['@'],
                     ],
@@ -115,7 +115,7 @@ class ResponsesController extends Controller
         ]);
     }
 
-    public function actionResponse($id){        
+    public function actionResponse($id){    
         $responseService = Yii::$app->params['ServiceName']['ResponseCard'];
         //test if has already responded
         $RespondedFilter = [
@@ -165,7 +165,7 @@ class ResponsesController extends Controller
         if(!$ResponseLines) $ResponseLines = array();
         $DataArray=[];
         $DocumentTypesFilter = '';    
-        foreach($ResponseLines as $Line){      
+        foreach($ResponseLines as $Line){     
             if(@$Line->Requires_Attachment){
                 if($DocumentTypesFilter && @$Line->Document_Type) $DocumentTypesFilter .= '|';
                 $DocumentTypesFilter .= @$Line->Document_Type;            
@@ -186,7 +186,8 @@ class ResponsesController extends Controller
                 'ResponseType'=>$this->getAnswers(@$Line->Response_Answer_Type, @$Line->Description),
                 'Financial_Proposal' => @$Line->Financial_Proposal,
                 'Response' => @$Line->Response,
-                'Evaluation_Guide' => @$Line->Evaluation_Guide
+                'Evaluation_Guide' => @$Line->Evaluation_Guide,
+                'Entry_No' => @$Line->Entry_No,
             ];
         }
         $FinancialData=[];
@@ -258,6 +259,63 @@ class ResponsesController extends Controller
         // var_dump($Response);exit;    
         if(!$TenderDetails) throw new \yii\web\HttpException(412, 'Invalid reference number');
         return $this->render('_application', ['Tender' => $TenderDetails[0], 'Response' => $Response[0]]);     
+    }
+    public function actionViewUploadedAcceptanceLetter($ref){
+        $filterDoc = array('responseNo' => $ref);
+        $getAcceptanceAwardLetter = Yii::$app->navhelper->getAcceptanceAwardLetter('PortalFunctions', $filterDoc,'PortalFunctions');
+        if (!empty($getAcceptanceAwardLetter->return_value)) {
+            $filePath = UploadFiles::save_Base64($getAcceptanceAwardLetter->return_value,Yii::$app->user->identity->ApplicantId.' Award Acceptance Letter');
+            if($filePath){
+                return \Yii::$app->response->sendFile($filePath, basename($filePath), ['inline' => true]);
+            }
+        } 
+        else
+        {
+            Yii::$app->session->setFlash('error', 'No file uploaded');
+            return $this->redirect(Yii::$app->request->referrer);
+        }
+    }
+    public function actionViewDownloadBidDocument($ref){
+        $filterDoc = array('responseNo' => $ref);
+        $getBidDocument = Yii::$app->navhelper->getBidDocument('PortalFunctions', $filterDoc,'PortalFunctions');
+        if (!empty($getBidDocument->return_value)) {
+            $filePath = UploadFiles::save_Base64($getBidDocument->return_value,Yii::$app->user->identity->ApplicantId.' Bid Document');
+            if($filePath){
+                return \Yii::$app->response->sendFile($filePath, basename($filePath), ['inline' => true]);
+            }
+        } 
+        else
+        {
+            Yii::$app->session->setFlash('error', 'No file uploaded');
+            return $this->redirect(Yii::$app->request->referrer);
+        }
+    }
+    
+    public function actionUploadAcceptanceLetter(){
+        if(Yii::$app->request->post()["tenderStatus"] == "accept"){
+            $tenderStatus = 1;
+        }else{
+            $tenderStatus = 0;
+        }
+        $acpt_Data = [
+            'responseNo' => $_POST['Response_Id'],
+            'accept' => $tenderStatus,
+        ];
+        $result = Yii::$app->navhelper->AcceptanceLetterStatus('PortalFunctions',$acpt_Data,'PortalFunctions' );
+        $FilesModel = new UploadFiles();
+        $FilesModel->uploadFile = UploadedFile::getInstanceByName("UploadedAcceptanceLetter");
+        $fileContent = file_get_contents($FilesModel->uploadFile->tempName);
+        $navData = [
+            'responseNo' => $_POST['Response_Id'],
+            'base64' => base64_encode($fileContent),
+            'fileName' => $FilesModel->uploadFile->name
+        ];
+        $result = Yii::$app->navhelper->uploadAcceptanceLetter('PortalFunctions',$navData,'PortalFunctions' );
+        if($result){
+            Yii::$app->session->setFlash('success','Acceptance Letter Uploaded Successfully');
+        }
+        return $this->redirect(Yii::$app->request->referrer);
+        
     }
 
     public function actionApply($id){
@@ -368,6 +426,7 @@ class ResponsesController extends Controller
         if(!$Response) throw new \yii\web\HttpException(404, 'A page with this reference number could not be found');
         $ErrorMessage='';
         $service = Yii::$app->params['ServiceName']['ResponseLines'];
+        $portalfunctionService = Yii::$app->params['ServiceName']['PortalFunctions'];
         // var_dump($RespondedFilter);exit;
         foreach ($params['Responses'] as $count => $value) {
             $doc = $this->getFileUrl(@$value['DocumentDescription']);
@@ -381,42 +440,61 @@ class ResponsesController extends Controller
                 'SupplierNumber' => Yii::$app->user->identity->ApplicantId,
                 'DocumentType' => @$value['DocumentDescription'],
                 'DocumentNumber' => @$value['DocumentNo'],
+                'EntryNo'=> @$value['EntryNo'],
+                'ResponseHeaderNo' => @$value['ResponseHeaderNo'],
                 'ExpiryDate' => date('Y-m-d')
             );
-            $UploadedFileName = $FilesModel->uploadTenderFile($DocumentMetadata);
+            
+
             // var_dump($UploadedFileName).exit();
+            // if (strlen($value['Supplier_Comments']) > 50) {
+            //     Yii::$app->session->setFlash('error', '');
+            //     return $this->redirect(Yii::$app->request->referrer);
+            // }
             $Updatedata = [
                 'Key'=>@$value['Key'],
                 'Tender_No' => $params['Tender_No'],
                 'Document_No' => isset($value['DocumentNo'])?$value['DocumentNo']:'',
-                'Response' => @$value['Response']               
+                'Response' => @$value['Response'],
+                'Supplier_Comments' => @$value['Supplier_Comments']             
             ];
-            if($UploadedFileName){
-                $Updatedata[ 'File_Link'] = $UploadedFileName;
-                $Updatedata['Document_URL'] ='https://keproba.sharepoint.com/Shared Documents/'.$UploadedFileName;
-                //create an entry in SupplierDocuments
-                $DocsService = Yii::$app->params['ServiceName']['SupplierDocuments'];
-                $DocRecord = array(
-                    'Supplier' => Yii::$app->user->identity->{'CompanyName'},
-                    'DocumentType' => @$value['DocumentDescription'],
-                    'DucumentURL' => 'https://keproba.sharepoint.com/Shared Documents/'.$UploadedFileName,
-                    'Deleted' => 0,
-                    'DateCreated' => date('Y-m-d'),
-                    'Document_Number' => @$value['DocumentNo'],
-                    'Expiry_Date' => date('Y-m-d')
-                );
-                Yii::$app->navhelper->PostData($DocsService,$DocRecord);
-            }else{
-                $Updatedata[ 'File_Link'] = @basename($doc[0]->DucumentURL);
-                $Updatedata['Document_URL'] = @$doc[0]->DucumentURL;
+            // if($UploadedFileName){
+            //     $Updatedata[ 'File_Link'] = $UploadedFileName;
+            //     $Updatedata['Document_URL'] ='https://keproba.sharepoint.com/Shared Documents/'.$UploadedFileName;
+            //     //create an entry in SupplierDocuments
+            //     $DocsService = Yii::$app->params['ServiceName']['SupplierDocuments'];
+            //     $DocRecord = array(
+            //         'Supplier' => Yii::$app->user->identity->{'CompanyName'},
+            //         'DocumentType' => @$value['DocumentDescription'],
+            //         'DucumentURL' => 'https://keproba.sharepoint.com/Shared Documents/'.$UploadedFileName,
+            //         'Deleted' => 0,
+            //         'DateCreated' => date('Y-m-d'),
+            //         'Document_Number' => @$value['DocumentNo'],
+            //         'Expiry_Date' => date('Y-m-d')
+            //     );
+            //     Yii::$app->navhelper->PostData($DocsService,$DocRecord);
+            // }else{
+            //     $Updatedata[ 'File_Link'] = @basename($doc[0]->DucumentURL);
+            //     $Updatedata['Document_URL'] = @$doc[0]->DucumentURL;
 
-            }
+            // }
             //update
             $result[] = Yii::$app->navhelper->updateData($service, $Updatedata);
+            $UploadedFileName = $FilesModel->uploadTenderFile($DocumentMetadata);
+            
         }
         //upload the tender document
         $FilesModel = new UploadFiles();
         $FilesModel->uploadFile = UploadedFile::getInstanceByName('tenderdocx');
+        if($FilesModel->uploadFile){
+            $fileContent = file_get_contents($FilesModel->uploadFile->tempName);
+            $navData = [
+                'responseNo' => $Response[0]->Response_Id,
+                'base64' => base64_encode($fileContent),
+                'fileName' => $FilesModel->uploadFile->name
+            ];
+            $result = Yii::$app->navhelper->uploadBidResponseDocument('PortalFunctions',$navData,'PortalFunctions' );
+        }
         $DocumentMetadata = array(
             'RFX' => $params['Tender_No'],
             'TenderNumber' => $params['Tender_No'],
@@ -429,7 +507,7 @@ class ResponsesController extends Controller
         $Response = $Response[0];
         $UpdateCard = [
             'Key'=> $Response->Key,
-            'Tender_Document_Path'=> 'https://keproba.sharepoint.com/Shared Documents/'.$UploadedFileName,
+            'Tender_Document_Path'=> '',//'https://keproba.sharepoint.com/Shared Documents/'.$UploadedFileName,
             'Status' => 'Submitted',
         ];
         $UpdatedHeader = Yii::$app->navhelper->updateData($responseService, $UpdateCard);
@@ -461,7 +539,7 @@ class ResponsesController extends Controller
             ['html' => '_response'],
             ['User' => Yii::$app->user->identity, 'Response' => @$Response[0], 'Tender' => @$Tender[0]]
         )
-        ->setFrom([Yii::$app->params['adminEmail'] => 'TotalEnergies EP Nigeria CPFA'])
+        ->setFrom([Yii::$app->params['adminEmail'] => 'Nci'])
         ->setTo(Yii::$app->user->identity->Email)
         ->setSubject('RESPONSE TO REQUEST NO. '.$Tender[0]->Document_No)
         ->send();
@@ -509,18 +587,35 @@ class ResponsesController extends Controller
         //print '<pre>';
         return json_encode($result); //Array of objects
     }
-
-    public function actionViewFile($ref, $rec) {
-        $filter=['Requirement_ID' => $ref, 'Response_Header_No' => $rec];
-        $service = Yii::$app->params['ServiceName']['ResponseLines'];
-        $navData = Yii::$app->navhelper->getData($service,$filter);
-        //var_dump($navData).exit();
-        if($navData){           
-            $navData = $navData[0];
-            $DocumentPath =  Yii::getAlias('@webroot/attachments/'. $navData->File_Link);
-            return \Yii::$app->response->sendFile($DocumentPath,'Document',['inline' => true]);
+    public function actionViewFile($ref, $tenderno , $entryno) {
+        $nav_Data = [
+            'responseNo' => $ref,
+            'tenderNo' => $tenderno,
+            'entryNo' => $entryno,
+        ];
+        $PortalFunctionsservice = Yii::$app->params['ServiceName']['PortalFunctions'];
+        $TenderDoc = Yii::$app->navhelper->getTenderFile($PortalFunctionsservice, $nav_Data, $PortalFunctionsservice);
+        if ($TenderDoc && isset($TenderDoc['return_value'])) {
+            $fileUpload = new UploadFiles();
+            $fileName = Yii::$app->user->identity->ApplicantId.' '.$tenderno.' Response File'; 
+            $saved = $fileUpload->saveBase64($TenderDoc['return_value'], $fileName);
+            
+            if ($saved) {
+                return Yii::$app->response->sendFile(
+                    Yii::getAlias('@webroot') . '/uploads/' . $fileName . '.pdf',
+                    $fileName . '.pdf',
+                    [
+                        'mimeType' => 'application/pdf',
+                        'inline' => true,
+                    ]
+                );
+                
+            } else {
+                Yii::$app->session->setFlash('error', 'Failed to download the document.');
+            }
+        } else {
+            Yii::$app->session->setFlash('error', 'Document not found.');
         }
-        return false;
     }
 
     public function actionViewdocd($id)

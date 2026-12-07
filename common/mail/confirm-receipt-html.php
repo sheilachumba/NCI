@@ -22,7 +22,7 @@ use yii\helpers\Html;
             </tr>
             <tr>
                 <th style="text-align: left;">Address</th>
-                <td><?=$Supplier->Address ?><br><?=$Supplier->PostalAddress?></td>
+                <td><?=$Supplier->Physical_Address ?><br><?=$Supplier->PostalAddress?></td>
             </tr>
             <tr>
                 <th style="text-align: left;">Contacts</th>
@@ -34,7 +34,7 @@ use yii\helpers\Html;
             </tr>  
             <tr>
                 <th style="text-align: left;">PIN No.</th>
-                <td><?=$Supplier->KRA_PIN ?></td>
+                <td><?= isset($Supplier->Control38->BusinessDirectorsCard[0]->KRA_PIN)? $Supplier->Control38->BusinessDirectorsCard[0]->KRA_PIN : '' ?></td>
             </tr>  
             <tr>
                 <th style="text-align: left;">Supplier Type</th>
@@ -54,8 +54,8 @@ use yii\helpers\Html;
                 <th style="text-align: left;">Documents Attached</th>
                 <td>
                     <ul>
-                        <?php foreach($DocumentsList as $Attached => $ID){ ?>
-                            <li><?=$Attached ?></li>
+                        <?php foreach($DocumentsList as $Key => $Attached){ ?>
+                            <li><?=$Attached->Description ?></li>
                         <?php } ?>
                     </ul>
                 </td>
@@ -63,17 +63,12 @@ use yii\helpers\Html;
     </table>
     <p>Our team will review the information provided and the documents attached and communicate the outcome to you.</p>
     <p>This is a system generated notification, direct all procurement correspondences to the email: prc@brand.ke</p>
-    <p>
-        Kind regards<br>
-        <b>Procurement Team</b><br>
-        
-        <br>Attain Enterprise Solutions Limited
-        <!-- <br>1st and 16th Floor Anniversary Towers, University Way, -->
-        <!-- <br>Upper Hill,Bishop Road, NSSF BULDING. -->
-        <!-- <br>P.O. Box 40247 00100 GPO
-        <br>Nairobi, Kenya <br>
-        <br>Tel. +254 20 222 8534-8
-        <br>Cellphone: +254 722 205 875 or 734 228 534
-        <br>Fax: +254 20 222 8539 or 221 8013 -->
+    <p>Kind regards
+        <br><b>Procurement Department</b>
+        <br>NCI Kenya
+         <br>P.O Box 30016 - 00100, G.P.O Nairobi
+        <br>6th Floor, Landmark Plaza, Off Argwings Kodhek Road, Upperhill,
+        <br>Nairobi, KE.
+        <br>+254 795 012 568.
     </p>
 </div>

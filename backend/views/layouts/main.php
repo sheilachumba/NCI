@@ -98,7 +98,7 @@
 				<div class="navbar-header" style="background-color: #B92027!important;">
 					
 						<ul class="nav navbar-nav flex-row">						
-							<h4 class="brand-text pl-2 pt-2 pb-3" style="color: white;"><b>TotalEnergies EP Nigeria CPFA</b></h3>
+							<h4 class="brand-text pl-2 pt-2 pb-3" style="color: white;"><b>NCI</b></h3>
 							<li class="nav-item mobile-menu d-lg-none mr-auto"><a class="nav-link nav-menu-main menu-toggle hidden-xs" href="#"><i class="ft-menu font-large-1"></i></a></li>
 							<li class="nav-item mr-auto"><a class="navbar-brand" href="<?= $baseUrl ?>./index">
 							<!-- <div class="user-info text-center pb-2"><img class="user-img img-fluid circle w-100 mt-2" src="<?= $baseUrl; ?>/images/logo/portal.jpg" style="width: 240px; height: 60px; border-style: none;" alt="" /></div> -->
@@ -356,7 +356,7 @@
 
 		<!-- BEGIN: Footer-->
 		<footer class="footer footer-static footer-light navbar-border navbar-shadow" style="color:#36454F !important;">
-			<p class="clearfix blue-grey lighten-2 text-sm-center mb-0 px-2"><span class="float-md-left d-block d-md-inline-block">Copyright &copy; <?= date('Y') ?> <a class="text-bold-800 grey darken-2" href="https://tepngcpfa.com/" target="_blank"><b style="color:#36454F !important;">TotalEnergies EP Nigeria CPFA</b></a></span><span class="float-md-right d-none d-lg-block"><a class="text-bold-800 grey darken-2" href="http://attain-es.com" target="_blank"><b style="color:#36454F !important;">Powered By: Attain Enterprise Solutions Limited</b></a><span id="scroll-top"></span></span></p>
+			<p class="clearfix blue-grey lighten-2 text-sm-center mb-0 px-2"><span class="float-md-left d-block d-md-inline-block">Copyright &copy; <?= date('Y') ?> <a class="text-bold-800 grey darken-2" href="https://tepngcpfa.com/" target="_blank"><b style="color:#36454F !important;">NCI kenya</b></a></span><span class="float-md-right d-none d-lg-block"><a class="text-bold-800 grey darken-2" href="http://attain-es.com" target="_blank"><b style="color:#36454F !important;">Powered By: Attain Enterprise Solutions Limited</b></a><span id="scroll-top"></span></span></p>
 		</footer>
 		<!-- END: Footer-->
 

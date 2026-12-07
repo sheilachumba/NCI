@@ -122,7 +122,7 @@ $baseUrl = Yii::$app->request->baseUrl;
 
     <!-- BEGIN: Footer-->
     <footer class="footer footer-static footer-light navbar-shadow">
-        <p class="clearfix blue-grey lighten-2 text-sm-center mb-0 px-2" style="color:#36454F !important;"><span class="float-md-left d-block d-md-inline-block"><b>Copyright &copy; <?= date('Y') ?> <a class="text-bold-800 grey darken-2" href="https://tepngcpfa.com/" target="_blank">TotalEnergies EP Nigeria CPFA</a></b></span><span class="float-md-right d-none d-lg-block"><b >Powered By<a class="text-bold-800 grey darken-2" href="http://attain-es.com" target="_blank" >Attain Enterprise Solutions Limited</a></b><span id="scroll-top"></span></span></p>
+        <p class="clearfix blue-grey lighten-2 text-sm-center mb-0 px-2" style="color:#36454F !important;"><span class="float-md-left d-block d-md-inline-block"><b>Copyright &copy; <?= date('Y') ?> <a class="text-bold-800 grey darken-2" href="https://tepngcpfa.com/" target="_blank">NCI kenya</a></b></span><span class="float-md-right d-none d-lg-block"><b >Powered By<a class="text-bold-800 grey darken-2" href="http://attain-es.com" target="_blank" >Attain Enterprise Solutions Limited</a></b><span id="scroll-top"></span></span></p>
     </footer>
     <!-- END: Footer-->   
     <!-- BEGIN: Vendor JS-->

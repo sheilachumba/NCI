@@ -9,18 +9,22 @@ $verifyLink = Yii::$app->urlManager->createAbsoluteUrl(['site/verify-email', 'to
 <div class="verify-email">
     <p>Dear <?= Html::encode($user->FirstName) ?>,</p>
 
-    <p>Thank you for expressing your interest to do work with the TotalEnergies EP CPFA Nigeria.<br>Kindly  follow the link below to verify your email address:</p>
+    <p>Thank you for expressing your interest to do work with the NCI Kenya.<br>Kindly  follow the link below to verify your email address:</p>
 
     <p><?= Html::a(Html::encode($verifyLink), $verifyLink) ?></p>
     <p>Kind regards
-        <br><b>Human Resource Department</b>
-        <br>TotalEnergies EP CPFA Nigeria
+        <br><b>Procurement Department</b>
+        <br>NCI Kenya
         <!-- <br>1st and 16th Floor Anniversary Towers, University Way, -->
         <!-- <br>Upper Hill,Bishop Road, NSSF BULDING. -->
-        <!-- <br>P.O. Box 40247 00100 GPO
-        <br>Nairobi, Kenya <br>
-        <br>Tel. +254 20 222 8534-8
-        <br>Cellphone: +254 722 205 875 or 734 228 534
-        <br>Fax: +254 20 222 8539 or 221 8013 -->
+         <br>P.O Box 30016 - 00100, G.P.O Nairobi
+        <br>6th Floor, Landmark Plaza, Off Argwings Kodhek Road, Upperhill, <br>
+        <br>Nairobi, KE.
+        <br>+254 795 012 568.
     </p>
+    
+
+
+
+
 </div>

@@ -12,38 +12,38 @@ class AppAsset extends AssetBundle
 	public $basePath = '@webroot';
 	public $baseUrl = '@web';
 	public $css = [
-		'css/site.css',
-		//Newly added
-		'assets/css/atlantis.min.css',
-		'assets/css/bootstrap.min.css',
-		'assets/css/demo.css',
-		// BEGIN: Vendor CSS
-		'app-assets/vendors/css/material-vendors.min.css',
-		'app-assets/vendors/css/calendars/fullcalendar.min.css',
+		// 'css/site.css',
+		// //Newly added
+		// 'assets/css/atlantis.min.css',
+		// 'assets/css/bootstrap.min.css',
+		// 'assets/css/demo.css',
+		// // BEGIN: Vendor CSS
+		// 'app-assets/vendors/css/material-vendors.min.css',
+		// 'app-assets/vendors/css/calendars/fullcalendar.min.css',
 		
-		// END: Vendor CSS
+		// // END: Vendor CSS
   
-		// BEGIN: Theme CSS
-		'app-assets/css/material.css', 
+		// // BEGIN: Theme CSS
+		// 'app-assets/css/material.css', 
 
-		'app-assets/css/components.css',
-		'app-assets/css/bootstrap-extended.css',
-		'app-assets/css/material-extended.css',
-		'app-assets/css/material-colors.css',
-		// END: Theme CSS
+		// 'app-assets/css/components.css',
+		// 'app-assets/css/bootstrap-extended.css',
+		// 'app-assets/css/material-extended.css',
+		// 'app-assets/css/material-colors.css',
+		// // END: Theme CSS
   
-		// BEGIN: Page CSS
-		'app-assets/css/core/menu/menu-types/material-vertical-menu-modern.css',
-		'app-assets/vendors/css/charts/jquery-jvectormap-2.0.3.css',
-		'app-assets/vendors/css/charts/morris.css',
-		'app-assets/fonts/simple-line-icons/style.css',
-		'app-assets/css/core/colors/material-palette-gradient.css',
-		'app-assets/vendors/css/tables/datatable/datatables.min.css',
-		'app-assets/css/plugins/calendars/fullcalendar.css',
+		// // BEGIN: Page CSS
+		// 'app-assets/css/core/menu/menu-types/material-vertical-menu-modern.css',
+		// 'app-assets/vendors/css/charts/jquery-jvectormap-2.0.3.css',
+		// 'app-assets/vendors/css/charts/morris.css',
+		// 'app-assets/fonts/simple-line-icons/style.css',
+		// 'app-assets/css/core/colors/material-palette-gradient.css',
+		// 'app-assets/vendors/css/tables/datatable/datatables.min.css',
+		// 'app-assets/css/plugins/calendars/fullcalendar.css',
 
-		// BEGIN: Custom CSS
-		'assets/css/style.css'
-		// END: Custom CSS
+		// // BEGIN: Custom CSS
+		// 'assets/css/style.css'
+		// // END: Custom CSS
 	];
 	public $js = [
 		// BEGIN: Vendor JS-->

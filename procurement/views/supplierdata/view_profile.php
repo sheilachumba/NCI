@@ -7,7 +7,6 @@ use yii\widgets\DetailView;
 
 /* @var $this yii\web\View */
 /* @var $model frontend\models\Supplierdata */
-
 $this->title = 'Company Profile';
 
 $baseUrl = Yii::$app->request->baseUrl;

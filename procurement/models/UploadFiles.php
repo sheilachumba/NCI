@@ -142,7 +142,6 @@ class UploadFiles extends Model
                 'fileName' => $this->uploadFile->name 
             ];
             $result = Yii::$app->navhelper->postFile('PortalFunctions', $navData, 'PortalFunctions');
-    
             return $result;  
         }
     
@@ -150,37 +149,70 @@ class UploadFiles extends Model
     }
     
     public function uploadTenderFile($DocumentMetadata)
-{
-    if ($this->validate()) {
-        // Check if the uploaded file and its tempName are valid
-        if (isset($this->uploadFile) && !empty($this->uploadFile->tempName)) {
-            $fileContent = file_get_contents($this->uploadFile->tempName);
-            
-            // Check if file content was read successfully
-            if ($fileContent === false) {
-                // Handle error reading the file
-                Yii::error('Error reading the file: ' . $this->uploadFile->tempName);
-                return false; // or handle as needed
+    {
+        if ($this->validate()) {
+            if (isset($this->uploadFile) && !empty($this->uploadFile->tempName)) {
+                $fileContent = file_get_contents($this->uploadFile->tempName);
+                if ($fileContent === false) {
+                    Yii::error('Error reading the file: ' . $this->uploadFile->tempName);
+                    return false;
+                }
+                $base64File = base64_encode($fileContent);
+                $navData = [
+                    'responseNo' => $DocumentMetadata['ResponseHeaderNo'],
+                    'tenderNo' => $DocumentMetadata['TenderNumber'], 
+                    'entryNo' => $DocumentMetadata['EntryNo'], 
+                    'base64' => $base64File,
+                    'fileName' => $this->uploadFile->name 
+                ];
+                $result = Yii::$app->navhelper->postTenderFile('PortalFunctions', $navData, 'PortalFunctions');
+                return $result;  
+            } else {
+                Yii::error('No file uploaded or tempName is empty.');
+                return false;
             }
-            
-            $base64File = base64_encode($fileContent);
-            
-            $navData = [
-                'supplier_No' => strtoupper(Yii::$app->user->identity->{'ApplicantId'}),
-                'document_Type' => $DocumentMetadata['DocumentType'],  
-                'base64' => $base64File,
-                'fileName' => $this->uploadFile->name 
-            ];
-            $result = Yii::$app->navhelper->postFile('PortalFunctions', $navData, 'PortalFunctions');
-    
-            return $result;  
-        } else {
-            Yii::error('No file uploaded or tempName is empty.');
-            return false; // or handle as needed
         }
+        
+        return false;
     }
-    
-    return false; // Validation failed
-}
 
+    
+    public function saveBase64($base64String, $fileName) {
+ 
+        $pdfData = base64_decode($base64String);
+       
+        if ($pdfData === false) {
+            return false;
+        }
+ 
+        if (!is_dir(Yii::getAlias('@webroot') . '/uploads')) {
+            mkdir(Yii::getAlias('@webroot') . '/uploads', 0777, true);
+        }
+        $filePath = Yii::getAlias('@webroot') . '/uploads/' . $fileName . '.pdf';
+        if (!file_exists($filePath) || file_exists($filePath)) {
+ 
+            $result = file_put_contents($filePath, $pdfData);
+ 
+            if ($result === false) {
+                return false;
+            }
+   
+            return true;
+        }
+   
+        return false;
+    }
+    public function save_Base64($base64String, $fileName) {
+
+        $pdfData = base64_decode($base64String);
+        $filePath = Yii::getAlias('@webroot') . '/uploads/' . $fileName . '.pdf';
+        $directoryPath = dirname($filePath);
+
+        if (!is_dir($directoryPath)) {
+            mkdir($directoryPath, 0777, true);
+        }
+        $result = file_put_contents($filePath, $pdfData);
+
+        return $filePath;
+    }
 }

@@ -81,7 +81,7 @@ class Services
         if($this->getServer() && $this->getPort() && $this->getServiceName() && $this->getCompanyName() && $this->getServiceName() && $this->getServerInstance())
         {
             $this->url='http://'.$this->Server.':'.$this->Port.'/'.$this->ServerInstance.'/WS/'.$this->CompanyName.'/Page/'.$this->ServiceName; 
-            if($Codeunit || $this->id=='codeunit' || $this->id =='codeunit_factory'){
+            if($Codeunit || $this->id=='codeunit' || $this->id === 'ProcurementManagement' ||$this->id =='codeunit_factory'){
                 $this->url='http://'.$this->Server.':'.$this->Port.'/'.$this->ServerInstance.'/WS/'.$this->CompanyName.'/Codeunit/'.$this->ServiceName;
             }
             // var_dump($this->getServiceName());exit;

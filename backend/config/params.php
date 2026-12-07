@@ -1,15 +1,15 @@
 <?php
 //http://KRB-SVR4.KRBHQS.GO.KE:8047/KRB/WS/Kenya%20Roads%20Board/Page/EmployeeCard
 
-//http://totalenergies:7047/BC220/WS/TOTALEnergiesCPFA/Page/AccountantPortalActivityCues,
+//http://NCI:7047/BC220/WS/NCICPFA/Page/AccountantPortalActivityCues,
 
 
 return [   
     
-    'server' => 'totalenergies',
+    'server' => 'NCI',
     'WebServicePort'=>'7047',
     'ServerInstance'=>'BC220',
-    'CompanyName'=>'TOTALEnergiesCPFA',
+    'CompanyName'=>'NCICPFA',
     'ServiceName'=> 
     array(
         'ClaimHeader'=>'claimHeader',

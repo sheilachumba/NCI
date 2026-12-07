@@ -37,7 +37,7 @@ $this->title = 'Applicant - Document Attachments';
                                                     <strong>Our Contacts.</strong>
                                                     <p>In case of any difficulty(ies) reach us via: </p>
                                                     <address>
-                                                        <!-- <br>TotalEnergies EP Nigeria CPFA
+                                                        <!-- <br>NCI kenya
                                                         <br>1st and 16th Floor Anniversary Towers, University Way, -->
                                                         <!-- <br>Upper Hill,Bishop Road, NSSF BULDING. -->
                                                         <br>P.O. Box 40247 00100 GPO

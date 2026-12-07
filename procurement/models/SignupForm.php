@@ -102,9 +102,9 @@ class SignupForm extends Model
                 ['html' => 'emailVerify-htm', 'text' => 'emailVerify-text'],
                 ['user' => $user]
 			)
-			->setFrom([Yii::$app->params['supportEmail'] => 'TOTALEnergiesCPFA Supplier Portal'])
+			->setFrom([Yii::$app->params['supportEmail'] => 'NCI Supplier Portal'])
 			->setTo($user->Email)
-			->setSubject('TOTALEnergiesCPFA Supplier Portal - Account Verification')
+			->setSubject('NCI Supplier Portal - Account Verification')
 			->send();
     }
 }

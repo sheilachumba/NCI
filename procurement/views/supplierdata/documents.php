@@ -63,7 +63,7 @@ $count = 0;
                     <?php 
                     foreach ($SupplierDocuments as $Doc) {
                         if (isset($Doc->Document_Type) && $Doc->Document_Type === $DocumentID) { 
-                            echo Html::a(@$Doc->File_Name, ['supplierdata/view-document', 'ref' => $Doc->Document_Type]) . '<br>';
+                            echo Html::a(@$Doc->File_Name, ['supplierdata/view-document', 'ref' => $Doc->Document_Type], ['target' => '_blank']) . '<br>';
                         }
                     }
                     ?>
@@ -73,7 +73,7 @@ $count = 0;
             </tr>
         <?php } ?>
     </table>
-    <?= Html::a('Previous', 'personnel', ['class' => 'btn btn-danger']) ?>
+    <?= Html::a('Previous', 'categories', ['class' => 'btn btn-danger']) ?>
     <?= Html::submitButton('Next', ['class' => 'btn btn-primary']) ?>
     <?php ActiveForm::end(); ?>
 </div>

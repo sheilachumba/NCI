@@ -15,7 +15,7 @@ $baseUrl = Yii::$app->params['baseUrl'];
 <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" rel="stylesheet" />
 <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
 
-<section id="basic-form-layouts" class="container ">
+<section id="basic-form-layouts">
     <div class="row match-height">
         <div class="col-md-12">
             <div class="card">
@@ -49,11 +49,10 @@ $baseUrl = Yii::$app->params['baseUrl'];
                                 echo Html::a('Next', 'documents', ['class' => 'btn btn-success']);
                             }  ?>
                         <?php ActiveForm::end(); ?>
-                    </div>
-                    <hr/><!--Show user Categories-->
+                        <hr/><!--Show user Categories-->
                     <h4><b> My Saved Preq Categories </b></h4>
                     <!---user Categories display------>
-                    <table class="table table-column table-responsive">
+                    <table class="table table-column " width = 100%>
                         <thead>
                             <tr style="border: 1px solid;">
                                 <th style="border-right: 1px solid;"> Category </th>
@@ -73,7 +72,7 @@ $baseUrl = Yii::$app->params['baseUrl'];
                                             <td style="border-right: 1px solid;">'.$q->Category_Name.'</td>
                                             <td style="border-right: 1px solid;">'.$q->Status.'</td>
                                             <td style="border-right: 1px solid;">'.$q->Date.'</td>
-                                            <td style="border-right: 1px solid;">'.$q->Prequalification_Period.'</td>
+                                            <td style="border-right: 1px solid;">'.@$q->Prequalification_Period.'</td>
                                             <td>'.Html::a('Delete',['deletecategory','serial'=> $q->Key],['class'=>'btn btn-danger']).'</td></tr>';
                                     }
 
@@ -86,6 +85,7 @@ $baseUrl = Yii::$app->params['baseUrl'];
                         </tbody>
                     </table>
                     <!--end display of user qualifications ---->
+                    </div>
                 </div>
             </div>
         </div>

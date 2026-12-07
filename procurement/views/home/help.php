@@ -1,7 +1,7 @@
 <?php
 use yii\helpers\Html;
 use yii\grid\GridView;
-$this->title = 'TotalEnergies Procurement Portal - How To';
+$this->title = 'NCI Procurement Portal - How To';
 $this->params['breadcrumbs'][] = $this->title;
 $baseUrl = Yii::$app->request->baseUrl;
 ?>
@@ -16,14 +16,12 @@ $baseUrl = Yii::$app->request->baseUrl;
                     <div class="card-body">
                         <h2><strong>Navigation (Side Menu)</strong></h2>
                         <p><strong>Business Particulars</strong></p>
-                        <p>Capture your company information by clicking on this link</p>
+                        <p>Capture your company information by clicking on this <a href="/supplierdata/updateprofile?id=<?= Yii::$app->user->identity->ApplicantId ?>">link</a></p>
                         <p><em>* Remember to capture the director&rsquo;s information to complete your business details</em></p>
-                        <p><strong>My Favorites</strong></p>
-                        <p>Gives a list of tenders that you will mark for ease of reference</p>
                         <p><strong>My Applications</strong></p>
                         <p>A list of tenders that the organization has participated in via the portal</p>
                         <p><strong>RFX</strong></p>
-                        <p>Menu containing available TotalEnergies tender opportunities that a supplier can participate in. It contains two menus ie</p>
+                        <p>Menu containing available NCI tender opportunities that a supplier can participate in. It contains two menus ie</p>
                         <ul>
                             <li>Open RFX - List of tenders that are still available for participation</li>
                             <li>Expired RFX - List of tenders that were available but have since closed</li>
@@ -43,7 +41,7 @@ $baseUrl = Yii::$app->request->baseUrl;
                         </ul>
                         <p>You will receive an email acknowledgement</p>
                         <p>*If you choose to respond with a no quote, on step 8: click <strong>SUBMIT A NO QUOTE RESPONSE&nbsp;</strong></p>
-                        <p>Incase of any challenge get in touch with us on <a href="mailto:pensioncare@tepngcpfa.com"><strong>pensioncare@tepngcpfa.com</strong></a></p>
+                        <p>Incase of any challenge get in touch with us on <a href="mailto:support@ncikenya.or.ke"><strong>support@ncikenya.or.ke</strong></a></p>
                     </div>
                 </div>
             </div>

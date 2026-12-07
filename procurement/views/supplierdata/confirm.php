@@ -8,9 +8,8 @@ use yii\widgets\ActiveForm;
 $this->title = 'Submit Application';
 $baseUrl = Yii::$app->params['baseUrl'];
 $count = 1;
-// print '<pre>';
-// print_r($Supplier); exit;
 
+// var_dump($DocumentsList);exit;
 ?>
    
 <section id="basic-form-layouts" class=" ">
@@ -64,11 +63,11 @@ $count = 1;
                                         </tr>
                                         <tr>
                                             <th style="text-align: left;">Maximum Business Value</th>
-                                            <td><?= @$Supplier->MaxBusinessValue ?></td>
+                                            <td><?= (@$Supplier->MaxBusinessValue) ? number_format($Supplier->MaxBusinessValue) : '' ?></td>
                                         </tr>
                                         <tr>
                                             <th style="text-align: left;">Bank</th>
-                                            <td><?= @$Supplier->Banker ?></td>
+                                            <td><?= @$BankName ?></td>
                                         </tr>
                                         <tr>
                                             <th style="text-align: left;">Bank Account</th>
@@ -89,7 +88,7 @@ $count = 1;
                                             <th>Name</th>
                                             <th>Nationality</th>
                                             <th>ID/Passport Number</th>
-                                            <th>TIN</th>
+                                            <th>KRA PIN</th>
                                             <th>Role</th>
                                             <th>No. of Shares</th>
                                         </tr>
@@ -98,12 +97,53 @@ $count = 1;
                                                 <td><?=@$Person->DirectorName?></td>
                                                 <td><?=@$Person->Nationality?></td>
                                                 <td><?=@$Person->ID_Passport?></td>
-                                                <td><?=@$Person->Tax_Registration_No?></td>
+                                                <td><?=@$Person->KRA_PIN?></td>
                                                 <td><?=@$relArray[@$Person->Relationship]?></td>
                                                 <td><?=@$Person->Shares?>%</td>
                                             </tr>
                                         <?php } ?>
                                     </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="heading23" class="card-header">
+                            <a style="text-transform: none;" data-toggle="collapse" href="#accordion_23" aria-expanded="false" aria-controls="accordion_23" class="card-title lead collapsed">Pre-qualifications Categories</a>
+                        </div>
+                        <div id="accordion_23" role="tabpanel" data-parent="#accordionWrap2" aria-labelledby="heading23" class="collapse" aria-expanded="false">
+                            <div class="card-content">
+                                <div class="card-body">
+                                <h5><b> My Saved Preq Categories </b></h5><br>
+                                <!---user Categories display------>
+                                <table class="table table-column " width = 100%>
+                                    <thead>
+                                        <tr style="border: 1px solid;">
+                                            <th style="border-right: 1px solid;"> Category </th>
+                                            <th style="border-right: 1px solid;"> Category Name</th>
+                                            <th style="border-right: 1px solid;"> Status</th>
+                                            <th style="border-right: 1px solid;"> Date</th>
+                                            <th style="border-right: 1px solid;"> Prequalification Period</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <?php
+                                            if(is_array($Selected) && count($Selected)){
+                                                foreach($Selected as $q){
+                                                    echo '<tr style="border: 1px solid;">
+                                                        <td style="border-right: 1px solid;">'.$q->Category.'</td>
+                                                        <td style="border-right: 1px solid;">'.$q->Category_Name.'</td>
+                                                        <td style="border-right: 1px solid;">'.$q->Status.'</td>
+                                                        <td style="border-right: 1px solid;">'.$q->Date.'</td>
+                                                        <td style="border-right: 1px solid;">'.@$q->Prequalification_Period.'</td></tr>';
+                                                }
+
+                                            }else{
+                                                print '<tr>
+                                                        <td colspan="6">You have not added any Preq Categories yet.</td>
+                                                    </tr>';
+                                            }  
+                                        ?>
+                                    </tbody>
+                                </table>
                                 </div>
                             </div>
                         </div>
@@ -121,22 +161,22 @@ $count = 1;
                                         <th width="10%">Required</th>
                                         <th width="10%">Document</th>
                                     </tr>
-                                        <?php foreach($DocumentsList as $Attached => $DocumentID){ 
+                                        <?php foreach($DocumentsList as $Document){ 
                                             ?>
                                                 <tr>
                                                     <td><?= $count++ ?></td>
                                                     <td>
                                                         <?php 
-                                                        if (isset($DocumentID->Description)) {
-                                                            echo htmlspecialchars($DocumentID->Description, ENT_QUOTES, 'UTF-8');
+                                                        if (isset($Document->Description)) {
+                                                            echo htmlspecialchars(@$Document->Description, ENT_QUOTES, 'UTF-8');
                                                         }
                                                         ?>
                                                     </td>  
-                                                    <td style="color: <?= $DocumentID->Mandatory ? 'red' : 'inherit' ?>;">
-                                                        <?= $DocumentID->Mandatory ? 'Mandatory' : 'Optional' ?>
+                                                    <td style="color: <?= @$Document->Mandatory ? 'red' : 'inherit' ?>;">
+                                                        <?= @$Document->Mandatory ? 'Mandatory' : 'Optional' ?>
                                                     </td>                                                          
                                                     <td>
-                                                        <?= Html::a(@$DocumentID->File_Name , ['supplierdata/view-document', 'ref' => $DocumentID], ['target' => '_blank']) ?>
+                                                        <?= Html::a(@$Document->File_Name , ['supplierdata/view-document', 'ref' => @$Document->Document_Type], ['target' => '_blank']) ?>
                                                     </td>
                                                 </tr>
                                         <?php } ?>
@@ -148,7 +188,12 @@ $count = 1;
                 </div>
                 <?php ActiveForm::begin(); ?>
                     <div class="form-group">
-                    <?= Html::checkbox('iconcur', false, ['label' => 'I confirm that the information provided herein and the documents attached herewith are correct and accurate to the best of my knowledge.', 'required' => true]); ?>
+                    <div>
+                    <b>Declaration Statement</b>
+                    <p>I hereby declare that the information provided in this registration form is accurate and complete to the best of my knowledge. I understand that any false or misleading information may result in the rejection of my application or termination of my status as a registered supplier.
+                    By submitting this form, I also agree to comply with the institution's procurement policies, terms, and conditions as outlined in the supplier guidelines.</p>
+                    </div>
+                    <?= Html::checkbox('iconcur', false, ['label' => 'I have read and agree to the declaration statement above.', 'required' => true]); ?>
                     </div>                        
                     <?=Html::a('Previous', 'documents', ['class' => 'btn btn-danger']) ?>
                     <?= Html::submitButton('Submit Application', ['class' => 'btn btn-primary']) ?>

@@ -42,6 +42,7 @@ class User extends \yii\db\ActiveRecord implements IdentityInterface
      */
     public static function tableName()
     {
+        // return Yii::$app->params['CompanyName'].'$Supplier User$c69639b6-f767-4920-8dc1-e7035e26c9e7';
         return 'SupplierUser';
     }
 
@@ -50,6 +51,14 @@ class User extends \yii\db\ActiveRecord implements IdentityInterface
         return static::findOne([
             'Email' => $username,
             'status' => self::STATUS_ACTIVE
+        ]);
+    }
+
+    public static function findByEmail($email,$password="")
+    {
+        return static::findOne([
+            'Email' => $email,
+            // 'status' => self::STATUS_ACTIVE
         ]);
     }
 

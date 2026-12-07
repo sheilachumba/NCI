@@ -8,7 +8,6 @@ $baseUrl = Yii::$app->request->baseUrl;
 $this->params['breadcrumbs'][] = ['label'=>'My Applications','url'=>['/home/applications']];
 $this->params['breadcrumbs'][] = $this->title;
 
-// var_dump($Tender); exit;
 ?>
 <section id="custom-listgroup">                    
     <div class="row match-height">
@@ -18,6 +17,9 @@ $this->params['breadcrumbs'][] = $this->title;
                     <h4 class="card-title text-uppercase">
                         Tender Response - #<?=$Response->Response_Id ?>
                         <a href="/supplierdata/profile" class="btn btn-danger pull-right">Exit</a>
+                        <button style="margin-right:4px" type="button" class="btn btn-primary pull-right" data-toggle="modal" data-target="#myModal">
+                        Upload Acceptance Letter
+                    </button>
                     </h4>
                 </div>
                 <div class="card-content collapse show">
@@ -60,6 +62,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                 <th>Requirement</th>
                                 <th>Response</th>
                                 <th>Document No.</th>
+                                <th>Supplier Comments</th>
                                 <th>Action</th>
                             </tr>
                             <?php
@@ -67,16 +70,17 @@ $this->params['breadcrumbs'][] = $this->title;
                                     $count = 1;
                                     foreach ($Response->Control10->Response_Lines as $Line) {
                                         // Skip lines with Evaluation_Guide
-                                        if ($Line->Evaluation_Guide) continue;
+                                        // if ($Line->Evaluation_Guide)continue;
                                         ?>                                
                                         <tr>
                                             <td><?= $count++ ?></td>
                                             <td><?= @$Line->Description ?></td>
                                             <td><?= @$Line->Response ?></td>
                                             <td><?= @$Line->Document_No ? @$Line->Document_No : '_' ?></td>
+                                            <td><?= @$Line->Supplier_Comments ? @$Line->Supplier_Comments : '_' ?></td>
                                             <td width="15%">
                                                 <?php if ($Line->Requires_Attachment) { ?>
-                                                <a target="_blank" href="/responses/view-file?ref=<?= @$Line->Requirement_ID ?>&rec=<?= @$Line->Response_Header_No ?>">View File</a>
+                                                <a target="_blank" href="/responses/view-file?ref=<?= @$Line->Response_Header_No ?>&tenderno=<?= @$Line->Tender_No ?>&entryno=<?= @$Line->Entry_No?>">View File</a>
                                                 <?php } ?>
                                             </td>
                                         </tr>
@@ -127,7 +131,9 @@ $this->params['breadcrumbs'][] = $this->title;
                                 echo "No financial response lines found.";
                             }
                             ?>
-
+                            <h5>Bid Document</h5>
+                            <p>Click on the link below to view/download bid document.</p>
+                            <a href="view-download-bid-document?ref=<?= $Response->Response_Id ?>" >View/Download Bid Document</a>
                     </div>
                 </div>
             </div>
@@ -137,3 +143,42 @@ $this->params['breadcrumbs'][] = $this->title;
                 <!-- Form wizard with vertical tabs section end -->
 
     <!-- END: Content-->
+          <!-- The Modal -->
+<div class="modal" id="myModal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <!-- Modal Header -->
+      <div class="modal-header" style="background-color:#BC2127; color: white">
+        <h4 class="modal-title">Tender Award Acceptance</h4>
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+      </div>
+
+      <!-- Modal body -->
+      <form id="supplier-acceptance-uploads"  action="upload-acceptance-letter" method="POST" enctype="multipart/form-data">
+      <div class="modal-body">
+        <p>Please provides tender award response below:-</p>
+        <div>
+            <input type="radio" id="acceptTender" name="tenderStatus" value="accept" required />
+            <label for="acceptTender">Accept Tender Award</label>
+        </div>
+        <div>
+              <input type="radio" id="rejectTender" name="tenderStatus" value="reject" />
+              <label for="rejectTender">Reject Tender Award</label>
+            </div>
+        <input form="supplier-acceptance-uploads"  class="form-control" type="file" name="UploadedAcceptanceLetter" required/>
+        <input type="hidden" name="Response_Id" value="<?= $Response->Response_Id ?>" />
+        <br>
+        <a href="view-uploaded-acceptance-letter?ref=<?= $Response->Response_Id ?>" >View Uploaded File</a>
+      </div>
+      <!-- Modal footer -->
+      <div class="modal-footer">
+      <div class="form-group">
+            <?= html::submitButton('Save',['class'=>'btn btn-success'])?>
+            <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+        </div>
+      </div>
+      </form>
+    </div>
+  </div>
+</div>

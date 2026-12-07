@@ -59,13 +59,13 @@ class SupplierData extends \yii\db\ActiveRecord
     {
         return [
             // username and password are both required
-            [['Name', 'Key', 'No', 'Address','PlotNo','Email','Tax_Registration_No','NetWorth','SupplierType','NatureOfBusiness','LicenseNo',/* 'Banker','Bank_Account' */], 'string'],
+            [['Name', 'Key', 'No', 'Address','PlotNo','Email','Tax_Registration_No','NetWorth','SupplierType','NatureOfBusiness','LicenseNo','Banker','Bank_Account', 'Branch'], 'string'],
             ['Email', 'email'],
             [['Name','Form_Of_Business','MaxBusinessValue','PostalAddress','Address','Postal_Code','Telephone',
             'Email','NatureOfBusiness', 'SupplierType', 'Tender_Type','LicenseNo','Tax_Registration_No','Banker'/* ,'Branch' => 'Branch',//no label*/,
             'Bank_Account'], 'required'],
             
-            // ['Tax_Registration_No', 'match', 'pattern' => '/^[A-Z]{1}\d{9}[A-Z]{1}$/'],
+            ['Tax_Registration_No', 'match', 'pattern' => '/^[A-Z]{1}\d{9}[A-Z]{1}$/'],
             ['Telephone', 'match', 'pattern' => '/^[0]{1}\d{9}$/'],
         ];
     }
@@ -85,7 +85,7 @@ class SupplierData extends \yii\db\ActiveRecord
         return [
             'Name' => 'Business Name',
             'Form_Of_Business' => 'Form of Business Unit',
-            'MaxBusinessValue' => 'Max. Business Value (₦)',
+            'MaxBusinessValue' => 'Max. Business Value (KES)',
             'PostalAddress' => 'Postal Address',
             'Address' => 'Physical Address',
             'Postal_Code' => 'Postal Code',
@@ -94,7 +94,7 @@ class SupplierData extends \yii\db\ActiveRecord
             'NatureOfBusiness' => 'Nature of Business',
             'SupplierType' => 'Supplier Type',
             'LicenseNo' => 'Business Registration No.',
-            'Tax_Registration_No' => 'Tax Registration Number',
+            'Tax_Registration_No' => 'KRA PIN',
             'Banker' => 'Bank',
             'Branch' => 'Branch',//no label
             'Bank_Account'=>'Account No.',

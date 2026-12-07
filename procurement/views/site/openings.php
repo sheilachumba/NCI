@@ -8,7 +8,7 @@ use yii\grid\GridView;
     
     <div class="row">
         <div class="col-12 mt-0">
-            <h1 class="text-center"><b>TotalEnergies EP Nigeria CPFA Suppliers Portal</b></h1>
+            <h1 class="text-center"><b>NCI kenya Suppliers Portal</b></h1>
 			<hr>
             <p>Below is a listing of the available openings that you may be interested in. You will need to create an acount in order to apply or download documents.</p>
         </div>

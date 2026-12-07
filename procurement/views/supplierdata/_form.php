@@ -96,7 +96,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         ?>
                     </div>
                     <div class="col-md-4 col-lg-4 col-sm-4">
-                        <!-- <?= $form->field($model, 'Branch')->widget(DepDrop::classname(), 
+                        <?= $form->field($model, 'Branch')->widget(DepDrop::classname(), 
                             [   
                                 'data' => $branch,
                                 'options'=>['id'=>'Branch'],
@@ -106,7 +106,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                     'url'=>Url::to(['branches'])
                                 ]
                             ]);
-                        ?> -->
+                        ?>
                     </div>
                     <div class="col-md-4 col-lg-4 col-sm-4">
                         <?= $form->field($model, 'Bank_Account')->textInput(['type' => 'number', 'placeholder' => 'Bank Account No.']) ?>
@@ -114,7 +114,8 @@ $this->params['breadcrumbs'][] = $this->title;
                 </div>
                 <div class="form-group">
                     <?= Html::submitButton('Save', ['class' => 'btn btn-success', 'name' => 'login-button']) ?>
-                    <?= Html::a('Cancel', ['supplierdata/profile'], ['class' => 'btn btn-danger']) ?>                            
+                    <?= Html::a('Cancel', ['supplierdata/profile'], ['class' => 'btn btn-warning']) ?> 
+                    <?= isset(Yii::$app->user->identity->ApplicantId) ? Html::a('Next', ['personnel'], ['class' => 'btn btn-danger']) : '' ?>                            
                 </div>
                 <?php ActiveForm::end(); ?>
             </div>

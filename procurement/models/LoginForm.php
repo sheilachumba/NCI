@@ -84,7 +84,8 @@ class LoginForm extends Model
         //print_r($this->username); exit;
         if ($this->_user === null) 
         {
-            $this->_user = User::findByUsername($this->username);
+            // $this->_user = User::findByUsername($this->username);
+            $this->_user = User::findByEmail($this->username);
         }
         return $this->_user;
     }

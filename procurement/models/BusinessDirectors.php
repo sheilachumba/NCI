@@ -17,7 +17,7 @@ class BusinessDirectors extends Model
     public $Shares;
     public $ID_Passport;
     public $Relationship;
-    public $Tax_Registration_No;
+    public $KRA_PIN;
     public $Line_No;
 
     /**
@@ -26,10 +26,10 @@ class BusinessDirectors extends Model
     public function rules()
     {
         return [
-            [['DirectorName', 'Nationality', 'ID_Passport', 'Tax_Registration_No'], 'required'],
-            [['DirectorName', 'Key', 'No', 'Nationality', 'Citizenship', 'Tax_Registration_No', 'ID_Passport'], 'string'],
+            [['DirectorName', 'Nationality', 'ID_Passport', 'KRA_PIN'], 'required'],
+            [['DirectorName', 'Key', 'No', 'Nationality', 'Citizenship', 'KRA_PIN', 'ID_Passport'], 'string'],
             [['Shares', 'Relationship', 'Line_No'], 'integer'],
-            // ['Tax_Registration_No', 'match', 'pattern' => '/^[A-Z]{1}\d{9}[A-Z]{1}$/'],
+            // ['KRA_PIN', 'match', 'pattern' => '/^[A-Z]{1}\d{9}[A-Z]{1}$/'],
         ];
     }
 

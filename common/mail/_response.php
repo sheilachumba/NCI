@@ -1,5 +1,5 @@
 <p>Dear <?=$User->{'CompanyName'}?>,</p>
-<p>The TotalEnergies EP Nigeria CPFA would like to acknowledge receipt of your response to RFX No. <?=$Tender->Document_No?> below:</p>
+<p>The NCI kenya would like to acknowledge receipt of your response to RFX No. <?=$Tender->Document_No?> below:</p>
 <table border="1" cellpadding="5" style="border-collapse: collapse; width: 700px; border: 1px solid #E3EBF3;">
     <tr>
         <th  style="background-color: #F5F5F5;" width="20%">Reference No.</th>
@@ -74,7 +74,7 @@
 <p>We wish you all the best in the next steps.</p>
 <p>This is a system generated notification, direct all procurement correspondences to the email: pensioncare@tepngcpfa.com</p>
 <p>Kind Regards</p>
-<p><strong>Procurement Department<br>TotalEnergies EP Nigeria CPFA</strong><br />
+<p><strong>Procurement Department<br>NCI kenya</strong><br />
     <br>35 Kofo Abayomi Str, Victoria Island,
     <br>P.O. Box 106104,
     <br>Lagos, Nigeria <br>

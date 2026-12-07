@@ -8,7 +8,7 @@ $params = array_merge(
 
 return [
     'id' => 'app-backend',
-    'name' => 'TotalEnergies EP Nigeria CPFA',
+    'name' => 'NCI kenya',
     'basePath' => dirname(__DIR__),
     'controllerNamespace' => 'backend\controllers',
     'defaultRoute'=>'welcome/index',
@@ -93,7 +93,7 @@ return [
         ],
         /* 'db_auth'=>[//Authenticating external Hr users
             'class' => 'yii\db\Connection',
-            'dsn' => 'sqlsrv:Server=TOTALENERGIES;Database=Demo Database BC (22-0)',
+            'dsn' => 'sqlsrv:Server=NCI;Database=Demo Database BC (22-0)',
             'username' => '',
             'password' => '',
             'charset' => 'utf8',

@@ -1,7 +1,7 @@
 <?php
 //http://KRB-SVR4.KRBHQS.GO.KE:8047/KRB/WS/Kenya%20Roads%20Board/Page/EmployeeCard
 
-http://totalenergies:7047/BC220/WS/TOTALEnergiesCPFA/Page/AccountantPortalActivityCues
+http://NCI:7047/BC220/WS/NCICPFA/Page/AccountantPortalActivityCues
 
 return [
     'sessionTimeoutSeconds'=>1800,
@@ -9,19 +9,20 @@ return [
     'supportEmail' => 'noreply@attain-es.com',
     'AwardsDirectory'=>'C:\\Uploads\\Awards\\',    //Test Creds
     'key'=>'//2sdf}Dp,324s#',
-    'server' => 'totalenergies',
-    'WebServicePort'=>'7047',
-    'ServerInstance'=>'BC220',
-    'CompanyName'=>'TOTALEnergiesCPFA',
+    'server' => 'nci',
+    'WebServicePort'=>'7057',
+    'ServerInstance'=>'Development',
+    'CompanyName'=>'NCI',
     // 'DbName' => 'KEPROBA',
-    'DbName' => 'Demo Database BC (22-0)',
-    'ldPrefix'=>'TOTALEnergiesCPFA',//'rbadev',//'CGIARAD',//Change this while going live    
+    'DbName' => 'NCI',
+    'ldPrefix'=>'ATTAIN-ES',//'rbadev',//'CGIARAD',//Change this while going live    
     'ServiceName'=>[
         'SupplierDataList'=>'SupplierDataList',
         'FinancialPeriod' => 'FinancialPeriod',
         'RequiredSuppliersDocuments' => 'RequiredSuppliersDocuments',
         'SupplierRequiredDocuments' => 'SupplierRequiredDocuments',
         'SupplierDataCard'=>'SupplierDataCard',
+        'ProcurementManagement'=>'ProcurementManagement',
         'SupplierFavorites'=>'SupplierFavorites',
         'SupplierFavouritesCard'=>'SupplierFavouritesCard',
         'SupplierDocuments'=>'SupplierDocuments',
@@ -29,8 +30,10 @@ return [
         'CountryRegions'=>'CountryRegions',
         'SupplierBanks'=>'SupplierBanks',
         'BankBranches'=>'BankBranches',
+        'procurementmethod' => 'procurementmethod',
+        'Attached_Documents' => 'Attached_Documents',
         'PostCodes'=>'PostCodes',
-        'RequirementsEvaluationList'=>'RequirementsEvaluationList', //List 51511568
+        'Requirements_EvaluationList'=>'Requirements_EvaluationList', //List 51511568
         'ResponsesList'=>'ResponsesList', //List 5155151159511567
         // 'codeunit'=>'TestCodeUnit',
         'AGPOCategories'=>'AGPOCategories',
@@ -51,6 +54,7 @@ return [
         'ResponseLines'=>'ResponseLines',
         'ResponseAnswers'=>'ResponseAnswers', //51513768
         'ResponseTypes'=>'ResponseTypes',
+        'TorDocument'=>'TorDocument',
 
         'ApprovedPrequalificationCategories'=>'ApprovedPrequalificationCategories',
         'PreqRequisitionLine'=>'PreqRequisitionLine',

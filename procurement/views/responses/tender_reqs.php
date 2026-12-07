@@ -14,7 +14,7 @@ $this->params['breadcrumbs'][] = ['label'=>'Open RFX','url'=>['/home/list']];
 $this->params['breadcrumbs'][] = ['label'=>@$Tender->Title,'url'=>['/home/viewref','ref'=>$Tender_No]];
 
 $this->params['breadcrumbs'][] = $this->title;
-
+// var_dump($FinancialData);exit;
 ?>
 
 <!-- Form wizard with number tabs section start -->
@@ -60,23 +60,24 @@ $this->params['breadcrumbs'][] = $this->title;
                                 <h4>Submit Responses <!-- <a href="/responses/no-quote?ref=<?=$Tender_No?>" class="btn btn-danger pull-right">Submit a No Quote Response</a> --></h4>
                                 <!-- <hr> -->
                                 <input type="hidden" name="Document_No" value=<?= sizeof($DataArray)>0?$DataArray[0]['Document_No']:'' ?>>
+                                <div style="overflow-x: auto;">
                                 <table class="table table-sm table-striped">
                                     <tr>
-                                        <th width="5%">#</th>
-                                        <th width="20%">Description</th>
-                                        <th width="15%">Response</th>
-                                        <th width="15%">Options</th>
-                                        <th width="15%">Document No</th>
-                                        <th width="15%">Expiry Date</th>
-                                        <th width="15%">Attachment</th>
+                                        <th >#</th>
+                                        <th >Description</th>
+                                        <th >Response</th>
+                                        <th >Options</th>
+                                        <th >Document No</th>
+                                        <th >Supplier Comments</th>
+                                        <th >Expiry Date</th>
+                                        <th >Attachment</th>
                                     </tr>
                                     <hr>
                                     <?php
-                                // var_dump($DataArray);exit;
                                         foreach($DataArray as $i => $Data) {
                                             if($Data['Evaluation_Guide']) continue;
                                             $Properties =  @$DocumentProperties[$Data['DocumentType']];
-                                            // var_dump($Data['Key']);exit;
+                                            
                                         ?>
                                             <tr>
                                                 <td>
@@ -88,12 +89,20 @@ $this->params['breadcrumbs'][] = $this->title;
                                                     <input type="hidden" class="form-control"  name ="Responses[<?= $i ?>][Key]"value="<?= $Data['Key'] ?>"> 
                                                     <input type="hidden" class="form-control"  name ="Responses[<?= $i ?>][RequirementID]"value="<?= $Data['Requirement_ID'] ?>"> 
                                                     <input type="hidden" class="form-control"  name ="Responses[<?= $i ?>][ResponseHeaderNo]" value="<?= $Data['Response_Header_No'] ?>"> 
-                                                    <input type="hidden" class="form-control"  name ="Responses[<?= $i ?>][DocumentDescription]" value="<?= $Data['Document_Description'] ?>"> 
+                                                    <input type="hidden" class="form-control"  name ="Responses[<?= $i ?>][DocumentDescription]" value="<?= $Data['Document_Description'] ?>">
+                                                    <input type="hidden" class="form-control"  name ="Responses[<?= $i ?>][EntryNo]" value="<?= $Data['Entry_No'] ?>"> 
                                                 </td>
                                                 <td>
-                                                    <?= 
-                                                    Html::dropDownList("Responses[$i][Response]", $Data['Response'], 
-                                                        @ArrayHelper::map($Data['ResponseType'], 'Response', 'Response'), ['prompt' => 'Select Response','class'=>'form-control','id'=> 'response['. $i .']','required' => True ]) ?>                    
+                                                    <?php 
+                                                    if(!empty($Data['ResponseType']) && in_array($Data['ResponseType'][0]->Response_Type,["OPTION","OPTION1","OPTION2"])){
+                                                        echo Html::textarea("Responses[$i][Response]", '', ['class' => 'form-controlx', 'rows' => 3, 'placeholder' => 'Enter your response here']);
+                                                    }else{
+                                                        ?>
+                                                         <?= Html::dropDownList("Responses[$i][Response]", $Data['Response'], 
+                                                        @ArrayHelper::map($Data['ResponseType'], 'Response', 'Response'), ['prompt' => 'Select Response','class'=>'form-controlf','id'=> 'response['. $i .']','required' => True ]) ?>  
+                                                        <?php
+                                                    }
+                                                    ?>                  
                                                 </td>
                                                 <td>
                                                     <?php if($Data['Requires_Attachment']) {
@@ -109,6 +118,16 @@ $this->params['breadcrumbs'][] = $this->title;
                                                             if(!@$Properties['exists']){ ?>
                                                             <input type="text" class="form-control" name="Responses[<?= $i ?>][DocumentNo]" value="<?=$Data['Document_No'] ?>" placeholder="cert">
                                                     <?php  } } } ?>                                    
+                                                </td>
+                                                <td>
+                                                    <?= Html::textarea("Responses[$i][Supplier_Comments]", '', [
+                                                        'class' => 'form-controlx', 
+                                                        'rows' => 3, 
+                                                        'placeholder' => 'Enter your response here',
+                                                        'maxlength' => 50,
+                                                        'oninput' => 'checkLength(this)',
+                                                        'id' => "comment-$i",
+                                                    ]); ?>
                                                 </td>
                                                 <td>
                                                     <?php  if($Data['Requires_Attachment']) { 
@@ -130,7 +149,8 @@ $this->params['breadcrumbs'][] = $this->title;
                                         <?php
                                         } 
                                     ?> 
-                                </table>                                                                                                       
+                                </table>   
+                            </div>                                                                                                    
                         </div>
                     </div>
                     <?php if($FinancialData){ ?>

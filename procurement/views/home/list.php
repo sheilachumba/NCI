@@ -18,13 +18,13 @@ $this->params['breadcrumbs'][] = $this->title;
 <!-- Custom Listgroups start -->
 <section id="custom-listgroup">                    
     <div class="row match-height">
-        <div class="col-lg-12 col-md-12">
+        <div class="col-lg-12 col-md-12" style="overflow-x: hidden">
             <div class="card">
                 <div class="card-header">                   
                     <h4 class="card-title text-uppercase"><?=$this->title;?></h4>
                 </div>
-                <div class="card-content collapse show">
-                    <div class="card-body">
+                <div>
+                    <div class="card-body" style="overflow-x: hidden">
                         <?php if (Yii::$app->session->hasFlash('success')){ ?>
                             <div class="alert alert-success alert-dismissable">
                             <button aria-hidden="true" data-dismiss="alert" class="close" type="button">×</button>

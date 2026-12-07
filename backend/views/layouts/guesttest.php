@@ -44,7 +44,7 @@ AppAsset::register($this);
     <meta name="description" content="Modern admin is super flexible, powerful, clean &amp; modern responsive bootstrap 4 admin template with unlimited possibilities with bitcoin dashboard.">
     <meta name="keywords" content="admin template, modern admin template, dashboard template, flat admin template, responsive admin template, web app, crypto dashboard, bitcoin dashboard">
     <meta name="author" content="PIXINVENT">
-    <title>TotalEnergies EP Nigeria CPFA - Recruitment</title>
+    <title>NCI - Recruitment</title>
     <link rel="apple-touch-icon" href="<?= $baseUrl; ?>/images/ico/apple-icon-120.png">
     <link rel="shortcut icon" type="image/x-icon" href="<?= $baseUrl; ?>/images/icon-1.png">
     <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i%7CQuicksand:300,400,500,700" rel="stylesheet">
@@ -96,7 +96,7 @@ AppAsset::register($this);
                 <div class="collapse navbar-collapse" id="navbar-mobile">
                     <ul class="nav navbar-nav mr-auto float-left">
                         <li class="nav-item"><a class="navbar-brand" href="#"><img class="brand-logo" alt="Attain logo" style="width: 280px; height: 70px;" src="<?= $baseUrl; ?>/images/logo/portal.jpg">
-                            <!-- <h3 class="brand-text">TotalEnergies EP Nigeria CPFA</h3> -->
+                            <!-- <h3 class="brand-text">NCI kenya</h3> -->
                         </a></li>
                         <li class="nav-item d-none d-md-block"><a class="nav-link nav-menu-main menu-toggle hidden-xs" href="#"><i class="ft-menu"></i></a></li>
                         <li class="nav-item d-none d-lg-block"><a class="nav-link nav-link-expand" href="#"><i class="ficon ft-maximize"></i></a></li>
@@ -302,7 +302,7 @@ AppAsset::register($this);
 
     <!-- BEGIN: Footer-->
     <footer class="footer footer-static footer-light navbar-shadow">
-        <p class="clearfix blue-grey lighten-2 text-sm-center mb-0 px-2"><span class="float-md-left d-block d-md-inline-block"> Copyright &copy; <?= date('Y')?> <a class="text-bold-800 grey darken-2" href="https://tepngcpfa.com/" >TotalEnergies EP Nigeria CPFA</a></span><span class="float-md-right d-none d-lg-block">Powered by  <i class="ft-heart pink"></i><a href="#">Attain Enterprise Solutions Limited.</a><span id="scroll-top"></span></span></p>
+        <p class="clearfix blue-grey lighten-2 text-sm-center mb-0 px-2"><span class="float-md-left d-block d-md-inline-block"> Copyright &copy; <?= date('Y')?> <a class="text-bold-800 grey darken-2" href="https://tepngcpfa.com/" >NCI kenya</a></span><span class="float-md-right d-none d-lg-block">Powered by  <i class="ft-heart pink"></i><a href="#">Attain Enterprise Solutions Limited.</a><span id="scroll-top"></span></span></p>
     </footer>
     <!-- END: Footer-->
 

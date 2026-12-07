@@ -144,7 +144,8 @@ class SiteController extends Controller
     }
     
     public function GetRfx($active){             
-        $today = date('Y-m-d');        
+        $today = date('Y-m-d');
+        $procurementmethodservice = Yii::$app->params['ServiceName']['procurementmethod'];        
         $service = Yii::$app->params['ServiceName']['ApprovedTenderList'];
         $filter = [
             'Closing_Date_Time'  => !date('Y-m-d'),
@@ -154,17 +155,20 @@ class SiteController extends Controller
         $tempFilter = [];
         
         foreach($tenders as $v){
+            $procurementmethod_record = Yii::$app->navhelper->getData($procurementmethodservice,['Code'=>$v->Procument_Method]);
             if(@$v->Closing_Date_Time < $today || @$v->Advert_Start_Date > $today ) continue;
-            if(in_array(@$v->Procument_Method, $tempFilter)) continue;
-            $TENDER[]= [                    
-                'Key' => $v->Key,
-                'No' => $v->No,
-                'Title' => isset($v->Title)?$v->Title:'',
-                '',
-                // 'Status' => $v->Status,                    
-                'StartDate'=>isset($v->Advert_Start_Date)?$v->Advert_Start_Date:'',                
-                'EndDate'=>isset($v->Closing_Date_Time)?$v->Closing_Date_Time:'',
-            ];
+            if(in_array(@$v->Procument_Method, $tempFilter) && !$procurementmethod_record[0]->Use_Prequalified) continue;
+            if(!$procurementmethod_record[0]->Use_Prequalified){
+                $TENDER[]= [                    
+                    'Key' => $v->Key,
+                    'No' => $v->No,
+                    'Title' => isset($v->Title)?$v->Title:'',
+                    '',
+                    // 'Status' => $v->Status,                    
+                    'StartDate'=>isset($v->Advert_Start_Date)?$v->Advert_Start_Date:'',                
+                    'EndDate'=>isset($v->Closing_Date_Time)?$v->Closing_Date_Time:'',
+                ];
+            }
         }
         return $TENDER;
     }
